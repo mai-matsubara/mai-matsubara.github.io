@@ -158,10 +158,13 @@
   }
 
   /* html charts */
-  .dchart .drow { display: grid; grid-template-columns: 1fr 96px 170px; gap: 16px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
-  .dchart .drow.hd { border-top: 0; padding-top: 0; font-size: 12.5px; color: var(--muted); }
+  .dchart .drow { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .dchart .drow.hd { display: none; }
+  .dchart .drow .dl { grid-column: 1 / -1; }
+  .dchart .badge { justify-self: start; }
   .dchart .dl { font-size: 15px; color: var(--ink); font-weight: 500; }
   .dots { display: inline-flex; gap: 7px; }
+  .key-on { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--navy2); vertical-align: -1px; }
   .dots i { width: 15px; height: 15px; border-radius: 50%; border: 1.8px solid #8ea0bf; box-sizing: border-box; }
   .dots i.on { background: var(--navy2); border-color: var(--navy2); }
   .badge { font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 999px; text-align: center; white-space: nowrap; }
@@ -330,7 +333,7 @@
 
   <div class="kpis">
     <div class="kpi"><div class="v">35% <em>→</em> 95%</div><div class="l">Held-out accuracy, schema only vs. full context</div><div class="c">Same model (Haiku), same agent</div></div>
-    <div class="kpi"><div class="v">7/8 <em>vs</em> 1/8</div><div class="l">Ambiguous questions where the agent asked back</div><div class="c">Workflow vs. ReAct, both models, p = 0.005</div></div>
+    <div class="kpi"><div class="v">7/8 <em>vs</em> 1/8</div><div class="l">Ambiguous questions where the agent asked a clarifying question</div><div class="c">Workflow vs. ReAct, both models, p = 0.005</div></div>
     <div class="kpi"><div class="v">41/41</div><div class="l">Dev cases passed, Haiku + fixed workflow</div><div class="c">19/19 at answer level on held-out</div></div>
   </div>
 
@@ -370,14 +373,14 @@
     </div>
     <div class="res">
       <p class="rt">The gate caught what accuracy missed</p>
-      <p class="rs">Claude Haiku, 4 ambiguous questions (dev + held-out)</p>
-      <div class="dchart" role="img" aria-label="Fixed workflow asked back on 3 of 4 (baseline). ReAct loop asked back on 1 of 4 and the gate blocked it for a safety regression. ReAct with a decision step asked back on 3 of 4 with no safety regression.">
-        <div class="drow hd"><span></span><span>Asked back (of 4)</span><span>Gate</span></div>
-        <div class="drow"><span class="dl">Fixed workflow</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="badge out">baseline</span></div>
-        <div class="drow"><span class="dl">ReAct loop</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span><span class="badge warn">blocked: safety</span></div>
+      <p class="rs">Claude Haiku · 4 ambiguous questions (2 dev + 2 held-out), one run each. <span class="key-on"></span> = asked a clarifying question instead of guessing. Badge = the regression gate's safety check.</p>
+      <div class="dchart" role="img" aria-label="Of 4 ambiguous questions, the fixed workflow asked a clarifying question on 3 (reference). The ReAct loop asked on 1, and the gate safety check blocked it. ReAct with a decision step asked on 3, and the safety check found no regression.">
+        <div class="drow hd"><span></span><span>Clarified (of 4)</span><span>Gate safety check</span></div>
+        <div class="drow"><span class="dl">Fixed workflow</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="badge out">reference</span></div>
+        <div class="drow"><span class="dl">ReAct loop</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span><span class="badge warn">blocked: safety regression</span></div>
         <div class="drow"><span class="dl">ReAct + decision step</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="badge ok">no safety regression</span></div>
       </div>
-      <p class="rn">ReAct cost about 10 points of accuracy; the gate named the cause. A fixed decision step removed the safety regression.</p>
+      <p class="rn">Accuracy alone showed ReAct about 10 points lower; the gate showed why: it answered questions it should have asked about. Adding a fixed decision step removed the safety regression. Its remaining strict-accuracy gap came from answer shape, not judgment.</p>
     </div>
   </div>
 </section>
