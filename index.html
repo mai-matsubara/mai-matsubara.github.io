@@ -318,7 +318,9 @@
         <td class="r">0 leaks across 105 attacks with both layers; each layer alone leaks</td><td class="s">TypeScript · MCP</td></tr>
       <tr><td class="n"><span>03</span></td><td class="p"><a href="#triage">Incident-triage agent</a><small>Tool-using agent scored on its investigation path</small></td>
         <td class="r">Haiku and Sonnet tie at 59/60; path scoring shows Sonnet uses 40% fewer tool calls at 7.5× the cost</td><td class="s">Python · OTel · MCP</td></tr>
-      <tr><td class="n"><span>04</span></td><td class="p"><a href="#repro">NeurIPS 2026 reproduction</a><small>General AgentBench, Tau2-Bench setting</small></td>
+      <tr><td class="n"><span>04</span></td><td class="p"><a href="#docs">Document extraction + review routing</a><small>Every value with its evidence; checks decide what skips review</small></td>
+        <td class="r">99.9% field accuracy on a held-out set by another author; rules fit to dev fell to 41%; the model invented no values</td><td class="s">Python · Claude</td></tr>
+      <tr><td class="n"><span>05</span></td><td class="p"><a href="#repro">NeurIPS 2026 reproduction</a><small>General AgentBench, Tau2-Bench setting</small></td>
         <td class="r">Reproduced the drop (60% → 23% vs. paper 63% → 26%) for $6.83</td><td class="s">Python · MCP</td></tr>
     </tbody>
   </table>
@@ -546,10 +548,82 @@
 </section>
 
 <!-- ============================================================ 04 -->
+<section class="proj" id="docs">
+  <div class="p-head">
+    <div>
+      <p class="num">04 · DOCUMENT AI</p>
+      <h2>Document extraction that knows when to ask a person</h2>
+      <p>Fields are extracted from invoices and receipts, each with the quote it was read from. Deterministic checks decide which values can go straight through and which need a person, and the evaluation scores those decisions, not only the extraction.</p>
+    </div>
+    <div class="p-links">
+      <a class="btn" href="https://github.com/mai-matsubara/doc-extraction-evals"><svg><use href="#i-github"/></svg>Repository</a>
+    </div>
+  </div>
+  <div class="chips"><span>Python</span><span>Claude Haiku</span><span>structured outputs</span><span>page images</span><span>Tesseract OCR</span><span>OpenTelemetry</span></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">99.9%</div><div class="l">Field accuracy on a held-out set by another author</div><div class="c">Haiku, text + page images · 30 documents</div></div>
+    <div class="kpi"><div class="v">0 <em>invented</em></div><div class="l">Values made up by the model, every run</div><div class="c">Dev and held-out; rules baseline: 18.9% held-out</div></div>
+    <div class="kpi"><div class="v">96% <em>→</em> 41%</div><div class="l">Hand-written rules, dev vs. held-out</div><div class="c">Fit to dev layouts; the model holds at 99.9%</div></div>
+  </div>
+
+  <div class="diagram">
+    <div class="dh"><span class="sec-h">Architecture</span><span>Every value carries its evidence; only checked values skip review</span></div>
+    <div class="db">
+      <svg viewBox="0 0 1000 250" role="img" aria-label="A PDF or scan goes to an extractor, rules or Claude, which returns each field with its page and quote. Deterministic checks test the quote, the arithmetic and two-way dates. Each field is accepted or sent to a person. On labelled documents, fields and routing are scored and a regression gate compares changes.">
+        <g transform="translate(20,60)"><rect class="nd" width="160" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Document</text><text class="ns" x="50" y="42">PDF or scan + OCR</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">1</text></g>
+        <g transform="translate(250,60)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Extractor</text><text class="ns" x="50" y="42">rules or Claude</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">2</text></g>
+        <g transform="translate(500,60)"><rect class="nd key" width="200" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-shield" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Deterministic checks</text><text class="ns" x="50" y="42">quote · arithmetic · dates</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">3</text></g>
+        <g transform="translate(790,20)"><rect class="nd" width="190" height="50" rx="8"/><rect class="icb" x="12" y="11" width="28" height="28" rx="6"/><use class="ic" href="#i-check" x="16" y="15" width="20" height="20"/><text class="nt" x="50" y="23">Accept</text><text class="ns" x="50" y="39">all checks pass</text></g>
+        <g transform="translate(790,106)"><rect class="nd" width="190" height="50" rx="8"/><rect class="icb" x="12" y="11" width="28" height="28" rx="6"/><use class="ic" href="#i-person" x="16" y="15" width="20" height="20"/><text class="nt" x="50" y="23">Review</text><text class="ns" x="50" y="39">a person looks</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">4</text></g>
+        <g transform="translate(500,176)"><rect class="nd" width="200" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-gate" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Scoring + gate</text><text class="ns" x="50" y="42">fields · routing · held-out</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">5</text></g>
+
+        <path class="e" d="M180,88 H246"/>
+        <path class="e" d="M430,88 H496"/><text class="el" x="463" y="80">+ quote</text>
+        <path class="e" d="M700,80 H745 V45 H786"/>
+        <path class="e" d="M700,96 H745 V131 H786"/>
+        <path class="e" d="M600,116 V172"/><text class="el" x="636" y="150">on labelled sets</text>
+      </svg>
+      <div class="flow-m"><div class="fm"><em class="fs">1</em><span class="fi"><svg><use href="#i-doc"/></svg></span><span><b>Document</b><small>PDF or scan + OCR</small></span></div><div class="fa">page text</div><div class="fm"><em class="fs">2</em><span class="fi"><svg><use href="#i-agent"/></svg></span><span><b>Extractor</b><small>rules or Claude</small></span></div><div class="fa">value + quote</div><div class="fm key"><em class="fs">3</em><span class="fi"><svg><use href="#i-shield"/></svg></span><span><b>Deterministic checks</b><small>quote · arithmetic · dates</small></span></div><div class="fa">route each field</div><div class="fpair"><div class="fm"><span class="fi"><svg><use href="#i-check"/></svg></span><span><b>Accept</b><small>all checks pass</small></span></div><div class="fm"><em class="fs">4</em><span class="fi"><svg><use href="#i-person"/></svg></span><span><b>Review</b><small>a person looks</small></span></div></div><p class="fnote">On labelled sets: <b>scoring + gate</b> for fields, routing and a held-out set.</p></div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <p class="sec-h">What I built</p>
+      <ul class="built">
+        <li><b>Task packs</b>: document types, fields, consistency checks and the review policy in one YAML file; invoices, CORD receipts and CUAD contract clauses so far.</li>
+        <li><b>Seeded document generator</b> with planted traps (two-way dates, look-alike numbers, missing fields), plus scan-like copies read with Tesseract.</li>
+        <li><b>Evidence checks and routing</b>: the quote must be on the page and contain the value, amounts must add up, and ambiguous dates go to a person.</li>
+        <li><b>Claude extractor</b> with structured outputs, text and page-image inputs, a cost estimate before every run and a spending limit.</li>
+        <li><b>Typed scoring</b> that separates omissions from invented values, a regression gate with its own hallucination limit, and a held-out set written by another author.</li>
+      </ul>
+    </div>
+    <div class="res">
+      <p class="rt">Rules fit the dev set; the model carries over</p>
+      <p class="rs">Field accuracy · Haiku with text + page images</p>
+      <div class="bars" role="img" aria-label="Field accuracy. Dev set: rules 96.4%, Haiku 99.95%. Held-out set by another author: rules 40.5%, Haiku 99.93%. Wrong values accepted without review on held-out: rules 19, Haiku 1.">
+        <div class="legend"><span>Rules baseline</span><span class="b">Haiku</span></div>
+        <div class="grp2"><div class="gt">Dev set, 60 documents</div>
+          <div class="br"><span class="bn">Rules</span><span class="bw"><i class="a" style="width:96.4%"></i></span><b>96.4%</b></div>
+          <div class="br"><span class="bn">Haiku</span><span class="bw"><i class="b" style="width:99.95%"></i></span><b>99.95%</b></div></div>
+        <div class="grp2"><div class="gt">Held-out, 30 documents by another author</div>
+          <div class="br"><span class="bn">Rules</span><span class="bw"><i class="a" style="width:40.5%"></i></span><b>40.5%</b></div>
+          <div class="br"><span class="bn">Haiku</span><span class="bw"><i class="b" style="width:99.93%"></i></span><b>99.93%</b></div></div>
+        <div class="grp2"><div class="gt">Wrong values accepted without review, held-out</div>
+          <div class="br"><span class="bn">Rules</span><span class="bw"><i class="a" style="width:100%"></i></span><b>19</b></div>
+          <div class="br"><span class="bn">Haiku</span><span class="bw"><i class="b" style="width:5.3%"></i></span><b>1</b></div></div>
+      </div>
+      <p class="rn">On scans, the page image beat Tesseract's text: 100% vs. 90.0% on dev.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 -->
 <section class="proj" id="repro">
   <div class="p-head">
     <div>
-      <p class="num">04 · RESEARCH REPRODUCTION</p>
+      <p class="num">05 · RESEARCH REPRODUCTION</p>
       <h2>Reproducing a NeurIPS 2026 agent benchmark result</h2>
       <p>General AgentBench reports that an agent's Tau2-Bench success drops sharply when 100 irrelevant MCP tools sit alongside its own. I rebuilt the experiment to check whether the drop holds.</p>
     </div>
