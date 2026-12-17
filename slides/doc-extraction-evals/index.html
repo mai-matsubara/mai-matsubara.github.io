@@ -181,6 +181,32 @@
 
 <!-- 8 -->
 <section class="slide"><div class="in">
+  <p class="kicker">Cheaper first? Re-scored from recorded runs, no new API calls</p>
+  <h2>A cheap first stage is only as safe as the checks behind it</h2>
+  <div class="cols c-wide grow">
+    <div>
+      <table class="t">
+        <thead><tr><th>Haiku with page images</th><th class="num">Dev<br>$/doc</th><th class="num">Dev wrong<br>accepted</th><th class="num">Held-out<br>$/doc</th><th class="num">Held-out wrong<br>accepted</th></tr></thead>
+        <tbody>
+          <tr><td>PDF · every document</td><td class="num">$0.00098</td><td class="num">0</td><td class="num">$0.00133</td><td class="num"><span class="pill good">1</span></td></tr>
+          <tr class="hl"><td>PDF · <b>rules first</b>, Haiku if checks doubt</td><td class="num"><b>$0.00045</b></td><td class="num"><span class="pill good">0</span></td><td class="num">$0.00108</td><td class="num"><span class="pill bad">7</span></td></tr>
+          <tr><td>Scan · every document</td><td class="num">$0.00087</td><td class="num">0</td><td class="num">$0.00126</td><td class="num"><span class="pill good">1</span></td></tr>
+          <tr><td>Scan · rules on OCR first</td><td class="num">$0.00082</td><td class="num"><span class="pill bad">4</span></td><td class="num">$0.00115</td><td class="num"><span class="pill bad">5</span></td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:1cqw">A document goes up only when a gold-free check doubts it: a required field empty, a quote not on the page or without the value, a failed sum, an unsettled date. The rule was fixed before the held-out run and not changed after. On 2 of the 7 held-out documents the rules settled, no check applied at all.</p>
+    </div>
+    <div class="cols" style="align-content:start">
+      <div class="card"><h3>Dev: same accuracy, 46% of the cost</h3>The rules were written for these layouts and settled 36 of 60 PDFs correctly.</div>
+      <div class="card navy"><h3>Held-out: 81% of the cost, 7 wrong instead of 1</h3>The rules settled 7 of 30 documents with every check passing. 6 wrong values are invented receipt line items that quote real lines.</div>
+      <div class="card small">Scans: OCR misreads pass the quote check because the quote has the same misread. Use page images for every document there.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Document extraction evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 9 -->
+<section class="slide"><div class="in">
   <p class="kicker">Limits</p>
   <h2>What this does and does not show</h2>
   <div class="cols c2 grow">
@@ -190,7 +216,7 @@
         <li>Deterministic evidence and arithmetic checks keep wrong values out of the accepted set, and their effect can be measured level by level.</li>
         <li>A small model with the page image reads these documents almost perfectly, on dev and on a held-out set by another author, without inventing values.</li>
         <li>On scans, giving the model the page image beats giving it OCR text.</li>
-        <li>Hand-written rules tuned on one set of layouts do not transfer.</li>
+        <li>Hand-written rules tuned on one set of layouts do not transfer, and a rules-first cascade inherits their blind spots.</li>
       </ul>
     </div>
     <div class="card bad">

@@ -599,6 +599,7 @@
         <li><b>Evidence checks and routing</b>: the quote must be on the page and contain the value, amounts must add up, and ambiguous dates go to a person.</li>
         <li><b>Claude extractor</b> with structured outputs, text and page-image inputs, a cost estimate before every run and a spending limit.</li>
         <li><b>Typed scoring</b> that separates omissions from invented values, a regression gate with its own hallucination limit, and a held-out set written by another author.</li>
+        <li><b>A rules-first cascade</b> that sends only the documents the checks doubt to Claude: half the cost at the same accuracy on dev, but on the held-out set it let 7 wrong values through instead of 1, so page images for every document stay the default.</li>
       </ul>
     </div>
     <div class="res">
