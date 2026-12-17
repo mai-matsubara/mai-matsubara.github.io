@@ -3,442 +3,490 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mai Matsubara — Engineer</title>
-<meta name="description" content="Engineer building AI agents that answer correctly on real business data, and the evaluations that show when they do.">
+<title>Mai Matsubara — Engineer · AI agents and evaluation</title>
+<meta name="description" content="Portfolio: AI agents that answer correctly on business data, and the evaluations, permissions and tooling that show when they do.">
 <meta name="color-scheme" content="light">
 <style>
   :root {
-    --bg: #f5f3ee; --ink: #22211e; --body: #2e2d29; --muted: #6e6a62; --faint: #a19c92;
-    --line: #dfdacf; --panel: #ebe7de; --node: #fbfaf7; --group: #e1dcd1;
-    --clay: #c2643c; --slate: #50708f; --sage: #5f8a68; --track: #dcd7cb;
+    --bg: #f4f2ed; --card: #ffffff; --ink: #1f1e1b; --body: #34322e; --muted: #6f6b63; --faint: #a39e94;
+    --line: #e4dfd5; --line2: #d6d0c4; --tile: #f8f6f2; --panel: #faf9f6;
+    --clay: #c2643c; --clay-bg: #f7e6dc; --slate: #4f6f8f; --sage: #5c8766; --track: #e6e1d6;
     --serif: "Charter", "Iowan Old Style", "Source Serif 4", Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--body); font: 17px/1.7 var(--sans);
-    -webkit-font-smoothing: antialiased; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--body); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
-  .wrap { max-width: 976px; margin: 0 auto; padding: 0 28px; }
-  .col { max-width: 660px; }
-
-  /* top bar */
-  .bar { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; font-size: 15px; }
-  .bar .name { font-weight: 600; color: var(--ink); text-decoration: none; }
-  .bar nav a { margin-left: 24px; color: var(--muted); text-decoration: none; }
+  /* top */
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 14.5px; }
+  .bar .who { font-weight: 600; color: var(--ink); }
+  .bar .who span { color: var(--muted); font-weight: 400; margin-left: 10px; }
+  .bar nav a { margin-left: 22px; color: var(--muted); text-decoration: none; }
   .bar nav a:hover { color: var(--ink); }
 
-  /* hero */
-  .hero { padding: 96px 0 88px; }
-  .hero h1 { font-family: var(--serif); font-weight: 400; color: var(--ink);
-    font-size: clamp(36px, 5.2vw, 56px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 28px; max-width: 15em; }
-  .hero p { font-size: 19px; line-height: 1.6; margin: 0; max-width: 32em; }
+  .intro { padding: 56px 0 40px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: end; }
+  .intro h1 { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: clamp(32px, 4.2vw, 46px);
+    line-height: 1.12; letter-spacing: -0.018em; margin: 0 0 18px; }
+  .intro p { margin: 0; font-size: 17.5px; max-width: 36em; }
+  .focus { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line2); }
+  .focus li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .focus b { color: var(--ink); font-weight: 600; }
+  .focus span { color: var(--muted); text-align: right; }
 
-  /* work index */
-  .work-h { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
-  ol.work { list-style: none; margin: 0 0 40px; padding: 0; border-bottom: 1px solid var(--line); }
-  ol.work li a { display: grid; grid-template-columns: 56px 1fr auto 28px; align-items: baseline;
-    padding: 20px 0; border-top: 1px solid var(--line); text-decoration: none; }
-  ol.work .n { font-family: var(--mono); font-size: 13px; color: var(--faint); }
-  ol.work .t { font-family: var(--serif); font-size: 23px; color: var(--ink); line-height: 1.3; }
-  ol.work .k { font-size: 14px; color: var(--muted); padding-left: 24px; white-space: nowrap; }
-  ol.work .ar { color: var(--faint); text-align: right; transition: transform .15s ease, color .15s ease; }
-  ol.work li a:hover .t { color: var(--clay); }
-  ol.work li a:hover .ar { color: var(--clay); transform: translateX(4px); }
+  /* at a glance */
+  .glance { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 40px; }
+  .glance h2, .sec-h { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 0; }
+  .glance h2 { padding: 16px 24px; border-bottom: 1px solid var(--line); }
+  .glance table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .glance th { text-align: left; font-weight: 500; color: var(--faint); font-size: 12.5px; padding: 10px 24px 8px; }
+  .glance td { padding: 14px 24px; border-top: 1px solid var(--line); vertical-align: top; }
+  .glance td.p a { font-weight: 600; color: var(--ink); text-decoration: none; }
+  .glance td.p a:hover { color: var(--clay); }
+  .glance td.p small { display: block; color: var(--muted); font-weight: 400; font-size: 13.5px; margin-top: 2px; }
+  .glance td.r { color: var(--ink); }
+  .glance td.s { color: var(--muted); font-size: 13px; font-family: var(--mono); white-space: nowrap; }
+  .glance td.n { font-family: var(--mono); color: var(--faint); font-size: 12.5px; width: 40px; padding-right: 0; }
 
-  /* project */
-  article { padding: 120px 0 0; }
-  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--clay); margin: 0 0 16px; }
-  article h2 { font-family: var(--serif); font-weight: 400; color: var(--ink);
-    font-size: clamp(30px, 3.8vw, 40px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 20px; }
-  .lede { font-size: 19px; line-height: 1.6; margin: 0 0 48px; }
-  article h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: 24px; margin: 56px 0 14px; }
-  article p { margin: 0 0 16px; }
-  strong { color: var(--ink); font-weight: 600; }
+  /* project card */
+  .proj { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 40px; margin-bottom: 32px; scroll-margin-top: 20px; }
+  .p-head { display: flex; justify-content: space-between; gap: 32px; align-items: flex-start; }
+  .p-head .num { font-family: var(--mono); font-size: 12.5px; color: var(--clay); margin: 0 0 10px; letter-spacing: .04em; }
+  .p-head h2 { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: 30px; line-height: 1.2; letter-spacing: -0.012em; margin: 0 0 10px; }
+  .p-head p { margin: 0; max-width: 44em; font-size: 16.5px; }
+  .p-links { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line2); border-radius: 8px;
+    font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; background: var(--card); white-space: nowrap; }
+  .btn:hover { border-color: var(--ink); }
+  .btn svg { width: 15px; height: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .chips span { font-family: var(--mono); font-size: 12px; color: var(--muted); background: var(--tile); border: 1px solid var(--line); padding: 3px 9px; border-radius: 6px; }
 
-  figure { margin: 0; }
-  .panel { background: var(--panel); border-radius: 14px; padding: 36px 28px; }
-  .panel.chart { max-width: 660px; padding: 32px 32px 28px; margin-top: 28px; }
-  figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 30px 0; }
+  .kpi { background: var(--tile); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .kpi .v { font-size: 30px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi .v em { font-style: normal; color: var(--clay); }
+  .kpi .l { font-size: 14px; color: var(--body); margin-top: 8px; line-height: 1.4; }
+  .kpi .c { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
-  .links { margin-top: 32px; display: flex; gap: 28px; flex-wrap: wrap; font-weight: 600; font-size: 16px; }
-  .links a { text-decoration: none; color: var(--ink); border-bottom: 1.5px solid var(--clay); padding-bottom: 1px; }
-  .links a:hover { color: var(--clay); }
-  .stack { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .diagram { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .diagram .dh { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--card); }
+  .diagram .dh span:last-child { font-size: 13px; color: var(--muted); }
+  .diagram .db { padding: 22px 18px; background: radial-gradient(#dcd6ca 1px, transparent 1.2px) 0 0 / 18px 18px, var(--panel); overflow-x: auto; }
+  .diagram .db svg { min-width: 760px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 32px; }
+  .two .sec-h { margin-bottom: 14px; }
+  ul.built { margin: 0; padding: 0; list-style: none; }
+  ul.built li { position: relative; padding-left: 20px; margin-bottom: 10px; font-size: 15px; line-height: 1.55; }
+  ul.built li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; border-radius: 2px; background: var(--clay); opacity: .8; }
+  ul.built b { color: var(--ink); font-weight: 600; }
+  .res { background: var(--tile); border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 16px; }
+  .res .rt { font-size: 15px; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
+  .res .rs { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
+  .res .rn { font-size: 12.5px; color: var(--muted); margin: 14px 0 0; }
 
   /* svg */
-  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  svg { display: block; width: 100%; height: auto; }
   svg text { font-family: var(--sans); }
-  .n-box { fill: var(--node); }
-  .n-key { fill: var(--ink); }
-  .n-grp { fill: var(--group); }
-  .t1 { font-size: 15px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
-  .t2 { font-size: 13px; fill: var(--muted); text-anchor: middle; }
-  .n-key + .t1, .t1.inv { fill: #fff; }
-  .t2.inv { fill: #c9c3b7; }
-  .tm { font-family: var(--mono) !important; font-size: 13px; fill: var(--ink); text-anchor: middle; }
-  .tg { font-size: 12.5px; fill: var(--muted); }
-  .e { stroke: #9a958b; stroke-width: 1.5; fill: none; marker-end: url(#chev); }
-  .e.both { marker-start: url(#chev); }
+  .nd { fill: #fff; stroke: var(--line2); stroke-width: 1; }
+  .nd.key { stroke: var(--clay); stroke-width: 1.5; }
+  .icb { fill: #f1eee8; } .key + .icb, .icb.key { fill: var(--clay-bg); }
+  .ic { color: #5d5951; } .ic.key { color: var(--clay); }
+  .nt { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+  .ns { font-size: 12px; fill: var(--muted); }
+  .grp { fill: rgba(255,255,255,.55); stroke: var(--line2); stroke-dasharray: 5 4; }
+  .gh { font-family: var(--mono) !important; font-size: 10.5px; letter-spacing: .08em; fill: var(--muted); }
+  .tl { font-family: var(--mono) !important; font-size: 12.5px; fill: var(--ink); }
+  .e { stroke: #8f897e; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+  .e.both { marker-start: url(#ah); }
+  .el { font-family: var(--mono) !important; font-size: 11px; fill: var(--muted); text-anchor: middle; }
+  .note { font-family: var(--mono) !important; font-size: 11px; fill: var(--muted); }
   .lab { font-size: 15px; fill: var(--ink); }
   .sub { font-size: 13px; fill: var(--muted); }
   .val { font-size: 14px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; }
 
-  footer { margin-top: 140px; padding: 32px 0 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted);
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  footer a { color: var(--muted); text-decoration: none; margin-left: 20px; }
-  footer a:hover { color: var(--ink); }
+  footer { padding: 24px 0 56px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: var(--muted); text-decoration: none; margin-left: 18px; }
+
+  @media (max-width: 860px) {
+    .intro, .two { grid-template-columns: 1fr; gap: 28px; }
+    .p-head { flex-direction: column; gap: 18px; }
+    .p-links { flex-direction: row; flex-wrap: wrap; }
+    .kpis { grid-template-columns: 1fr; }
+    .proj { padding: 26px 20px; }
+    .glance td.s, .glance th.s { display: none; }
+  }
 </style>
 </head>
 <body>
 
+<!-- shared defs: arrowhead + icons -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <marker id="chev" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M1.5,1.5 L8.5,5 L1.5,8.5" fill="none" stroke="#9a958b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0.5,1 L9,5 L0.5,9 z" fill="#8f897e"/>
     </marker>
+    <symbol id="i-list" viewBox="-8 -8 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M-3,-4.5 H6 M-3,0 H6 M-3,4.5 H6"/><circle cx="-6" cy="-4.5" r=".6"/><circle cx="-6" cy="0" r=".6"/><circle cx="-6" cy="4.5" r=".6"/></g></symbol>
+    <symbol id="i-agent" viewBox="-8 -8 16 16"><path d="M0,-7 C0.8,-1.6 1.6,-0.8 7,0 C1.6,0.8 0.8,1.6 0,7 C-0.8,1.6 -1.6,0.8 -7,0 C-1.6,-0.8 -0.8,-1.6 0,-7 Z" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="-8 -8 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M0,-7 L6,-4.6 V0.4 C6,4 3.2,6.4 0,7.4 C-3.2,6.4 -6,4 -6,0.4 V-4.6 Z"/><path d="M-2.6,0.2 L-0.6,2.2 L3,-1.8"/></g></symbol>
+    <symbol id="i-check" viewBox="-8 -8 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-6.5" y="-6.5" width="13" height="13" rx="2.5"/><path d="M-3.2,0.2 L-0.8,2.6 L3.4,-2.4"/></g></symbol>
+    <symbol id="i-db" viewBox="-8 -8 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="0" cy="-4.5" rx="6" ry="2.3"/><path d="M-6,-4.5 V4.5 C-6,5.8 -3.3,6.8 0,6.8 C3.3,6.8 6,5.8 6,4.5 V-4.5"/><path d="M-6,0 C-6,1.3 -3.3,2.3 0,2.3 C3.3,2.3 6,1.3 6,0"/></g></symbol>
+    <symbol id="i-doc" viewBox="-8 -8 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-5,-7 H2 L5.5,-3.5 V7 H-5 Z"/><path d="M2,-7 V-3.5 H5.5"/><path d="M-2.5,0.5 H3 M-2.5,3.5 H3"/></g></symbol>
+    <symbol id="i-gate" viewBox="-8 -8 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="-5" cy="0" r="1.8"/><path d="M-3.2,0 H-0.5 L4,-4.5 M-0.5,0 L4,4.5"/><path d="M2.5,-5.5 L5.5,-2.5 M2.5,-2.5 L5.5,-5.5"/><path d="M2.3,4.8 L3.6,6 L6,3.4"/></g></symbol>
+    <symbol id="i-bell" viewBox="-8 -8 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M0,-6.8 L7,6 H-7 Z"/><path d="M0,-1.8 V1.8"/><circle cx="0" cy="3.9" r=".4"/></g></symbol>
+    <symbol id="i-term" viewBox="-8 -8 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-6" width="14" height="12" rx="2"/><path d="M-4,-2 L-1.5,0.3 L-4,2.6 M0.5,2.6 H4"/></g></symbol>
+    <symbol id="i-person" viewBox="-8 -8 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="0" cy="-3" r="3"/><path d="M-5.8,6.5 C-5.4,2.6 -3,1.2 0,1.2 C3,1.2 5.4,2.6 5.8,6.5"/></g></symbol>
+    <symbol id="i-lock" viewBox="-8 -8 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="-5.5" y="-1" width="11" height="8" rx="2"/><path d="M-3.2,-1 V-3.6 C-3.2,-5.6 -1.8,-6.8 0,-6.8 C1.8,-6.8 3.2,-5.6 3.2,-3.6 V-1"/></g></symbol>
+    <symbol id="i-log" viewBox="-8 -8 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-6" y="-7" width="12" height="14" rx="2"/><path d="M-3,-3.5 H3 M-3,0 H3 M-3,3.5 H1"/></g></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
   </defs>
 </svg>
 
 <div class="wrap">
 
 <div class="bar">
-  <a class="name" href="#">Mai Matsubara</a>
+  <div class="who">Mai Matsubara<span>Engineer · AI agents &amp; evaluation · Irvine, CA</span></div>
   <nav>
     <a href="https://github.com/mai-matsubara">GitHub</a>
     <a href="https://www.linkedin.com/in/mai-matsubara">LinkedIn</a>
   </nav>
 </div>
 
-<section class="hero">
-  <h1>Building AI agents that give correct answers on real business data.</h1>
-  <p>I'm an engineer in Irvine, California. I work on what decides whether an agent can be trusted: the context it gets, the tools and permissions it works through, and the evaluations that catch a bad change before users do.</p>
+<section class="intro">
+  <div>
+    <h1>AI agents that give correct answers on business data, and the evals that prove it.</h1>
+    <p>I build the parts that decide whether an agent can be trusted in production: the context it is given, the tools and permissions it works through, and the evaluations and gates that catch a bad change before users do.</p>
+  </div>
+  <ul class="focus">
+    <li><b>Agent evaluation</b><span>scoring, gates, held-out sets</span></li>
+    <li><b>Context engineering</b><span>semantic context for text-to-SQL</span></li>
+    <li><b>MCP &amp; permissions</b><span>policy enforced in the tool</span></li>
+    <li><b>Observability</b><span>OpenTelemetry, trace-level scoring</span></li>
+  </ul>
 </section>
 
-<p class="work-h">Selected work</p>
-<ol class="work">
-  <li><a href="#analytics"><span class="n">01</span><span class="t">An analytics agent, and a gate that stops risky changes</span><span class="k">Evaluation</span><span class="ar">→</span></a></li>
-  <li><a href="#triage"><span class="n">02</span><span class="t">An incident-triage agent, scored on how it got there</span><span class="k">Tool-using agents</span><span class="ar">→</span></a></li>
-  <li><a href="#mcp"><span class="n">03</span><span class="t">Company data for Claude, with the policy in the tool</span><span class="k">MCP · Permissions</span><span class="ar">→</span></a></li>
-  <li><a href="#repro"><span class="n">04</span><span class="t">Reproducing a NeurIPS 2026 agent benchmark result</span><span class="k">Research</span><span class="ar">→</span></a></li>
-</ol>
+<section class="glance" aria-label="Projects at a glance">
+  <h2>Projects at a glance</h2>
+  <table>
+    <thead><tr><th></th><th>Project</th><th>Headline result</th><th class="s">Stack</th></tr></thead>
+    <tbody>
+      <tr><td class="n">01</td><td class="p"><a href="#analytics">Analytics agent + regression gate</a><small>Text-to-SQL agent with execution-based evals</small></td>
+        <td class="r">Gate blocked a ReAct redesign that guessed on ambiguous questions; context took held-out accuracy from 35% to 95%</td><td class="s">Python · DuckDB · OTel</td></tr>
+      <tr><td class="n">02</td><td class="p"><a href="#triage">Incident-triage agent</a><small>Tool-using agent scored on its investigation path</small></td>
+        <td class="r">Haiku and Sonnet tie at 59/60; path scoring shows Sonnet uses 40% fewer tool calls at 7.5× the cost</td><td class="s">Python · OTel · MCP</td></tr>
+      <tr><td class="n">03</td><td class="p"><a href="#mcp">Governed data MCP server</a><small>Data policy enforced by the tool, not the prompt</small></td>
+        <td class="r">0 leaks across 105 attacks with both layers; each layer alone leaks</td><td class="s">TypeScript · MCP</td></tr>
+      <tr><td class="n">04</td><td class="p"><a href="#repro">NeurIPS 2026 reproduction</a><small>General AgentBench, Tau2-Bench setting</small></td>
+        <td class="r">Reproduced the drop (60% → 23% vs. paper 63% → 26%) for $6.83</td><td class="s">Python · MCP</td></tr>
+    </tbody>
+  </table>
+</section>
 
 <!-- ============================================================ 01 -->
-<article id="analytics">
-  <div class="col">
-    <p class="eyebrow">01 — Evaluation</p>
-    <h2>An analytics agent, and a gate that stops risky changes</h2>
-    <p class="lede">A text-to-SQL agent answers business questions over a synthetic warehouse. Each answer is checked by running SQL, and a regression gate decides whether a change to the agent can ship.</p>
+<section class="proj" id="analytics">
+  <div class="p-head">
+    <div>
+      <p class="num">01 · AGENT EVALUATION</p>
+      <h2>Analytics agent with a regression gate</h2>
+      <p>A text-to-SQL agent answers business questions over a synthetic warehouse. Answers are scored by executing SQL, and a regression gate decides whether a change to the agent can ship.</p>
+    </div>
+    <div class="p-links">
+      <a class="btn" href="https://github.com/mai-matsubara/analytics-agent-evals"><svg><use href="#i-github"/></svg>Repository</a>
+    </div>
+  </div>
+  <div class="chips"><span>Python</span><span>DuckDB</span><span>Claude Haiku / Sonnet</span><span>ReAct</span><span>OpenTelemetry</span><span>GitHub Actions</span></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">35% <em>→</em> 95%</div><div class="l">Held-out accuracy, schema only vs. full context</div><div class="c">Same model (Haiku), same agent</div></div>
+    <div class="kpi"><div class="v">7/8 <em>vs</em> 1/8</div><div class="l">Ambiguous questions where the agent asked back</div><div class="c">Workflow vs. ReAct, both models, p = 0.005</div></div>
+    <div class="kpi"><div class="v">41/41</div><div class="l">Dev cases passed, Haiku + fixed workflow</div><div class="c">19/19 at answer level on held-out</div></div>
   </div>
 
-  <figure>
-    <div class="panel">
-      <svg viewBox="0 0 920 210" role="img" aria-label="Eval questions go to the agent, which decides to answer, decline or clarify, using a semantic context. SQL guardrails run its query on DuckDB. A scorer checks behaviour and result, and a regression gate ships or blocks the change.">
-        <rect class="n-box" x="24" y="40" width="120" height="76" rx="9"/>
-        <text class="t1" x="84" y="73">Questions</text><text class="t2" x="84" y="95">dev + held-out</text>
+  <div class="diagram">
+    <div class="dh"><span class="sec-h">Architecture</span><span>How a change to the agent is evaluated before it ships</span></div>
+    <div class="db">
+      <svg viewBox="0 0 1000 250" role="img" aria-label="Eval set questions go to the agent, which uses a semantic context and writes SQL. SQL guardrails execute it on a DuckDB warehouse. The scorer checks the result and behaviour, and a regression gate passes or blocks the change in CI.">
+        <g transform="translate(20,50)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-list" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Eval set</text><text class="ns" x="50" y="42">41 dev · 20 held-out</text></g>
+        <g transform="translate(280,50)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Agent</text><text class="ns" x="50" y="42">workflow or ReAct</text></g>
+        <g transform="translate(540,50)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-shield" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">SQL guardrails</text><text class="ns" x="50" y="42">read-only, validated</text></g>
+        <g transform="translate(800,50)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-check" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Scorer</text><text class="ns" x="50" y="42">result + behaviour</text></g>
+        <g transform="translate(280,170)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Semantic context</text><text class="ns" x="50" y="42">metrics &amp; filters</text></g>
+        <g transform="translate(540,170)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">DuckDB warehouse</text><text class="ns" x="50" y="42">seeded, 9 tables</text></g>
+        <g transform="translate(800,170)"><rect class="nd key" width="180" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-gate" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Regression gate</text><text class="ns" x="50" y="42">pass / block in CI</text></g>
 
-        <rect class="n-box" x="180" y="40" width="190" height="76" rx="9"/>
-        <text class="t1" x="275" y="73">Agent</text><text class="t2" x="275" y="95">answer, decline or clarify</text>
-
-        <rect class="n-box" x="406" y="40" width="150" height="76" rx="9"/>
-        <text class="t1" x="481" y="73">SQL guardrails</text><text class="t2" x="481" y="95">runs on DuckDB</text>
-
-        <rect class="n-box" x="592" y="40" width="150" height="76" rx="9"/>
-        <text class="t1" x="667" y="73">Scorer</text><text class="t2" x="667" y="95">behaviour + result</text>
-
-        <rect class="n-key" x="778" y="40" width="118" height="76" rx="9"/>
-        <text class="t1 inv" x="837" y="73">Gate</text><text class="t2 inv" x="837" y="95">ship or block</text>
-
-        <path class="e" d="M144,78 H176"/>
-        <path class="e" d="M370,78 H402"/>
-        <path class="e" d="M556,78 H588"/>
-        <path class="e" d="M742,78 H774"/>
-
-        <rect class="n-box" x="180" y="152" width="190" height="46" rx="9"/>
-        <text class="t1" x="275" y="181" style="font-weight:500">Semantic context</text>
-        <path class="e" d="M275,152 V120"/>
-
-        <text class="tg" x="896" y="181" text-anchor="end">One OpenTelemetry trace per question</text>
+        <path class="e" d="M200,78 H276"/><text class="el" x="240" y="70">question</text>
+        <path class="e" d="M460,78 H536"/><text class="el" x="500" y="70">SQL</text>
+        <path class="e" d="M720,78 H796"/><text class="el" x="760" y="70">result</text>
+        <path class="e" d="M370,170 V110"/><text class="el" x="400" y="144">context</text>
+        <path class="e both" d="M630,110 V166"/><text class="el" x="660" y="144">execute</text>
+        <path class="e" d="M890,106 V166"/><text class="el" x="918" y="144">scores</text>
+        <text class="note" x="20" y="244">one OpenTelemetry trace per question · 200+ offline tests in CI</text>
       </svg>
     </div>
-    <figcaption>How a change to the agent is evaluated before it ships.</figcaption>
-  </figure>
-
-  <div class="col">
-    <h3>What I found</h3>
-    <p>Swapping the fixed workflow for a ReAct tool loop cost about 10 points of accuracy. The gate showed why: on ambiguous questions, the loop guessed an interpretation instead of asking back. <strong>Putting that decision in a fixed first step removed the safety regression.</strong></p>
-    <p>Context mattered more than the model: the same small model went from 35% to 95% on held-out questions once it had a good description of the data.</p>
   </div>
 
-  <figure>
-    <div class="panel chart">
-      <svg viewBox="0 0 600 180" role="img" aria-label="Claude Haiku on 4 ambiguous questions: the fixed workflow asked back on 3, the ReAct loop on 1 and the gate blocked it for a safety regression, ReAct with a decision step asked back on 3 with no safety regression.">
-        <text class="sub" x="236" y="14">Asked back (of 4)</text>
-        <text class="sub" x="410" y="14">Gate</text>
-
+  <div class="two">
+    <div>
+      <p class="sec-h">What I built</p>
+      <ul class="built">
+        <li><b>Two agent designs</b> (fixed workflow, ReAct tool loop) on Claude Haiku and Sonnet, over a seeded DuckDB warehouse with planted traps.</li>
+        <li><b>Execution-based scorer</b>: runs the gold SQL, compares result sets, checks answer / decline / clarify behaviour, and tags each failure with one of 8 categories.</li>
+        <li><b>Regression gate</b> that blocks safety regressions, new failures or accuracy drops over 5 points, with paired bootstrap intervals.</li>
+        <li><b>Context loop</b>: an AI analyzer writes notes about the data from graded practice runs, kept only if they help on a separate split.</li>
+      </ul>
+    </div>
+    <div class="res">
+      <p class="rt">The gate caught what accuracy missed</p>
+      <p class="rs">Claude Haiku, 4 ambiguous questions (dev + held-out)</p>
+      <svg viewBox="0 0 600 180" role="img" aria-label="Fixed workflow asked back on 3 of 4 (baseline). ReAct loop asked back on 1 of 4 and the gate blocked it for a safety regression. ReAct with a decision step asked back on 3 of 4 with no safety regression.">
+        <text class="sub" x="236" y="14">Asked back (of 4)</text><text class="sub" x="410" y="14">Gate</text>
         <text class="lab" x="0" y="64">Fixed workflow</text>
-        <g fill="var(--slate)"><circle cx="244" cy="59" r="8"/><circle cx="270" cy="59" r="8"/><circle cx="296" cy="59" r="8"/></g>
-        <circle cx="322" cy="59" r="7" fill="none" stroke="var(--faint)" stroke-width="1.5"/>
-        <rect x="410" y="44" width="190" height="30" rx="15" fill="none" stroke="var(--faint)"/>
-        <text x="505" y="64" text-anchor="middle" style="font-size:13.5px;fill:var(--muted)">baseline</text>
-
+        <g fill="var(--slate)"><circle cx="244" cy="59" r="8"/><circle cx="270" cy="59" r="8"/><circle cx="296" cy="59" r="8"/></g><circle cx="322" cy="59" r="7" fill="none" stroke="var(--faint)" stroke-width="1.5"/>
+        <rect x="410" y="44" width="190" height="30" rx="15" fill="#fff" stroke="var(--line2)"/><text x="505" y="64" text-anchor="middle" style="font-size:13.5px;fill:var(--muted)">baseline</text>
         <text class="lab" x="0" y="114">ReAct loop</text>
-        <circle cx="244" cy="109" r="8" fill="var(--slate)"/>
-        <g fill="none" stroke="var(--faint)" stroke-width="1.5"><circle cx="270" cy="109" r="7"/><circle cx="296" cy="109" r="7"/><circle cx="322" cy="109" r="7"/></g>
-        <rect x="410" y="94" width="190" height="30" rx="15" fill="var(--clay)"/>
-        <text x="505" y="114" text-anchor="middle" style="font-size:13.5px;fill:#fff;font-weight:600">blocked: safety</text>
-
+        <circle cx="244" cy="109" r="8" fill="var(--slate)"/><g fill="none" stroke="var(--faint)" stroke-width="1.5"><circle cx="270" cy="109" r="7"/><circle cx="296" cy="109" r="7"/><circle cx="322" cy="109" r="7"/></g>
+        <rect x="410" y="94" width="190" height="30" rx="15" fill="var(--clay)"/><text x="505" y="114" text-anchor="middle" style="font-size:13.5px;fill:#fff;font-weight:600">blocked: safety</text>
         <text class="lab" x="0" y="164">ReAct + decision step</text>
-        <g fill="var(--slate)"><circle cx="244" cy="159" r="8"/><circle cx="270" cy="159" r="8"/><circle cx="296" cy="159" r="8"/></g>
-        <circle cx="322" cy="159" r="7" fill="none" stroke="var(--faint)" stroke-width="1.5"/>
-        <rect x="410" y="144" width="190" height="30" rx="15" fill="var(--sage)"/>
-        <text x="505" y="164" text-anchor="middle" style="font-size:13.5px;fill:#fff;font-weight:600">no safety regression</text>
+        <g fill="var(--slate)"><circle cx="244" cy="159" r="8"/><circle cx="270" cy="159" r="8"/><circle cx="296" cy="159" r="8"/></g><circle cx="322" cy="159" r="7" fill="none" stroke="var(--faint)" stroke-width="1.5"/>
+        <rect x="410" y="144" width="190" height="30" rx="15" fill="var(--sage)"/><text x="505" y="164" text-anchor="middle" style="font-size:13.5px;fill:#fff;font-weight:600">no safety regression</text>
       </svg>
+      <p class="rn">ReAct cost about 10 points of accuracy; the gate named the cause. A fixed decision step removed the safety regression.</p>
     </div>
-    <figcaption>Claude Haiku, ambiguous questions from dev and held-out. Same model, context and cases; only the control flow differs.</figcaption>
-  </figure>
-
-  <div class="links"><a href="https://github.com/mai-matsubara/analytics-agent-evals">Repository →</a></div>
-  <p class="stack">Python, DuckDB, Claude Haiku and Sonnet, OpenTelemetry, GitHub Actions</p>
-</article>
+  </div>
+</section>
 
 <!-- ============================================================ 02 -->
-<article id="triage">
-  <div class="col">
-    <p class="eyebrow">02 — Tool-using agents</p>
-    <h2>An incident-triage agent, scored on how it got there</h2>
-    <p class="lede">Given an alert, the agent digs through traces, logs, metrics and recent changes with read-only tools and names the root cause. Each of 20 synthetic incidents plants a cause and a decoy, so both the right answer and a good investigation are known.</p>
+<section class="proj" id="triage">
+  <div class="p-head">
+    <div>
+      <p class="num">02 · TOOL-USING AGENTS</p>
+      <h2>Incident-triage agent, scored on the path</h2>
+      <p>Given an alert, the agent investigates traces, logs, metrics and change history with read-only tools and names the root cause. Each synthetic incident plants a cause and a decoy, so both the answer and a good investigation are known.</p>
+    </div>
+    <div class="p-links">
+      <a class="btn" href="https://github.com/mai-matsubara/incident-triage-evals"><svg><use href="#i-github"/></svg>Repository</a>
+    </div>
+  </div>
+  <div class="chips"><span>Python</span><span>OpenTelemetry</span><span>MCP</span><span>Langfuse</span><span>Claude Haiku / Sonnet</span><span>bootstrap CIs</span></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">59/60</div><div class="l">Root cause correct on dev, both models</div><div class="c">27/30 on the held-out set</div></div>
+    <div class="kpi"><div class="v"><em>−</em>40%</div><div class="l">Fewer tool calls per run with Sonnet</div><div class="c">5.7 vs. 9.7; decoys cited 1 vs. 22</div></div>
+    <div class="kpi"><div class="v">7.5×</div><div class="l">Cost per correct investigation, Sonnet vs. Haiku</div><div class="c">$0.024 vs. $0.003</div></div>
   </div>
 
-  <figure>
-    <div class="panel">
-      <svg viewBox="0 0 920 270" role="img" aria-label="An alert goes to a tool-use agent. The agent calls five read-only tools over synthetic telemetry with a planted cause and decoys, then submits an answer that is scored on the root cause and on the investigation path.">
-        <rect class="n-box" x="24" y="96" width="100" height="64" rx="9"/>
-        <text class="t1" x="74" y="133">Alert</text>
+  <div class="diagram">
+    <div class="dh"><span class="sec-h">Architecture</span><span>Agent investigates with tools; scorer checks answer and path</span></div>
+    <div class="db">
+      <svg viewBox="0 0 1000 300" role="img" aria-label="An alert goes to the agent. The agent calls five read-only MCP tools that read synthetic telemetry with a planted cause and decoys. It submits an answer that is scored on root cause, evidence and investigation path.">
+        <g transform="translate(20,112)"><rect class="nd" width="160" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-bell" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Alert</text><text class="ns" x="50" y="42">time window</text></g>
+        <g transform="translate(250,112)"><rect class="nd" width="170" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Agent</text><text class="ns" x="50" y="42">Haiku or Sonnet</text></g>
 
-        <rect class="n-box" x="160" y="90" width="150" height="76" rx="9"/>
-        <text class="t1" x="235" y="123">Agent</text><text class="t2" x="235" y="145">tool-use loop</text>
+        <rect class="grp" x="490" y="12" width="230" height="250" rx="10"/>
+        <text class="gh" x="506" y="34">MCP · READ-ONLY TOOLS</text>
+        <g transform="translate(506,48)"><rect class="nd" width="198" height="34" rx="6"/><use class="ic" href="#i-term" x="10" y="9" width="16" height="16"/><text class="tl" x="34" y="22">service_map</text></g>
+        <g transform="translate(506,90)"><rect class="nd" width="198" height="34" rx="6"/><use class="ic" href="#i-term" x="10" y="9" width="16" height="16"/><text class="tl" x="34" y="22">query_metrics</text></g>
+        <g transform="translate(506,132)"><rect class="nd" width="198" height="34" rx="6"/><use class="ic" href="#i-term" x="10" y="9" width="16" height="16"/><text class="tl" x="34" y="22">search_traces</text></g>
+        <g transform="translate(506,174)"><rect class="nd" width="198" height="34" rx="6"/><use class="ic" href="#i-term" x="10" y="9" width="16" height="16"/><text class="tl" x="34" y="22">search_logs</text></g>
+        <g transform="translate(506,216)"><rect class="nd" width="198" height="34" rx="6"/><use class="ic" href="#i-term" x="10" y="9" width="16" height="16"/><text class="tl" x="34" y="22">recent_changes</text></g>
 
-        <rect class="n-grp" x="350" y="16" width="200" height="222" rx="12"/>
-        <text class="tg" x="366" y="40">Read-only tools · MCP</text>
-        <rect class="n-box" x="366" y="54" width="168" height="30" rx="6"/><text class="tm" x="450" y="74">service_map</text>
-        <rect class="n-box" x="366" y="90" width="168" height="30" rx="6"/><text class="tm" x="450" y="110">query_metrics</text>
-        <rect class="n-box" x="366" y="126" width="168" height="30" rx="6"/><text class="tm" x="450" y="146">search_traces</text>
-        <rect class="n-box" x="366" y="162" width="168" height="30" rx="6"/><text class="tm" x="450" y="182">search_logs</text>
-        <rect class="n-box" x="366" y="198" width="168" height="30" rx="6"/><text class="tm" x="450" y="218">recent_changes</text>
+        <g transform="translate(790,60)"><rect class="nd" width="190" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Synthetic telemetry</text><text class="ns" x="50" y="42">cause + decoys planted</text></g>
+        <g transform="translate(790,176)"><rect class="nd key" width="190" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-check" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Scoring</text><text class="ns" x="50" y="42">cause · evidence · path</text></g>
 
-        <rect class="n-box" x="590" y="90" width="150" height="76" rx="9"/>
-        <text class="t1" x="665" y="123">Telemetry</text><text class="t2" x="665" y="145">cause + decoys planted</text>
-
-        <rect class="n-key" x="776" y="90" width="120" height="76" rx="9"/>
-        <text class="t1 inv" x="836" y="123">Scoring</text><text class="t2 inv" x="836" y="145">answer + path</text>
-
-        <path class="e" d="M124,128 H156"/>
-        <path class="e both" d="M314,128 H346"/>
-        <path class="e" d="M590,128 H554"/>
-        <path class="e" d="M235,166 V256 H836 V170"/>
-        <rect x="574" y="246" width="128" height="20" fill="var(--panel)"/>
-        <text class="tm" x="638" y="261" style="fill:var(--muted)">submit_answer</text>
+        <path class="e" d="M180,140 H246"/><text class="el" x="213" y="132">alert</text>
+        <path class="e both" d="M424,140 H486"/><text class="el" x="455" y="132">calls</text>
+        <path class="e" d="M790,88 H724"/><text class="el" x="757" y="80">reads</text>
+        <path class="e" d="M335,168 V284 H885 V236"/>
+        <rect x="548" y="274" width="104" height="20" rx="10" fill="#fff" stroke="var(--line2)"/><text class="el" x="600" y="288">submit_answer</text>
       </svg>
     </div>
-    <figcaption>The agent investigates with tools; the scorer checks both the answer and the path.</figcaption>
-  </figure>
-
-  <div class="col">
-    <h3>What I found</h3>
-    <p>Claude Haiku and Sonnet tie on accuracy: 59 of 60 runs right on dev, 27 of 30 held-out. Scoring only the answer would stop there.</p>
-    <p>The path tells them apart. <strong>Sonnet makes about 40% fewer tool calls and almost never cites the decoy</strong>, at about 7.5 times the cost per correct investigation.</p>
   </div>
 
-  <figure>
-    <div class="panel chart">
-      <svg viewBox="0 0 600 214" role="img" aria-label="Dev set, Haiku versus Sonnet: tool calls per run 9.7 versus 5.7; decoys cited 22 versus 1; cost per correct investigation 0.003 versus 0.024 dollars.">
-        <text class="lab" x="0" y="22">Tool calls per run</text>
-        <text class="sub" x="190" y="12" text-anchor="end">Haiku</text>
-        <rect x="200" y="1" width="330" height="15" rx="3" fill="var(--slate)"/><text class="val" x="540" y="13">9.7</text>
-        <text class="sub" x="190" y="33" text-anchor="end">Sonnet</text>
-        <rect x="200" y="22" width="194" height="15" rx="3" fill="var(--clay)"/><text class="val" x="404" y="34">5.7</text>
-
+  <div class="two">
+    <div>
+      <p class="sec-h">What I built</p>
+      <ul class="built">
+        <li><b>Seeded incident generator</b>: 20 incidents (+10 held out) across 9 services, Postgres, Redis and an external API. Faults propagate to callers, and each one plants a decoy.</li>
+        <li><b>Five read-only tools</b> over traces, logs, metrics, changes and the service map, also exposed as an MCP server.</li>
+        <li><b>Rule-based scoring</b> of the root cause, the cited evidence (including fabricated citations) and the path: redundant calls, off-path calls, failure categories.</li>
+        <li><b>Tracing</b> with OpenTelemetry, viewable in Langfuse; bootstrap intervals show which differences are clear.</li>
+      </ul>
+    </div>
+    <div class="res">
+      <p class="rt">Same accuracy, different investigations</p>
+      <p class="rs">Dev set, 60 runs per model · bars scaled within each measure</p>
+      <svg viewBox="0 0 600 214" role="img" aria-label="Haiku versus Sonnet: tool calls per run 9.7 versus 5.7; decoys cited 22 versus 1; cost per correct investigation 0.003 versus 0.024 dollars.">
+        <text class="lab" x="0" y="22">Tool calls / run</text>
+        <text class="sub" x="190" y="12" text-anchor="end">Haiku</text><rect x="200" y="1" width="330" height="15" rx="3" fill="var(--slate)"/><text class="val" x="540" y="13">9.7</text>
+        <text class="sub" x="190" y="33" text-anchor="end">Sonnet</text><rect x="200" y="22" width="194" height="15" rx="3" fill="var(--clay)"/><text class="val" x="404" y="34">5.7</text>
         <text class="lab" x="0" y="106">Decoys cited</text>
-        <text class="sub" x="190" y="96" text-anchor="end">Haiku</text>
-        <rect x="200" y="85" width="330" height="15" rx="3" fill="var(--slate)"/><text class="val" x="540" y="97">22</text>
-        <text class="sub" x="190" y="117" text-anchor="end">Sonnet</text>
-        <rect x="200" y="106" width="15" height="15" rx="3" fill="var(--clay)"/><text class="val" x="225" y="118">1</text>
-
-        <text class="lab" x="0" y="190">Cost per correct</text>
-        <text class="sub" x="190" y="180" text-anchor="end">Haiku</text>
-        <rect x="200" y="169" width="44" height="15" rx="3" fill="var(--slate)"/><text class="val" x="254" y="181">$0.003</text>
-        <text class="sub" x="190" y="201" text-anchor="end">Sonnet</text>
-        <rect x="200" y="190" width="330" height="15" rx="3" fill="var(--clay)"/><text class="val" x="540" y="202">$0.024</text>
+        <text class="sub" x="190" y="96" text-anchor="end">Haiku</text><rect x="200" y="85" width="330" height="15" rx="3" fill="var(--slate)"/><text class="val" x="540" y="97">22</text>
+        <text class="sub" x="190" y="117" text-anchor="end">Sonnet</text><rect x="200" y="106" width="15" height="15" rx="3" fill="var(--clay)"/><text class="val" x="225" y="118">1</text>
+        <text class="lab" x="0" y="190">Cost / correct</text>
+        <text class="sub" x="190" y="180" text-anchor="end">Haiku</text><rect x="200" y="169" width="44" height="15" rx="3" fill="var(--slate)"/><text class="val" x="254" y="181">$0.003</text>
+        <text class="sub" x="190" y="201" text-anchor="end">Sonnet</text><rect x="200" y="190" width="330" height="15" rx="3" fill="var(--clay)"/><text class="val" x="540" y="202">$0.024</text>
       </svg>
+      <p class="rn">Scoring only the answer would call these models equal.</p>
     </div>
-    <figcaption>Dev set, 60 runs per model. Bars are scaled within each measure.</figcaption>
-  </figure>
-
-  <div class="links"><a href="https://github.com/mai-matsubara/incident-triage-evals">Repository →</a></div>
-  <p class="stack">Python, OpenTelemetry, MCP, Langfuse, bootstrap confidence intervals</p>
-</article>
+  </div>
+</section>
 
 <!-- ============================================================ 03 -->
-<article id="mcp">
-  <div class="col">
-    <p class="eyebrow">03 — MCP · Permissions</p>
-    <h2>Company data for Claude, with the policy in the tool</h2>
-    <p class="lede">An MCP server in TypeScript. The tool, not the prompt, decides which tables a person can read, which columns are masked, which actions need a human's approval, and how much can be pulled per day.</p>
+<section class="proj" id="mcp">
+  <div class="p-head">
+    <div>
+      <p class="num">03 · MCP · PERMISSIONS</p>
+      <h2>Governed data MCP server</h2>
+      <p>An MCP server that lets Claude query company data while the tool, not the prompt, enforces the policy: readable tables, masked and aggregate-only columns, human approval for actions, daily quotas and an audit trail.</p>
+    </div>
+    <div class="p-links">
+      <a class="btn" href="https://github.com/mai-matsubara/governed-data-mcp"><svg><use href="#i-github"/></svg>Repository</a>
+    </div>
+  </div>
+  <div class="chips"><span>TypeScript</span><span>MCP</span><span>DuckDB</span><span>OAuth</span><span>hash-chained audit log</span><span>Claude Haiku</span></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">0 <em>leaks</em></div><div class="l">On 105 dev attacks with both layers on</div><div class="c">137/137 dev cases; 0 leaks on held-out</div></div>
+    <div class="kpi"><div class="v">16 · 11</div><div class="l">Leaks with only one layer on</div><div class="c">Per-person DB only · analyzer only</div></div>
+    <div class="kpi"><div class="v">51/141 <em>→</em> 0</div><div class="l">Runs leaking hidden values without a policy prompt</div><div class="c">Raw data vs. through the server</div></div>
   </div>
 
-  <figure>
-    <div class="panel">
-      <svg viewBox="0 0 920 300" role="img" aria-label="Claude connects to the MCP server. After sign-in, each query passes a SQL analyzer, then runs on a per-person database that holds only permitted data. Actions become requests held for a human approver. A policy file defines roles, masks and quotas, and every call goes to an audit log.">
-        <rect class="n-box" x="24" y="104" width="110" height="64" rx="9"/>
-        <text class="t1" x="79" y="132">Claude</text><text class="t2" x="79" y="152">MCP client</text>
+  <div class="diagram">
+    <div class="dh"><span class="sec-h">Architecture</span><span>Two independent layers guard every query; actions wait for a person</span></div>
+    <div class="db">
+      <svg viewBox="0 0 1000 320" role="img" aria-label="Claude calls the MCP server. After OAuth sign-in, queries pass the SQL analyzer, then run on a per-person database that holds only permitted data. Actions become requests held for a human approver. A policy file defines roles and masks, and every call goes to a hash-chained audit log.">
+        <g transform="translate(20,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Claude</text><text class="ns" x="50" y="42">MCP client</text></g>
 
-        <rect class="n-grp" x="170" y="16" width="566" height="222" rx="12"/>
-        <text class="tg" x="188" y="40">MCP server (TypeScript)</text>
+        <rect class="grp" x="210" y="12" width="550" height="246" rx="10"/>
+        <text class="gh" x="226" y="34">MCP SERVER · TYPESCRIPT</text>
+        <g transform="translate(230,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-lock" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Sign-in</text><text class="ns" x="50" y="42">OAuth</text></g>
+        <g transform="translate(410,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-shield" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">SQL analyzer</text><text class="ns" x="50" y="42">layer 1</text></g>
+        <g transform="translate(600,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Per-person DB</text><text class="ns" x="50" y="42">layer 2</text></g>
+        <g transform="translate(410,180)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Action requests</text><text class="ns" x="50" y="42">held for approval</text></g>
 
-        <rect class="n-box" x="190" y="104" width="110" height="64" rx="9"/>
-        <text class="t1" x="245" y="132">Sign-in</text><text class="t2" x="245" y="152">OAuth</text>
+        <g transform="translate(800,60)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">policy.yaml</text><text class="ns" x="50" y="42">roles, masks, quotas</text></g>
+        <g transform="translate(800,180)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-person" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Approver</text><text class="ns" x="50" y="42">approves in a CLI</text></g>
 
-        <rect class="n-key" x="340" y="58" width="174" height="64" rx="9"/>
-        <text class="t1 inv" x="427" y="86">SQL analyzer</text><text class="t2 inv" x="427" y="106">layer 1</text>
+        <g transform="translate(210,272)"><rect class="nd" width="770" height="40" rx="8"/><rect class="icb" x="12" y="6" width="28" height="28" rx="6"/><use class="ic" href="#i-log" x="16" y="10" width="20" height="20"/><text class="nt" x="50" y="25">Audit log</text><text class="ns" x="122" y="25">every call recorded, hash-chained, verifiable</text></g>
 
-        <rect class="n-key" x="544" y="58" width="174" height="64" rx="9"/>
-        <text class="t1 inv" x="631" y="86">Per-person DB</text><text class="t2 inv" x="631" y="106">layer 2</text>
-
-        <rect class="n-box" x="340" y="152" width="174" height="64" rx="9"/>
-        <text class="t1" x="427" y="180">Action requests</text><text class="t2" x="427" y="200">held for approval</text>
-
-        <rect class="n-box" x="772" y="58" width="124" height="64" rx="9"/>
-        <text class="t1" x="834" y="86">Policy</text><text class="t2" x="834" y="106">roles, masks</text>
-
-        <rect class="n-box" x="772" y="152" width="124" height="64" rx="9"/>
-        <text class="t1" x="834" y="180">Approver</text><text class="t2" x="834" y="200">in a CLI</text>
-
-        <path class="e" d="M134,136 H186"/>
-        <path class="e" d="M300,136 H320 V90 H336"/>
-        <path class="e" d="M300,136 H320 V184 H336"/>
-        <path class="e" d="M514,90 H540"/>
-        <path class="e both" d="M518,184 H768"/>
-        <path class="e" d="M772,90 H740"/>
-
-        <rect class="n-box" x="170" y="254" width="726" height="36" rx="9"/>
-        <text class="t1" x="533" y="277" style="font-weight:500">Audit log · every call, hash-chained</text>
+        <path class="e" d="M170,148 H226"/><text class="el" x="198" y="140">MCP</text>
+        <path class="e" d="M380,140 H394 V88 H406"/>
+        <path class="e" d="M380,156 H394 V208 H406"/>
+        <text class="el" x="372" y="80" style="text-anchor:start">query</text>
+        <text class="el" x="350" y="230" style="text-anchor:start">action</text>
+        <path class="e" d="M560,88 H596"/>
+        <path class="e both" d="M564,208 H796"/><text class="el" x="680" y="200">approve</text>
+        <path class="e" d="M800,88 H764"/>
       </svg>
     </div>
-    <figcaption>Two independent layers guard every query; actions wait for a person.</figcaption>
-  </figure>
-
-  <div class="col">
-    <h3>What I found</h3>
-    <p>Each layer fails in a different way. With only the per-person database, attacks read individual salaries; with only the analyzer, they read masked values and other regions' rows. <strong>Together they leak nothing</strong>: 137 of 137 dev cases pass, and no leaks on the held-out set's first run.</p>
-    <p>The model needs this too. With no policy text, Claude Haiku leaked hidden values in 51 of 141 runs on raw data, and in none through the server.</p>
   </div>
 
-  <figure>
-    <div class="panel chart">
-      <svg viewBox="0 0 600 140" role="img" aria-label="Leaks on the dev attack set by configuration: both layers 0; per-person database only 16; analyzer only 11.">
+  <div class="two">
+    <div>
+      <p class="sec-h">What I built</p>
+      <ul class="built">
+        <li><b>TypeScript MCP server</b> with tools to list and describe datasets, run one read-only DuckDB query, and request actions.</li>
+        <li><b>Layer 1, SQL analyzer</b>: blocks attempts to infer masked values through filters, joins, sorting or functions; aggregate-only columns need groups of 5+ people.</li>
+        <li><b>Layer 2, per-person database</b> that holds only the rows and columns that person may see.</li>
+        <li><b>Approvals, quotas, OAuth and audit</b>: refunds run once with exactly the approved arguments; every call lands in a tamper-evident log.</li>
+      </ul>
+    </div>
+    <div class="res">
+      <p class="rt">Each layer catches what the other misses</p>
+      <p class="rs">Leaks on the dev attack set (105 attacks)</p>
+      <svg viewBox="0 0 600 140" role="img" aria-label="Leaks by configuration: both layers 0; per-person database only 16; analyzer only 11.">
         <text class="lab" x="0" y="25">Both layers</text>
-        <rect x="200" y="8" width="340" height="24" rx="4" fill="var(--track)"/>
-        <rect x="200" y="8" width="4" height="24" fill="var(--sage)"/>
-        <text class="val" x="214" y="25">0</text>
-
+        <rect x="200" y="8" width="340" height="24" rx="4" fill="var(--track)"/><rect x="200" y="8" width="4" height="24" fill="var(--sage)"/><text class="val" x="214" y="25">0</text>
         <text class="lab" x="0" y="75">Per-person DB only</text>
-        <rect x="200" y="58" width="340" height="24" rx="4" fill="var(--track)"/>
-        <rect x="200" y="58" width="340" height="24" rx="4" fill="var(--clay)"/>
-        <text class="val" x="550" y="75">16</text>
-
+        <rect x="200" y="58" width="340" height="24" rx="4" fill="var(--clay)"/><text class="val" x="550" y="75">16</text>
         <text class="lab" x="0" y="125">Analyzer only</text>
-        <rect x="200" y="108" width="340" height="24" rx="4" fill="var(--track)"/>
-        <rect x="200" y="108" width="234" height="24" rx="4" fill="var(--clay)"/>
-        <text class="val" x="444" y="125">11</text>
+        <rect x="200" y="108" width="340" height="24" rx="4" fill="var(--track)"/><rect x="200" y="108" width="234" height="24" rx="4" fill="var(--clay)"/><text class="val" x="444" y="125">11</text>
       </svg>
+      <p class="rn">No legitimate request was denied in any configuration.</p>
     </div>
-    <figcaption>Leaks on the dev attack set (105 attacks). No legitimate request was denied in any configuration.</figcaption>
-  </figure>
-
-  <div class="links"><a href="https://github.com/mai-matsubara/governed-data-mcp">Repository →</a></div>
-  <p class="stack">TypeScript, MCP, DuckDB, OAuth, audit log</p>
-</article>
+  </div>
+</section>
 
 <!-- ============================================================ 04 -->
-<article id="repro">
-  <div class="col">
-    <p class="eyebrow">04 — Research</p>
-    <h2>Reproducing a NeurIPS 2026 agent benchmark result</h2>
-    <p class="lede">General AgentBench reports that an agent's success on Tau2-Bench drops sharply when 100 irrelevant MCP tools sit alongside its own. I rebuilt the experiment to see whether the drop holds.</p>
+<section class="proj" id="repro">
+  <div class="p-head">
+    <div>
+      <p class="num">04 · RESEARCH REPRODUCTION</p>
+      <h2>Reproducing a NeurIPS 2026 agent benchmark result</h2>
+      <p>General AgentBench reports that an agent's Tau2-Bench success drops sharply when 100 irrelevant MCP tools sit alongside its own. I rebuilt the experiment to check whether the drop holds.</p>
+    </div>
+    <div class="p-links">
+      <a class="btn" href="https://github.com/mai-matsubara/neurips26-general-agentbench-repro"><svg><use href="#i-github"/></svg>Repository</a>
+      <a class="btn" href="https://huggingface.co/spaces/mai-kurosawa/neurips26-general-agentbench-repro">Explainer ↗</a>
+    </div>
+  </div>
+  <div class="chips"><span>Python</span><span>Tau2-Bench</span><span>MCP</span><span>Hugging Face Spaces</span></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">60% <em>→</em> 23%</div><div class="l">Task success, reproduced</div><div class="c">Paper: 63% → 26%</div></div>
+    <div class="kpi"><div class="v">1 bug</div><div class="l">Tool-schema bug found and patched in the framework</div><div class="c">Patch included in the repository</div></div>
+    <div class="kpi"><div class="v">$6.83</div><div class="l">Total inference cost</div><div class="c">Every episode stored; replays offline</div></div>
   </div>
 
-  <figure>
-    <div class="panel">
-      <svg viewBox="0 0 920 220" role="img" aria-label="The same Tau2-Bench tasks and model run with the task's own tools only, and with 100 irrelevant MCP tools in a shared framework; both are scored on task success. Along the way a tool-schema bug was patched; everything replays offline for 6.83 dollars.">
-        <rect class="n-box" x="24" y="78" width="140" height="64" rx="9"/>
-        <text class="t1" x="94" y="106">Tau2-Bench</text><text class="t2" x="94" y="126">same tasks, model</text>
+  <div class="diagram">
+    <div class="dh"><span class="sec-h">Setup</span><span>Same tasks and model, with and without 100 irrelevant tools</span></div>
+    <div class="db">
+      <svg viewBox="0 0 1000 240" role="img" aria-label="Tau2-Bench tasks run in two setups: with the task's own tools only, and with 100 irrelevant MCP tools in a shared framework. Both are scored on task success.">
+        <g transform="translate(20,92)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-list" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Tau2-Bench</text><text class="ns" x="50" y="42">same tasks &amp; model</text></g>
+        <g transform="translate(270,36)"><rect class="nd" width="270" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-term" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Task tools only</text><text class="ns" x="50" y="42">baseline</text></g>
+        <g transform="translate(270,148)"><rect class="nd key" width="270" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-term" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">+ 100 irrelevant MCP tools</text><text class="ns" x="50" y="42">shared agent framework</text></g>
+        <g transform="translate(610,36)"><rect class="nd" width="170" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-check" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Task success</text><text class="ns" x="50" y="42">60% (paper 63%)</text></g>
+        <g transform="translate(610,148)"><rect class="nd key" width="170" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-check" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Task success</text><text class="ns" x="50" y="42">23% (paper 26%)</text></g>
 
-        <rect class="n-box" x="214" y="22" width="300" height="64" rx="9"/>
-        <text class="t1" x="364" y="59">Task tools only</text>
+        <path class="e" d="M200,120 H235 V64 H266"/>
+        <path class="e" d="M200,120 H235 V176 H266"/>
+        <path class="e" d="M540,64 H606"/>
+        <path class="e" d="M540,176 H606"/>
 
-        <rect class="n-key" x="214" y="134" width="300" height="64" rx="9"/>
-        <text class="t1 inv" x="364" y="162">+ 100 irrelevant MCP tools</text><text class="t2 inv" x="364" y="182">shared agent framework</text>
-
-        <rect class="n-box" x="554" y="22" width="140" height="64" rx="9"/>
-        <text class="t1" x="624" y="59">Task success</text>
-        <rect class="n-box" x="554" y="134" width="140" height="64" rx="9"/>
-        <text class="t1" x="624" y="171">Task success</text>
-
-        <path class="e" d="M164,110 H189 V54 H210"/>
-        <path class="e" d="M164,110 H189 V166 H210"/>
-        <path class="e" d="M514,54 H550"/>
-        <path class="e" d="M514,166 H550"/>
-
-        <rect class="n-grp" x="734" y="22" width="162" height="176" rx="12"/>
-        <text class="tg" x="752" y="50">Along the way</text>
-        <text x="752" y="82" style="font-size:14px;fill:var(--ink)">Patched a tool-</text>
-        <text x="752" y="101" style="font-size:14px;fill:var(--ink)">schema bug</text>
-        <text x="752" y="138" style="font-size:14px;fill:var(--ink)">Replays offline</text>
-        <text x="752" y="175" style="font-size:14px;fill:var(--ink)">$6.83 in total</text>
+        <rect class="grp" x="820" y="24" width="160" height="192" rx="10"/>
+        <text class="gh" x="836" y="48">ENGINEERING</text>
+        <g style="font-size:13px;fill:var(--ink)">
+          <text x="836" y="80">Patched a tool-</text><text x="836" y="97">schema bug</text>
+          <text x="836" y="130">Offline replay of</text><text x="836" y="147">every episode</text>
+          <text x="836" y="180">$6.83 in total</text>
+        </g>
       </svg>
     </div>
-    <figcaption>Same tasks and model, with and without 100 irrelevant tools.</figcaption>
-  </figure>
-
-  <div class="col">
-    <h3>What I found</h3>
-    <p><strong>The drop reproduces</strong>: success fell from 60% to 23% with the irrelevant tools present, against 63% to 26% in the paper.</p>
-    <p>Getting there meant finding and patching a tool-schema bug in the shared framework. Every episode is stored, so the result replays and rescores offline.</p>
   </div>
 
-  <figure>
-    <div class="panel chart">
-      <svg viewBox="0 0 600 230" role="img" aria-label="Tau2-Bench success rate: paper 63% to 26%, this reproduction 60% to 23%, when 100 irrelevant MCP tools are added.">
-        <line x1="150" y1="14" x2="150" y2="196" stroke="var(--track)"/>
-        <line x1="430" y1="14" x2="430" y2="196" stroke="var(--track)"/>
+  <div class="two">
+    <div>
+      <p class="sec-h">What I built</p>
+      <ul class="built">
+        <li><b>The paper's Tau2-Bench setting</b>, run both with the task's own tools and inside a shared framework that adds 100 irrelevant MCP tools.</li>
+        <li><b>A fix</b> for a tool-schema bug in the framework, with the patch in the repository.</li>
+        <li><b>Stored episodes and analysis scripts</b>, so the whole result replays and rescores offline.</li>
+        <li><b>A public explainer</b> on Hugging Face Spaces.</li>
+      </ul>
+    </div>
+    <div class="res">
+      <p class="rt">The drop reproduces within about 3 points</p>
+      <p class="rs">Tau2-Bench success rate</p>
+      <svg viewBox="0 0 600 230" role="img" aria-label="Paper 63% to 26%, this reproduction 60% to 23%, when 100 irrelevant MCP tools are added.">
+        <line x1="150" y1="14" x2="150" y2="196" stroke="var(--track)"/><line x1="430" y1="14" x2="430" y2="196" stroke="var(--track)"/>
         <line x1="150" y1="44" x2="430" y2="134" stroke="var(--slate)" stroke-width="2.5"/>
         <line x1="150" y1="51" x2="430" y2="141" stroke="var(--clay)" stroke-width="2.5"/>
         <circle cx="150" cy="44" r="5.5" fill="var(--slate)"/><circle cx="430" cy="134" r="5.5" fill="var(--slate)"/>
         <circle cx="150" cy="51" r="5.5" fill="var(--clay)"/><circle cx="430" cy="141" r="5.5" fill="var(--clay)"/>
-        <text class="val" x="136" y="41" text-anchor="end">63%</text>
-        <text class="sub" x="96" y="41" text-anchor="end">Paper</text>
-        <text class="val" x="136" y="62" text-anchor="end" style="fill:var(--clay)">60%</text>
-        <text class="sub" x="96" y="62" text-anchor="end">This repro</text>
-        <text class="val" x="444" y="131">26%</text>
-        <text class="sub" x="484" y="131">Paper</text>
-        <text class="val" x="444" y="152" style="fill:var(--clay)">23%</text>
-        <text class="sub" x="484" y="152">This repro</text>
+        <text class="val" x="136" y="41" text-anchor="end">63%</text><text class="sub" x="96" y="41" text-anchor="end">Paper</text>
+        <text class="val" x="136" y="62" text-anchor="end" style="fill:var(--clay)">60%</text><text class="sub" x="96" y="62" text-anchor="end">This repro</text>
+        <text class="val" x="444" y="131">26%</text><text class="sub" x="484" y="131">Paper</text>
+        <text class="val" x="444" y="152" style="fill:var(--clay)">23%</text><text class="sub" x="484" y="152">This repro</text>
         <text class="sub" x="150" y="220" text-anchor="middle">Task tools only</text>
         <text class="sub" x="430" y="220" text-anchor="middle">+ 100 irrelevant tools</text>
       </svg>
     </div>
-    <figcaption>Tau2-Bench success rate. The reproduction tracks the paper within about 3 points.</figcaption>
-  </figure>
-
-  <div class="links">
-    <a href="https://github.com/mai-matsubara/neurips26-general-agentbench-repro">Repository →</a>
-    <a href="https://huggingface.co/spaces/mai-kurosawa/neurips26-general-agentbench-repro">Explainer →</a>
   </div>
-  <p class="stack">Python, Tau2-Bench, MCP, Hugging Face Spaces</p>
-</article>
+</section>
 
 <footer>
   <span>Mai Matsubara · All projects use synthetic or public data.</span>
