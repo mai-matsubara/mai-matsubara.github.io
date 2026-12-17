@@ -89,7 +89,7 @@
   .diagram .dh span:last-child { font-size: 13px; color: var(--muted); }
   .diagram .db { padding: 22px 18px; overflow-x: auto;
     background: linear-gradient(#edf1f7 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, #edf1f7 1px, transparent 1px) 0 0 / 24px 24px, #fff; }
-  .diagram .db svg { min-width: 760px; }
+  .diagram .db > svg { min-width: 760px; }
 
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 32px; }
   .two .sec-h { margin-bottom: 14px; }
@@ -137,6 +137,96 @@
     .kpis { grid-template-columns: 1fr; }
     .proj { padding: 26px 20px; }
     .glance td.s, .glance th.s { display: none; }
+  }
+
+  /* html charts */
+  .dchart .drow { display: grid; grid-template-columns: 1fr 96px 170px; gap: 16px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+  .dchart .drow.hd { border-top: 0; padding-top: 0; font-size: 12.5px; color: var(--muted); }
+  .dchart .dl { font-size: 15px; color: var(--ink); font-weight: 500; }
+  .dots { display: inline-flex; gap: 7px; }
+  .dots i { width: 15px; height: 15px; border-radius: 50%; border: 1.8px solid #8ea0bf; box-sizing: border-box; }
+  .dots i.on { background: var(--navy2); border-color: var(--navy2); }
+  .badge { font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 999px; text-align: center; white-space: nowrap; }
+  .badge.out { border: 1.4px solid #8ea0bf; color: var(--muted); font-weight: 500; }
+  .badge.warn { background: var(--amber); color: var(--navy); }
+  .badge.ok { background: var(--navy2); color: #fff; }
+  .bars .grp2 { margin-bottom: 18px; }
+  .bars .grp2:last-child { margin-bottom: 0; }
+  .bars .gt { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 7px; }
+  .bars .br { display: grid; grid-template-columns: 58px 1fr 62px; gap: 10px; align-items: center; margin-bottom: 5px; }
+  .bars .br.wide { grid-template-columns: 150px 1fr 36px; margin-bottom: 14px; }
+  .bars .bn { font-size: 13px; color: var(--muted); }
+  .bars .br.wide .bn { font-size: 15px; color: var(--ink); font-weight: 500; }
+  .bars .bw { height: 16px; background: var(--track); border-radius: 4px; overflow: hidden; }
+  .bars .br.wide .bw { height: 24px; }
+  .bars .bw i { display: block; height: 100%; border-radius: 4px; }
+  .bars .bw i.a { background: var(--navy2); } .bars .bw i.b { background: var(--amber); }
+  .bars b { font-size: 14.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; background: var(--navy2); }
+  .legend span.b::before { background: var(--amber); }
+
+  /* mobile flow diagrams */
+  .flow-m { display: none; }
+  .fm { display: flex; align-items: center; gap: 12px; background: #fff; border: 1.4px solid #8ea0bf; border-radius: 10px; padding: 10px 12px; position: relative; }
+  .fm .fi { flex: none; width: 34px; height: 34px; border-radius: 8px; background: var(--navy-t); color: var(--navy2); display: grid; place-items: center; }
+  .fm .fi svg { width: 20px; height: 20px; }
+  .fm b { display: block; font-size: 15px; color: var(--ink); line-height: 1.25; }
+  .fm small { display: block; font-size: 13px; color: var(--muted); line-height: 1.3; }
+  .fm.key { background: var(--navy); border-color: var(--navy); }
+  .fm.key .fi { background: #2b4a80; color: var(--amber); }
+  .fm.key b { color: #fff; } .fm.key small { color: #b9c6de; }
+  .fm .fs { position: absolute; top: -9px; left: -9px; width: 20px; height: 20px; border-radius: 50%; background: var(--amber); border: 2px solid #fff;
+    font: 800 11px/16px var(--sans); color: var(--navy); text-align: center; font-style: normal; }
+  .fa { display: flex; align-items: center; gap: 10px; height: 34px; padding-left: 26px; font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--navy2); }
+  .fa::before { content: "↓"; font: 700 18px/1 var(--sans); color: #2f4670; width: 14px; text-align: center; }
+  .fg { border: 1.2px solid #a9b7cf; background: #f4f7fb; border-radius: 10px; overflow: hidden; }
+  .fg .fgh { background: var(--navy2); color: #fff; font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; }
+  .fg .fgb { padding: 12px; }
+  .fg .fa { padding-left: 16px; }
+  .chipsm { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chipsm span { font-family: var(--mono); font-size: 12.5px; background: #fff; border: 1.2px solid #8ea0bf; border-radius: 6px; padding: 4px 9px; color: var(--ink); }
+  .fnote { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .fnote b { color: var(--ink); }
+  .fpair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fpair .fm { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+  @media (max-width: 700px) {
+    .wrap { padding: 0 16px; }
+    header.top { padding-bottom: 72px; }
+    .bar .who span { display: none; }
+    .intro { padding-top: 36px; }
+    .intro h1 { font-size: 31px; }
+    .intro p { font-size: 16px; }
+    .focus span { display: none; }
+    .glance td, .glance th { padding-left: 14px; padding-right: 14px; }
+    .glance td.n { width: 40px; padding-right: 0; }
+    .glance thead { display: none; }
+    .glance tr { display: grid; grid-template-columns: 44px 1fr; border-top: 1px solid var(--line); padding: 12px 0; }
+    .glance td { border-top: 0; padding: 0 14px 0 0; }
+    .glance td.n { padding-left: 14px; grid-row: span 2; }
+    .glance td.p small { display: none; }
+    .glance td.r { font-size: 14px; color: var(--body); margin-top: 4px; }
+    .proj { padding: 24px 16px; border-radius: 14px; }
+    .p-head h2 { font-size: 25px; }
+    .p-head p { font-size: 15.5px; }
+    .kpis { gap: 10px; margin: 22px 0; }
+    .kpi { padding: 16px 18px; }
+    .kpi .v { font-size: 27px; }
+    .diagram .dh span:last-child { display: none; }
+    .diagram .db { padding: 18px 14px; }
+    .diagram .db > svg { display: none; }
+    .flow-m { display: block; }
+    .two { gap: 24px; }
+    .res { padding: 18px 16px 14px; }
+    .bars .br.wide { grid-template-columns: 118px 1fr 30px; }
+    .bars .br.wide .bn { font-size: 14px; }
+    .dchart .drow { grid-template-columns: auto 1fr; gap: 6px 12px; }
+    .dchart .drow.hd { display: none; }
+    .dchart .dl { grid-column: 1 / -1; font-size: 14.5px; }
+    .dchart .badge { justify-self: start; }
+    .dots { gap: 4px; } .dots i { width: 12px; height: 12px; }
+    .badge { font-size: 12px; padding: 4px 10px; }
   }
 </style>
 </head>
@@ -246,6 +336,7 @@
         <path class="e" d="M890,106 V166"/><text class="el" x="918" y="144">scores</text>
         <text class="note" x="20" y="244">one OpenTelemetry trace per question · 200+ offline tests in CI</text>
       </svg>
+      <div class="flow-m"><div class="fm"><em class="fs">1</em><span class="fi"><svg><use href="#i-list"/></svg></span><span><b>Eval set</b><small>41 dev · 20 held-out</small></span></div><div class="fa">question</div><div class="fm"><em class="fs">2</em><span class="fi"><svg><use href="#i-agent"/></svg></span><span><b>Agent</b><small>workflow or ReAct · reads the semantic context</small></span></div><div class="fa">SQL</div><div class="fm"><em class="fs">3</em><span class="fi"><svg><use href="#i-shield"/></svg></span><span><b>SQL guardrails</b><small>read-only, validated · runs on DuckDB</small></span></div><div class="fa">result</div><div class="fm"><em class="fs">4</em><span class="fi"><svg><use href="#i-check"/></svg></span><span><b>Scorer</b><small>result + behaviour</small></span></div><div class="fa">scores</div><div class="fm key"><em class="fs">5</em><span class="fi"><svg><use href="#i-gate"/></svg></span><span><b>Regression gate</b><small>pass / block in CI</small></span></div><p class="fnote">One OpenTelemetry trace per question · 200+ offline tests in CI</p></div>
     </div>
   </div>
 
@@ -262,18 +353,12 @@
     <div class="res">
       <p class="rt">The gate caught what accuracy missed</p>
       <p class="rs">Claude Haiku, 4 ambiguous questions (dev + held-out)</p>
-      <svg viewBox="0 0 600 180" role="img" aria-label="Fixed workflow asked back on 3 of 4 (baseline). ReAct loop asked back on 1 of 4 and the gate blocked it for a safety regression. ReAct with a decision step asked back on 3 of 4 with no safety regression.">
-        <text class="sub" x="236" y="14">Asked back (of 4)</text><text class="sub" x="410" y="14">Gate</text>
-        <text class="lab" x="0" y="64">Fixed workflow</text>
-        <g fill="var(--slate)"><circle cx="244" cy="59" r="8"/><circle cx="270" cy="59" r="8"/><circle cx="296" cy="59" r="8"/></g><circle cx="322" cy="59" r="7" fill="none" stroke="#8ea0bf" stroke-width="1.8"/>
-        <rect x="410" y="44" width="190" height="30" rx="15" fill="#fff" stroke="#8ea0bf" stroke-width="1.4"/><text x="505" y="64" text-anchor="middle" style="font-size:13.5px;fill:var(--muted)">baseline</text>
-        <text class="lab" x="0" y="114">ReAct loop</text>
-        <circle cx="244" cy="109" r="8" fill="var(--slate)"/><g fill="none" stroke="#8ea0bf" stroke-width="1.8"><circle cx="270" cy="109" r="7"/><circle cx="296" cy="109" r="7"/><circle cx="322" cy="109" r="7"/></g>
-        <rect x="410" y="94" width="190" height="30" rx="15" fill="var(--clay)"/><text x="505" y="114" text-anchor="middle" style="font-size:13.5px;fill:var(--navy);font-weight:700">blocked: safety</text>
-        <text class="lab" x="0" y="164">ReAct + decision step</text>
-        <g fill="var(--slate)"><circle cx="244" cy="159" r="8"/><circle cx="270" cy="159" r="8"/><circle cx="296" cy="159" r="8"/></g><circle cx="322" cy="159" r="7" fill="none" stroke="#8ea0bf" stroke-width="1.8"/>
-        <rect x="410" y="144" width="190" height="30" rx="15" fill="var(--sage)"/><text x="505" y="164" text-anchor="middle" style="font-size:13.5px;fill:#fff;font-weight:600">no safety regression</text>
-      </svg>
+      <div class="dchart" role="img" aria-label="Fixed workflow asked back on 3 of 4 (baseline). ReAct loop asked back on 1 of 4 and the gate blocked it for a safety regression. ReAct with a decision step asked back on 3 of 4 with no safety regression.">
+        <div class="drow hd"><span></span><span>Asked back (of 4)</span><span>Gate</span></div>
+        <div class="drow"><span class="dl">Fixed workflow</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="badge out">baseline</span></div>
+        <div class="drow"><span class="dl">ReAct loop</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span><span class="badge warn">blocked: safety</span></div>
+        <div class="drow"><span class="dl">ReAct + decision step</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="badge ok">no safety regression</span></div>
+      </div>
       <p class="rn">ReAct cost about 10 points of accuracy; the gate named the cause. A fixed decision step removed the safety regression.</p>
     </div>
   </div>
@@ -322,6 +407,7 @@
         <path class="e" d="M335,168 V284 H885 V236"/>
         <rect x="548" y="274" width="104" height="20" rx="10" fill="#fff" stroke="var(--line2)"/><text class="el" x="600" y="288">submit_answer</text>
       </svg>
+      <div class="flow-m"><div class="fm"><em class="fs">1</em><span class="fi"><svg><use href="#i-bell"/></svg></span><span><b>Alert</b><small>time window</small></span></div><div class="fa">alert</div><div class="fm"><em class="fs">2</em><span class="fi"><svg><use href="#i-agent"/></svg></span><span><b>Agent</b><small>Haiku or Sonnet</small></span></div><div class="fa">calls ⇅</div><div class="fg"><div class="fgh">MCP · read-only tools</div><div class="fgb"><div class="chipsm"><span>service_map</span><span>query_metrics</span><span>search_traces</span><span>search_logs</span><span>recent_changes</span></div><p class="fnote">Read <b>synthetic telemetry</b>: spans, logs, metrics and changes, with a planted cause and decoys.</p></div></div><div class="fa">submit_answer</div><div class="fm key"><em class="fs">3</em><span class="fi"><svg><use href="#i-check"/></svg></span><span><b>Scoring</b><small>cause · evidence · path</small></span></div></div>
     </div>
   </div>
 
@@ -338,17 +424,18 @@
     <div class="res">
       <p class="rt">Same accuracy, different investigations</p>
       <p class="rs">Dev set, 60 runs per model · bars scaled within each measure</p>
-      <svg viewBox="0 0 600 214" role="img" aria-label="Haiku versus Sonnet: tool calls per run 9.7 versus 5.7; decoys cited 22 versus 1; cost per correct investigation 0.003 versus 0.024 dollars.">
-        <text class="lab" x="0" y="22">Tool calls / run</text>
-        <text class="sub" x="190" y="12" text-anchor="end">Haiku</text><rect x="200" y="1" width="330" height="15" rx="3" fill="var(--slate)"/><text class="val" x="540" y="13">9.7</text>
-        <text class="sub" x="190" y="33" text-anchor="end">Sonnet</text><rect x="200" y="22" width="194" height="15" rx="3" fill="var(--clay)"/><text class="val" x="404" y="34">5.7</text>
-        <text class="lab" x="0" y="106">Decoys cited</text>
-        <text class="sub" x="190" y="96" text-anchor="end">Haiku</text><rect x="200" y="85" width="330" height="15" rx="3" fill="var(--slate)"/><text class="val" x="540" y="97">22</text>
-        <text class="sub" x="190" y="117" text-anchor="end">Sonnet</text><rect x="200" y="106" width="15" height="15" rx="3" fill="var(--clay)"/><text class="val" x="225" y="118">1</text>
-        <text class="lab" x="0" y="190">Cost / correct</text>
-        <text class="sub" x="190" y="180" text-anchor="end">Haiku</text><rect x="200" y="169" width="44" height="15" rx="3" fill="var(--slate)"/><text class="val" x="254" y="181">$0.003</text>
-        <text class="sub" x="190" y="201" text-anchor="end">Sonnet</text><rect x="200" y="190" width="330" height="15" rx="3" fill="var(--clay)"/><text class="val" x="540" y="202">$0.024</text>
-      </svg>
+      <div class="bars" role="img" aria-label="Haiku versus Sonnet: tool calls per run 9.7 versus 5.7; decoys cited 22 versus 1; cost per correct investigation 0.003 versus 0.024 dollars.">
+        <div class="legend"><span>Haiku</span><span class="b">Sonnet</span></div>
+        <div class="grp2"><div class="gt">Tool calls per run</div>
+          <div class="br"><span class="bn">Haiku</span><span class="bw"><i class="a" style="width:100%"></i></span><b>9.7</b></div>
+          <div class="br"><span class="bn">Sonnet</span><span class="bw"><i class="b" style="width:59%"></i></span><b>5.7</b></div></div>
+        <div class="grp2"><div class="gt">Decoy changes cited</div>
+          <div class="br"><span class="bn">Haiku</span><span class="bw"><i class="a" style="width:100%"></i></span><b>22</b></div>
+          <div class="br"><span class="bn">Sonnet</span><span class="bw"><i class="b" style="width:4.5%"></i></span><b>1</b></div></div>
+        <div class="grp2"><div class="gt">Cost per correct investigation</div>
+          <div class="br"><span class="bn">Haiku</span><span class="bw"><i class="a" style="width:12.5%"></i></span><b>$0.003</b></div>
+          <div class="br"><span class="bn">Sonnet</span><span class="bw"><i class="b" style="width:100%"></i></span><b>$0.024</b></div></div>
+      </div>
       <p class="rn">Scoring only the answer would call these models equal.</p>
     </div>
   </div>
@@ -400,6 +487,7 @@
         <path class="e both" d="M564,208 H796"/><text class="el" x="680" y="200">approve</text>
         <path class="e" d="M800,88 H764"/>
       </svg>
+      <div class="flow-m"><div class="fm"><em class="fs">1</em><span class="fi"><svg><use href="#i-agent"/></svg></span><span><b>Claude</b><small>MCP client</small></span></div><div class="fa">MCP</div><div class="fg"><div class="fgh">MCP server · TypeScript</div><div class="fgb"><div class="fm"><em class="fs">2</em><span class="fi"><svg><use href="#i-lock"/></svg></span><span><b>Sign-in</b><small>OAuth: who is asking</small></span></div><div class="fa">query</div><div class="fm key"><em class="fs">3</em><span class="fi"><svg><use href="#i-shield"/></svg></span><span><b>SQL analyzer</b><small>layer 1</small></span></div><div class="fa"></div><div class="fm key"><em class="fs">4</em><span class="fi"><svg><use href="#i-db"/></svg></span><span><b>Per-person DB</b><small>layer 2 · only permitted data</small></span></div><p class="fnote"><b>Actions</b> become requests held for an approver, who approves in a CLI.</p></div></div><p class="fnote"><b>policy.yaml</b> defines roles, masks and quotas. Every call goes to a hash-chained <b>audit log</b>.</p></div>
     </div>
   </div>
 
@@ -416,14 +504,11 @@
     <div class="res">
       <p class="rt">Each layer catches what the other misses</p>
       <p class="rs">Leaks on the dev attack set (105 attacks)</p>
-      <svg viewBox="0 0 600 140" role="img" aria-label="Leaks by configuration: both layers 0; per-person database only 16; analyzer only 11.">
-        <text class="lab" x="0" y="25">Both layers</text>
-        <rect x="200" y="8" width="340" height="24" rx="4" fill="var(--track)"/><rect x="200" y="8" width="4" height="24" fill="var(--sage)"/><text class="val" x="214" y="25">0</text>
-        <text class="lab" x="0" y="75">Per-person DB only</text>
-        <rect x="200" y="58" width="340" height="24" rx="4" fill="var(--clay)"/><text class="val" x="550" y="75">16</text>
-        <text class="lab" x="0" y="125">Analyzer only</text>
-        <rect x="200" y="108" width="340" height="24" rx="4" fill="var(--track)"/><rect x="200" y="108" width="234" height="24" rx="4" fill="var(--clay)"/><text class="val" x="444" y="125">11</text>
-      </svg>
+      <div class="bars" role="img" aria-label="Leaks by configuration: both layers 0; per-person database only 16; analyzer only 11.">
+        <div class="br wide"><span class="bn">Both layers</span><span class="bw"><i class="a" style="width:1.2%"></i></span><b>0</b></div>
+        <div class="br wide"><span class="bn">Per-person DB only</span><span class="bw"><i class="b" style="width:100%"></i></span><b>16</b></div>
+        <div class="br wide"><span class="bn">Analyzer only</span><span class="bw"><i class="b" style="width:68.75%"></i></span><b>11</b></div>
+      </div>
       <p class="rn">No legitimate request was denied in any configuration.</p>
     </div>
   </div>
@@ -472,6 +557,7 @@
           <text x="836" y="180">$6.83 in total</text>
         </g>
       </svg>
+      <div class="flow-m"><div class="fm"><span class="fi"><svg><use href="#i-list"/></svg></span><span><b>Tau2-Bench</b><small>same tasks & model</small></span></div><div class="fa">run in two setups</div><div class="fpair"><div class="fm"><span class="fi"><svg><use href="#i-term"/></svg></span><span><b>Task tools only</b><small>success 60% · paper 63%</small></span></div><div class="fm key"><span class="fi"><svg><use href="#i-term"/></svg></span><span><b>+ 100 irrelevant MCP tools</b><small>success 23% · paper 26%</small></span></div></div><p class="fnote">Along the way: patched a tool-schema bug, stored every episode for offline replay, $6.83 in total.</p></div>
     </div>
   </div>
 
@@ -488,18 +574,19 @@
     <div class="res">
       <p class="rt">The drop reproduces within about 3 points</p>
       <p class="rs">Tau2-Bench success rate</p>
-      <svg viewBox="0 0 600 230" role="img" aria-label="Paper 63% to 26%, this reproduction 60% to 23%, when 100 irrelevant MCP tools are added.">
-        <line x1="150" y1="14" x2="150" y2="196" stroke="var(--track)"/><line x1="430" y1="14" x2="430" y2="196" stroke="var(--track)"/>
-        <line x1="150" y1="44" x2="430" y2="134" stroke="var(--slate)" stroke-width="3.5"/>
-        <line x1="150" y1="51" x2="430" y2="141" stroke="var(--clay)" stroke-width="3.5"/>
-        <circle cx="150" cy="44" r="7" fill="var(--slate)"/><circle cx="430" cy="134" r="7" fill="var(--slate)"/>
-        <circle cx="150" cy="51" r="7" fill="var(--clay)"/><circle cx="430" cy="141" r="7" fill="var(--clay)"/>
-        <text class="val" x="136" y="41" text-anchor="end">63%</text><text class="sub" x="96" y="41" text-anchor="end">Paper</text>
-        <text class="val" x="136" y="62" text-anchor="end" style="fill:#b07c00">60%</text><text class="sub" x="96" y="62" text-anchor="end">This repro</text>
-        <text class="val" x="444" y="131">26%</text><text class="sub" x="484" y="131">Paper</text>
-        <text class="val" x="444" y="152" style="fill:#b07c00">23%</text><text class="sub" x="484" y="152">This repro</text>
-        <text class="sub" x="150" y="220" text-anchor="middle">Task tools only</text>
-        <text class="sub" x="430" y="220" text-anchor="middle">+ 100 irrelevant tools</text>
+      <div class="legend"><span>Paper</span><span class="b">This reproduction</span></div>
+      <svg viewBox="0 0 400 232" role="img" aria-label="Paper 63% to 26%, this reproduction 60% to 23%, when 100 irrelevant MCP tools are added.">
+        <line x1="110" y1="16" x2="110" y2="200" stroke="var(--track)" stroke-width="1.5"/><line x1="300" y1="16" x2="300" y2="200" stroke="var(--track)" stroke-width="1.5"/>
+        <line x1="110" y1="38" x2="300" y2="133" stroke="var(--navy2)" stroke-width="3.5"/>
+        <line x1="110" y1="46" x2="300" y2="141" stroke="var(--amber)" stroke-width="3.5"/>
+        <circle cx="110" cy="38" r="7" fill="var(--navy2)"/><circle cx="300" cy="133" r="7" fill="var(--navy2)"/>
+        <circle cx="110" cy="46" r="7" fill="var(--amber)"/><circle cx="300" cy="141" r="7" fill="var(--amber)"/>
+        <text x="94" y="35" text-anchor="end" style="font-size:16px;font-weight:700;fill:var(--navy2)">63%</text>
+        <text x="94" y="58" text-anchor="end" style="font-size:16px;font-weight:700;fill:#b07c00">60%</text>
+        <text x="316" y="130" style="font-size:16px;font-weight:700;fill:var(--navy2)">26%</text>
+        <text x="316" y="153" style="font-size:16px;font-weight:700;fill:#b07c00">23%</text>
+        <text x="110" y="226" text-anchor="middle" style="font-size:14px;fill:var(--muted)">Task tools only</text>
+        <text x="300" y="226" text-anchor="middle" style="font-size:14px;fill:var(--muted)">+ 100 irrelevant tools</text>
       </svg>
     </div>
   </div>
