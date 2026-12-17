@@ -8,9 +8,10 @@
 <meta name="color-scheme" content="light">
 <style>
   :root {
-    --bg: #f4f2ed; --card: #ffffff; --ink: #1f1e1b; --body: #34322e; --muted: #6f6b63; --faint: #a39e94;
-    --line: #e4dfd5; --line2: #d6d0c4; --tile: #f8f6f2; --panel: #faf9f6;
-    --clay: #c2643c; --clay-bg: #f7e6dc; --slate: #4f6f8f; --sage: #5c8766; --track: #e6e1d6;
+    --bg: #f3f5f9; --card: #ffffff; --ink: #0f1a30; --body: #2a3448; --muted: #5e6a80; --faint: #94a0b5;
+    --line: #e1e6ef; --line2: #c9d2e1; --tile: #f6f8fb;
+    --navy: #14284b; --navy2: #1f3b6e; --navy-t: #e7edf6; --amber: #f2b01e; --amber-t: #fff4d6;
+    --slate: #1f3b6e; --clay: #f2b01e; --sage: #1f3b6e; --track: #e3e8f0;
     --serif: "Charter", "Iowan Old Style", "Source Serif 4", Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -21,93 +22,110 @@
   a { color: inherit; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
-  /* top */
-  .bar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 14.5px; }
-  .bar .who { font-weight: 600; color: var(--ink); }
-  .bar .who span { color: var(--muted); font-weight: 400; margin-left: 10px; }
-  .bar nav a { margin-left: 22px; color: var(--muted); text-decoration: none; }
-  .bar nav a:hover { color: var(--ink); }
-
-  .intro { padding: 56px 0 40px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: end; }
-  .intro h1 { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: clamp(32px, 4.2vw, 46px);
+  /* top band */
+  header.top { background: var(--navy); color: #d3dcec; padding-bottom: 96px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 14.5px;
+    border-bottom: 1px solid rgba(255,255,255,.12); }
+  .bar .who { font-weight: 600; color: #fff; }
+  .bar .who span { color: #9fb0cc; font-weight: 400; margin-left: 10px; }
+  .bar nav a { margin-left: 22px; color: #b9c6de; text-decoration: none; }
+  .bar nav a:hover { color: #fff; }
+  .intro { padding: 56px 0 0; display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: end; }
+  .intro h1 { font-family: var(--serif); font-weight: 400; color: #fff; font-size: clamp(32px, 4.2vw, 46px);
     line-height: 1.12; letter-spacing: -0.018em; margin: 0 0 18px; }
-  .intro p { margin: 0; font-size: 17.5px; max-width: 36em; }
-  .focus { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line2); }
-  .focus li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
-  .focus b { color: var(--ink); font-weight: 600; }
-  .focus span { color: var(--muted); text-align: right; }
+  .intro h1::after { content: ""; display: block; width: 56px; height: 4px; background: var(--amber); margin-top: 22px; border-radius: 2px; }
+  .intro p { margin: 0; font-size: 17.5px; max-width: 36em; color: #c9d3e6; }
+  .focus { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .focus li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 14.5px; }
+  .focus b { color: #fff; font-weight: 600; }
+  .focus b::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--amber); border-radius: 2px; margin-right: 10px; vertical-align: 2px; }
+  .focus span { color: #9fb0cc; text-align: right; }
 
   /* at a glance */
-  .glance { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 40px; }
-  .glance h2, .sec-h { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 0; }
+  .glance { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: -56px 0 40px;
+    box-shadow: 0 12px 32px -18px rgba(15,26,48,.35); }
+  .glance h2, .sec-h { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--navy2); font-weight: 600; margin: 0; }
   .glance h2 { padding: 16px 24px; border-bottom: 1px solid var(--line); }
   .glance table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
   .glance th { text-align: left; font-weight: 500; color: var(--faint); font-size: 12.5px; padding: 10px 24px 8px; }
   .glance td { padding: 14px 24px; border-top: 1px solid var(--line); vertical-align: top; }
+  .glance tbody tr:hover { background: var(--tile); }
   .glance td.p a { font-weight: 600; color: var(--ink); text-decoration: none; }
-  .glance td.p a:hover { color: var(--clay); }
+  .glance td.p a:hover { color: var(--navy2); text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; }
   .glance td.p small { display: block; color: var(--muted); font-weight: 400; font-size: 13.5px; margin-top: 2px; }
   .glance td.r { color: var(--ink); }
   .glance td.s { color: var(--muted); font-size: 13px; font-family: var(--mono); white-space: nowrap; }
-  .glance td.n { font-family: var(--mono); color: var(--faint); font-size: 12.5px; width: 40px; padding-right: 0; }
+  .glance td.n { width: 52px; padding-right: 0; }
+  .glance td.n span { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--navy);
+    background: var(--amber); border-radius: 6px; padding: 2px 7px; }
 
   /* project card */
-  .proj { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 40px; margin-bottom: 32px; scroll-margin-top: 20px; }
+  .proj { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 40px; margin-bottom: 32px; scroll-margin-top: 20px;
+    box-shadow: 0 1px 2px rgba(15,26,48,.04); }
   .p-head { display: flex; justify-content: space-between; gap: 32px; align-items: flex-start; }
-  .p-head .num { font-family: var(--mono); font-size: 12.5px; color: var(--clay); margin: 0 0 10px; letter-spacing: .04em; }
+  .p-head .num { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--navy2); margin: 0 0 10px; letter-spacing: .06em; }
+  .p-head .num::before { content: ""; display: inline-block; width: 18px; height: 3px; background: var(--amber); vertical-align: 4px; margin-right: 10px; }
   .p-head h2 { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: 30px; line-height: 1.2; letter-spacing: -0.012em; margin: 0 0 10px; }
   .p-head p { margin: 0; max-width: 44em; font-size: 16.5px; }
   .p-links { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line2); border-radius: 8px;
-    font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; background: var(--card); white-space: nowrap; }
-  .btn:hover { border-color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; color: #fff; text-decoration: none; background: var(--navy); white-space: nowrap; }
+  .btn:hover { background: var(--navy2); }
+  .btn.ghost { background: #fff; color: var(--navy); border: 1px solid var(--line2); }
   .btn svg { width: 15px; height: 15px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
-  .chips span { font-family: var(--mono); font-size: 12px; color: var(--muted); background: var(--tile); border: 1px solid var(--line); padding: 3px 9px; border-radius: 6px; }
+  .chips span { font-family: var(--mono); font-size: 12px; color: var(--navy2); background: var(--navy-t); padding: 3px 9px; border-radius: 6px; }
 
   .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 30px 0; }
-  .kpi { background: var(--tile); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-  .kpi .v { font-size: 30px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .kpi .v em { font-style: normal; color: var(--clay); }
-  .kpi .l { font-size: 14px; color: var(--body); margin-top: 8px; line-height: 1.4; }
-  .kpi .c { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .kpi { background: var(--navy); border-radius: 12px; padding: 20px 22px; position: relative; overflow: hidden; }
+  .kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--amber); }
+  .kpi .v { font-size: 31px; font-weight: 700; color: #fff; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi .v em { font-style: normal; color: var(--amber); }
+  .kpi .l { font-size: 14px; color: #dbe3f1; margin-top: 10px; line-height: 1.4; }
+  .kpi .c { font-size: 12.5px; color: #9fb0cc; margin-top: 4px; }
 
-  .diagram { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .diagram .dh { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--card); }
+  .diagram { border: 1px solid var(--line2); border-radius: 12px; overflow: hidden; }
+  .diagram .dh { display: flex; justify-content: space-between; align-items: center; padding: 11px 18px; background: var(--navy-t); border-bottom: 1px solid var(--line2); }
   .diagram .dh span:last-child { font-size: 13px; color: var(--muted); }
-  .diagram .db { padding: 22px 18px; background: radial-gradient(#dcd6ca 1px, transparent 1.2px) 0 0 / 18px 18px, var(--panel); overflow-x: auto; }
+  .diagram .db { padding: 22px 18px; overflow-x: auto;
+    background: linear-gradient(#edf1f7 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, #edf1f7 1px, transparent 1px) 0 0 / 24px 24px, #fff; }
   .diagram .db svg { min-width: 760px; }
 
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 32px; }
   .two .sec-h { margin-bottom: 14px; }
   ul.built { margin: 0; padding: 0; list-style: none; }
-  ul.built li { position: relative; padding-left: 20px; margin-bottom: 10px; font-size: 15px; line-height: 1.55; }
-  ul.built li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; border-radius: 2px; background: var(--clay); opacity: .8; }
+  ul.built li { position: relative; padding-left: 22px; margin-bottom: 11px; font-size: 15px; line-height: 1.55; }
+  ul.built li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; border-radius: 2px; background: var(--amber); }
   ul.built b { color: var(--ink); font-weight: 600; }
-  .res { background: var(--tile); border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 16px; }
-  .res .rt { font-size: 15px; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
-  .res .rs { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
+  .res { background: #fff; border: 1px solid var(--line2); border-radius: 12px; padding: 22px 22px 16px; }
+  .res .rt { font-size: 15.5px; font-weight: 700; color: var(--ink); margin: 0 0 4px; }
+  .res .rs { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
   .res .rn { font-size: 12.5px; color: var(--muted); margin: 14px 0 0; }
 
   /* svg */
   svg { display: block; width: 100%; height: auto; }
   svg text { font-family: var(--sans); }
-  .nd { fill: #fff; stroke: var(--line2); stroke-width: 1; }
-  .nd.key { stroke: var(--clay); stroke-width: 1.5; }
-  .icb { fill: #f1eee8; } .key + .icb, .icb.key { fill: var(--clay-bg); }
-  .ic { color: #5d5951; } .ic.key { color: var(--clay); }
-  .nt { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+  .nd { fill: #fff; stroke: #8ea0bf; stroke-width: 1.4; }
+  .nd.key { fill: var(--navy); stroke: var(--navy); }
+  .icb { fill: var(--navy-t); }
+  .icb.key { fill: #2b4a80; }
+  .ic { color: var(--navy2); } .ic.key { color: var(--amber); }
+  .nt { font-size: 13.5px; font-weight: 650; fill: var(--ink); }
   .ns { font-size: 12px; fill: var(--muted); }
-  .grp { fill: rgba(255,255,255,.55); stroke: var(--line2); stroke-dasharray: 5 4; }
-  .gh { font-family: var(--mono) !important; font-size: 10.5px; letter-spacing: .08em; fill: var(--muted); }
+  .nd.key ~ .nt { fill: #fff; } .nd.key ~ .ns { fill: #b9c6de; }
+  .grp { fill: #f4f7fb; stroke: #a9b7cf; stroke-width: 1.2; }
+  .gband { fill: var(--navy2); }
+  .gh { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; fill: #fff; }
   .tl { font-family: var(--mono) !important; font-size: 12.5px; fill: var(--ink); }
-  .e { stroke: #8f897e; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+  .e { stroke: #2f4670; stroke-width: 1.8; fill: none; marker-end: url(#ah); }
   .e.both { marker-start: url(#ah); }
-  .el { font-family: var(--mono) !important; font-size: 11px; fill: var(--muted); text-anchor: middle; }
+  .el { font-family: var(--mono) !important; font-size: 11px; font-weight: 600; fill: var(--navy2); text-anchor: middle; }
   .note { font-family: var(--mono) !important; font-size: 11px; fill: var(--muted); }
-  .lab { font-size: 15px; fill: var(--ink); }
+  .step { fill: var(--amber); stroke: #fff; stroke-width: 2; }
+  .stp { font-size: 11px; font-weight: 800; fill: var(--navy); text-anchor: middle; }
+  .lab { font-size: 15px; fill: var(--ink); font-weight: 500; }
   .sub { font-size: 13px; fill: var(--muted); }
-  .val { font-size: 14px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; }
+  .val { font-size: 14.5px; font-weight: 700; fill: var(--ink); font-variant-numeric: tabular-nums; }
 
   footer { padding: 24px 0 56px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   footer a { color: var(--muted); text-decoration: none; margin-left: 18px; }
@@ -128,7 +146,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0.5,1 L9,5 L0.5,9 z" fill="#8f897e"/>
+      <path d="M0.5,1 L9,5 L0.5,9 z" fill="#2f4670"/>
     </marker>
     <symbol id="i-list" viewBox="-8 -8 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M-3,-4.5 H6 M-3,0 H6 M-3,4.5 H6"/><circle cx="-6" cy="-4.5" r=".6"/><circle cx="-6" cy="0" r=".6"/><circle cx="-6" cy="4.5" r=".6"/></g></symbol>
     <symbol id="i-agent" viewBox="-8 -8 16 16"><path d="M0,-7 C0.8,-1.6 1.6,-0.8 7,0 C1.6,0.8 0.8,1.6 0,7 C-0.8,1.6 -1.6,0.8 -7,0 C-1.6,-0.8 -0.8,-1.6 0,-7 Z" fill="currentColor"/></symbol>
@@ -146,8 +164,7 @@
   </defs>
 </svg>
 
-<div class="wrap">
-
+<header class="top"><div class="wrap">
 <div class="bar">
   <div class="who">Mai Matsubara<span>Engineer · AI agents &amp; evaluation · Irvine, CA</span></div>
   <nav>
@@ -168,19 +185,22 @@
     <li><b>Observability</b><span>OpenTelemetry, trace-level scoring</span></li>
   </ul>
 </section>
+</div></header>
+
+<div class="wrap">
 
 <section class="glance" aria-label="Projects at a glance">
   <h2>Projects at a glance</h2>
   <table>
     <thead><tr><th></th><th>Project</th><th>Headline result</th><th class="s">Stack</th></tr></thead>
     <tbody>
-      <tr><td class="n">01</td><td class="p"><a href="#analytics">Analytics agent + regression gate</a><small>Text-to-SQL agent with execution-based evals</small></td>
+      <tr><td class="n"><span>01</span></td><td class="p"><a href="#analytics">Analytics agent + regression gate</a><small>Text-to-SQL agent with execution-based evals</small></td>
         <td class="r">Gate blocked a ReAct redesign that guessed on ambiguous questions; context took held-out accuracy from 35% to 95%</td><td class="s">Python · DuckDB · OTel</td></tr>
-      <tr><td class="n">02</td><td class="p"><a href="#triage">Incident-triage agent</a><small>Tool-using agent scored on its investigation path</small></td>
+      <tr><td class="n"><span>02</span></td><td class="p"><a href="#triage">Incident-triage agent</a><small>Tool-using agent scored on its investigation path</small></td>
         <td class="r">Haiku and Sonnet tie at 59/60; path scoring shows Sonnet uses 40% fewer tool calls at 7.5× the cost</td><td class="s">Python · OTel · MCP</td></tr>
-      <tr><td class="n">03</td><td class="p"><a href="#mcp">Governed data MCP server</a><small>Data policy enforced by the tool, not the prompt</small></td>
+      <tr><td class="n"><span>03</span></td><td class="p"><a href="#mcp">Governed data MCP server</a><small>Data policy enforced by the tool, not the prompt</small></td>
         <td class="r">0 leaks across 105 attacks with both layers; each layer alone leaks</td><td class="s">TypeScript · MCP</td></tr>
-      <tr><td class="n">04</td><td class="p"><a href="#repro">NeurIPS 2026 reproduction</a><small>General AgentBench, Tau2-Bench setting</small></td>
+      <tr><td class="n"><span>04</span></td><td class="p"><a href="#repro">NeurIPS 2026 reproduction</a><small>General AgentBench, Tau2-Bench setting</small></td>
         <td class="r">Reproduced the drop (60% → 23% vs. paper 63% → 26%) for $6.83</td><td class="s">Python · MCP</td></tr>
     </tbody>
   </table>
@@ -210,13 +230,13 @@
     <div class="dh"><span class="sec-h">Architecture</span><span>How a change to the agent is evaluated before it ships</span></div>
     <div class="db">
       <svg viewBox="0 0 1000 250" role="img" aria-label="Eval set questions go to the agent, which uses a semantic context and writes SQL. SQL guardrails execute it on a DuckDB warehouse. The scorer checks the result and behaviour, and a regression gate passes or blocks the change in CI.">
-        <g transform="translate(20,50)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-list" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Eval set</text><text class="ns" x="50" y="42">41 dev · 20 held-out</text></g>
-        <g transform="translate(280,50)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Agent</text><text class="ns" x="50" y="42">workflow or ReAct</text></g>
-        <g transform="translate(540,50)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-shield" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">SQL guardrails</text><text class="ns" x="50" y="42">read-only, validated</text></g>
-        <g transform="translate(800,50)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-check" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Scorer</text><text class="ns" x="50" y="42">result + behaviour</text></g>
+        <g transform="translate(20,50)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-list" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Eval set</text><text class="ns" x="50" y="42">41 dev · 20 held-out</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">1</text></g>
+        <g transform="translate(280,50)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Agent</text><text class="ns" x="50" y="42">workflow or ReAct</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">2</text></g>
+        <g transform="translate(540,50)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-shield" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">SQL guardrails</text><text class="ns" x="50" y="42">read-only, validated</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">3</text></g>
+        <g transform="translate(800,50)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-check" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Scorer</text><text class="ns" x="50" y="42">result + behaviour</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">4</text></g>
         <g transform="translate(280,170)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Semantic context</text><text class="ns" x="50" y="42">metrics &amp; filters</text></g>
         <g transform="translate(540,170)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">DuckDB warehouse</text><text class="ns" x="50" y="42">seeded, 9 tables</text></g>
-        <g transform="translate(800,170)"><rect class="nd key" width="180" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-gate" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Regression gate</text><text class="ns" x="50" y="42">pass / block in CI</text></g>
+        <g transform="translate(800,170)"><rect class="nd key" width="180" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-gate" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Regression gate</text><text class="ns" x="50" y="42">pass / block in CI</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">5</text></g>
 
         <path class="e" d="M200,78 H276"/><text class="el" x="240" y="70">question</text>
         <path class="e" d="M460,78 H536"/><text class="el" x="500" y="70">SQL</text>
@@ -245,13 +265,13 @@
       <svg viewBox="0 0 600 180" role="img" aria-label="Fixed workflow asked back on 3 of 4 (baseline). ReAct loop asked back on 1 of 4 and the gate blocked it for a safety regression. ReAct with a decision step asked back on 3 of 4 with no safety regression.">
         <text class="sub" x="236" y="14">Asked back (of 4)</text><text class="sub" x="410" y="14">Gate</text>
         <text class="lab" x="0" y="64">Fixed workflow</text>
-        <g fill="var(--slate)"><circle cx="244" cy="59" r="8"/><circle cx="270" cy="59" r="8"/><circle cx="296" cy="59" r="8"/></g><circle cx="322" cy="59" r="7" fill="none" stroke="var(--faint)" stroke-width="1.5"/>
-        <rect x="410" y="44" width="190" height="30" rx="15" fill="#fff" stroke="var(--line2)"/><text x="505" y="64" text-anchor="middle" style="font-size:13.5px;fill:var(--muted)">baseline</text>
+        <g fill="var(--slate)"><circle cx="244" cy="59" r="8"/><circle cx="270" cy="59" r="8"/><circle cx="296" cy="59" r="8"/></g><circle cx="322" cy="59" r="7" fill="none" stroke="#8ea0bf" stroke-width="1.8"/>
+        <rect x="410" y="44" width="190" height="30" rx="15" fill="#fff" stroke="#8ea0bf" stroke-width="1.4"/><text x="505" y="64" text-anchor="middle" style="font-size:13.5px;fill:var(--muted)">baseline</text>
         <text class="lab" x="0" y="114">ReAct loop</text>
-        <circle cx="244" cy="109" r="8" fill="var(--slate)"/><g fill="none" stroke="var(--faint)" stroke-width="1.5"><circle cx="270" cy="109" r="7"/><circle cx="296" cy="109" r="7"/><circle cx="322" cy="109" r="7"/></g>
-        <rect x="410" y="94" width="190" height="30" rx="15" fill="var(--clay)"/><text x="505" y="114" text-anchor="middle" style="font-size:13.5px;fill:#fff;font-weight:600">blocked: safety</text>
+        <circle cx="244" cy="109" r="8" fill="var(--slate)"/><g fill="none" stroke="#8ea0bf" stroke-width="1.8"><circle cx="270" cy="109" r="7"/><circle cx="296" cy="109" r="7"/><circle cx="322" cy="109" r="7"/></g>
+        <rect x="410" y="94" width="190" height="30" rx="15" fill="var(--clay)"/><text x="505" y="114" text-anchor="middle" style="font-size:13.5px;fill:var(--navy);font-weight:700">blocked: safety</text>
         <text class="lab" x="0" y="164">ReAct + decision step</text>
-        <g fill="var(--slate)"><circle cx="244" cy="159" r="8"/><circle cx="270" cy="159" r="8"/><circle cx="296" cy="159" r="8"/></g><circle cx="322" cy="159" r="7" fill="none" stroke="var(--faint)" stroke-width="1.5"/>
+        <g fill="var(--slate)"><circle cx="244" cy="159" r="8"/><circle cx="270" cy="159" r="8"/><circle cx="296" cy="159" r="8"/></g><circle cx="322" cy="159" r="7" fill="none" stroke="#8ea0bf" stroke-width="1.8"/>
         <rect x="410" y="144" width="190" height="30" rx="15" fill="var(--sage)"/><text x="505" y="164" text-anchor="middle" style="font-size:13.5px;fill:#fff;font-weight:600">no safety regression</text>
       </svg>
       <p class="rn">ReAct cost about 10 points of accuracy; the gate named the cause. A fixed decision step removed the safety regression.</p>
@@ -283,11 +303,10 @@
     <div class="dh"><span class="sec-h">Architecture</span><span>Agent investigates with tools; scorer checks answer and path</span></div>
     <div class="db">
       <svg viewBox="0 0 1000 300" role="img" aria-label="An alert goes to the agent. The agent calls five read-only MCP tools that read synthetic telemetry with a planted cause and decoys. It submits an answer that is scored on root cause, evidence and investigation path.">
-        <g transform="translate(20,112)"><rect class="nd" width="160" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-bell" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Alert</text><text class="ns" x="50" y="42">time window</text></g>
-        <g transform="translate(250,112)"><rect class="nd" width="170" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Agent</text><text class="ns" x="50" y="42">Haiku or Sonnet</text></g>
+        <g transform="translate(20,112)"><rect class="nd" width="160" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-bell" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Alert</text><text class="ns" x="50" y="42">time window</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">1</text></g>
+        <g transform="translate(250,112)"><rect class="nd" width="170" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Agent</text><text class="ns" x="50" y="42">Haiku or Sonnet</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">2</text></g>
 
-        <rect class="grp" x="490" y="12" width="230" height="250" rx="10"/>
-        <text class="gh" x="506" y="34">MCP · READ-ONLY TOOLS</text>
+        <rect class="grp" x="490" y="12" width="230" height="250" rx="10"/><path class="gband" d="M490,38 V22 Q490,12 500,12 H710 Q720,12 720,22 V38 Z"/><text class="gh" x="504" y="29">MCP · READ-ONLY TOOLS</text>
         <g transform="translate(506,48)"><rect class="nd" width="198" height="34" rx="6"/><use class="ic" href="#i-term" x="10" y="9" width="16" height="16"/><text class="tl" x="34" y="22">service_map</text></g>
         <g transform="translate(506,90)"><rect class="nd" width="198" height="34" rx="6"/><use class="ic" href="#i-term" x="10" y="9" width="16" height="16"/><text class="tl" x="34" y="22">query_metrics</text></g>
         <g transform="translate(506,132)"><rect class="nd" width="198" height="34" rx="6"/><use class="ic" href="#i-term" x="10" y="9" width="16" height="16"/><text class="tl" x="34" y="22">search_traces</text></g>
@@ -295,7 +314,7 @@
         <g transform="translate(506,216)"><rect class="nd" width="198" height="34" rx="6"/><use class="ic" href="#i-term" x="10" y="9" width="16" height="16"/><text class="tl" x="34" y="22">recent_changes</text></g>
 
         <g transform="translate(790,60)"><rect class="nd" width="190" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Synthetic telemetry</text><text class="ns" x="50" y="42">cause + decoys planted</text></g>
-        <g transform="translate(790,176)"><rect class="nd key" width="190" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-check" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Scoring</text><text class="ns" x="50" y="42">cause · evidence · path</text></g>
+        <g transform="translate(790,176)"><rect class="nd key" width="190" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-check" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Scoring</text><text class="ns" x="50" y="42">cause · evidence · path</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">3</text></g>
 
         <path class="e" d="M180,140 H246"/><text class="el" x="213" y="132">alert</text>
         <path class="e both" d="M424,140 H486"/><text class="el" x="455" y="132">calls</text>
@@ -359,13 +378,12 @@
     <div class="dh"><span class="sec-h">Architecture</span><span>Two independent layers guard every query; actions wait for a person</span></div>
     <div class="db">
       <svg viewBox="0 0 1000 320" role="img" aria-label="Claude calls the MCP server. After OAuth sign-in, queries pass the SQL analyzer, then run on a per-person database that holds only permitted data. Actions become requests held for a human approver. A policy file defines roles and masks, and every call goes to a hash-chained audit log.">
-        <g transform="translate(20,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Claude</text><text class="ns" x="50" y="42">MCP client</text></g>
+        <g transform="translate(20,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Claude</text><text class="ns" x="50" y="42">MCP client</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">1</text></g>
 
-        <rect class="grp" x="210" y="12" width="550" height="246" rx="10"/>
-        <text class="gh" x="226" y="34">MCP SERVER · TYPESCRIPT</text>
-        <g transform="translate(230,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-lock" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Sign-in</text><text class="ns" x="50" y="42">OAuth</text></g>
-        <g transform="translate(410,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-shield" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">SQL analyzer</text><text class="ns" x="50" y="42">layer 1</text></g>
-        <g transform="translate(600,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Per-person DB</text><text class="ns" x="50" y="42">layer 2</text></g>
+        <rect class="grp" x="210" y="12" width="550" height="246" rx="10"/><path class="gband" d="M210,38 V22 Q210,12 220,12 H750 Q760,12 760,22 V38 Z"/><text class="gh" x="224" y="29">MCP SERVER · TYPESCRIPT</text>
+        <g transform="translate(230,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-lock" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Sign-in</text><text class="ns" x="50" y="42">OAuth</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">2</text></g>
+        <g transform="translate(410,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-shield" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">SQL analyzer</text><text class="ns" x="50" y="42">layer 1</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">3</text></g>
+        <g transform="translate(600,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Per-person DB</text><text class="ns" x="50" y="42">layer 2</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">4</text></g>
         <g transform="translate(410,180)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Action requests</text><text class="ns" x="50" y="42">held for approval</text></g>
 
         <g transform="translate(800,60)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">policy.yaml</text><text class="ns" x="50" y="42">roles, masks, quotas</text></g>
@@ -421,7 +439,7 @@
     </div>
     <div class="p-links">
       <a class="btn" href="https://github.com/mai-matsubara/neurips26-general-agentbench-repro"><svg><use href="#i-github"/></svg>Repository</a>
-      <a class="btn" href="https://huggingface.co/spaces/mai-kurosawa/neurips26-general-agentbench-repro">Explainer ↗</a>
+      <a class="btn ghost" href="https://huggingface.co/spaces/mai-kurosawa/neurips26-general-agentbench-repro">Explainer ↗</a>
     </div>
   </div>
   <div class="chips"><span>Python</span><span>Tau2-Bench</span><span>MCP</span><span>Hugging Face Spaces</span></div>
@@ -447,8 +465,7 @@
         <path class="e" d="M540,64 H606"/>
         <path class="e" d="M540,176 H606"/>
 
-        <rect class="grp" x="820" y="24" width="160" height="192" rx="10"/>
-        <text class="gh" x="836" y="48">ENGINEERING</text>
+        <rect class="grp" x="820" y="24" width="160" height="192" rx="10"/><path class="gband" d="M820,50 V34 Q820,24 830,24 H970 Q980,24 980,34 V50 Z"/><text class="gh" x="834" y="41">ENGINEERING</text>
         <g style="font-size:13px;fill:var(--ink)">
           <text x="836" y="80">Patched a tool-</text><text x="836" y="97">schema bug</text>
           <text x="836" y="130">Offline replay of</text><text x="836" y="147">every episode</text>
@@ -473,14 +490,14 @@
       <p class="rs">Tau2-Bench success rate</p>
       <svg viewBox="0 0 600 230" role="img" aria-label="Paper 63% to 26%, this reproduction 60% to 23%, when 100 irrelevant MCP tools are added.">
         <line x1="150" y1="14" x2="150" y2="196" stroke="var(--track)"/><line x1="430" y1="14" x2="430" y2="196" stroke="var(--track)"/>
-        <line x1="150" y1="44" x2="430" y2="134" stroke="var(--slate)" stroke-width="2.5"/>
-        <line x1="150" y1="51" x2="430" y2="141" stroke="var(--clay)" stroke-width="2.5"/>
-        <circle cx="150" cy="44" r="5.5" fill="var(--slate)"/><circle cx="430" cy="134" r="5.5" fill="var(--slate)"/>
-        <circle cx="150" cy="51" r="5.5" fill="var(--clay)"/><circle cx="430" cy="141" r="5.5" fill="var(--clay)"/>
+        <line x1="150" y1="44" x2="430" y2="134" stroke="var(--slate)" stroke-width="3.5"/>
+        <line x1="150" y1="51" x2="430" y2="141" stroke="var(--clay)" stroke-width="3.5"/>
+        <circle cx="150" cy="44" r="7" fill="var(--slate)"/><circle cx="430" cy="134" r="7" fill="var(--slate)"/>
+        <circle cx="150" cy="51" r="7" fill="var(--clay)"/><circle cx="430" cy="141" r="7" fill="var(--clay)"/>
         <text class="val" x="136" y="41" text-anchor="end">63%</text><text class="sub" x="96" y="41" text-anchor="end">Paper</text>
-        <text class="val" x="136" y="62" text-anchor="end" style="fill:var(--clay)">60%</text><text class="sub" x="96" y="62" text-anchor="end">This repro</text>
+        <text class="val" x="136" y="62" text-anchor="end" style="fill:#b07c00">60%</text><text class="sub" x="96" y="62" text-anchor="end">This repro</text>
         <text class="val" x="444" y="131">26%</text><text class="sub" x="484" y="131">Paper</text>
-        <text class="val" x="444" y="152" style="fill:var(--clay)">23%</text><text class="sub" x="484" y="152">This repro</text>
+        <text class="val" x="444" y="152" style="fill:#b07c00">23%</text><text class="sub" x="484" y="152">This repro</text>
         <text class="sub" x="150" y="220" text-anchor="middle">Task tools only</text>
         <text class="sub" x="430" y="220" text-anchor="middle">+ 100 irrelevant tools</text>
       </svg>
