@@ -310,10 +310,10 @@
     <tbody>
       <tr><td class="n"><span>01</span></td><td class="p"><a href="#analytics">Analytics agent + regression gate</a><small>Text-to-SQL agent with execution-based evals</small></td>
         <td class="r">Gate blocked a ReAct redesign that guessed on ambiguous questions; context took held-out accuracy from 35% to 95%</td><td class="s">Python · DuckDB · OTel</td></tr>
-      <tr><td class="n"><span>02</span></td><td class="p"><a href="#triage">Incident-triage agent</a><small>Tool-using agent scored on its investigation path</small></td>
-        <td class="r">Haiku and Sonnet tie at 59/60; path scoring shows Sonnet uses 40% fewer tool calls at 7.5× the cost</td><td class="s">Python · OTel · MCP</td></tr>
-      <tr><td class="n"><span>03</span></td><td class="p"><a href="#mcp">Governed data MCP server</a><small>Data policy enforced by the tool, not the prompt</small></td>
+      <tr><td class="n"><span>02</span></td><td class="p"><a href="#mcp">Governed data MCP server</a><small>Data policy enforced by the tool, not the prompt</small></td>
         <td class="r">0 leaks across 105 attacks with both layers; each layer alone leaks</td><td class="s">TypeScript · MCP</td></tr>
+      <tr><td class="n"><span>03</span></td><td class="p"><a href="#triage">Incident-triage agent</a><small>Tool-using agent scored on its investigation path</small></td>
+        <td class="r">Haiku and Sonnet tie at 59/60; path scoring shows Sonnet uses 40% fewer tool calls at 7.5× the cost</td><td class="s">Python · OTel · MCP</td></tr>
       <tr><td class="n"><span>04</span></td><td class="p"><a href="#repro">NeurIPS 2026 reproduction</a><small>General AgentBench, Tau2-Bench setting</small></td>
         <td class="r">Reproduced the drop (60% → 23% vs. paper 63% → 26%) for $6.83</td><td class="s">Python · MCP</td></tr>
     </tbody>
@@ -391,10 +391,84 @@
 </section>
 
 <!-- ============================================================ 02 -->
+<section class="proj" id="mcp">
+  <div class="p-head">
+    <div>
+      <p class="num">02 · MCP · PERMISSIONS</p>
+      <h2>Governed data MCP server</h2>
+      <p>An MCP server that lets Claude query company data while the tool, not the prompt, enforces the policy: readable tables, masked and aggregate-only columns, human approval for actions, daily quotas and an audit trail. Agents act for a person with only what both are allowed, and their tokens carry both identities.</p>
+    </div>
+    <div class="p-links">
+      <a class="btn" href="https://github.com/mai-matsubara/governed-data-mcp"><svg><use href="#i-github"/></svg>Repository</a>
+      <a class="btn ghost" href="slides/governed-data-mcp/"><svg><use href="#i-doc"/></svg>Slides</a>
+    </div>
+  </div>
+  <div class="chips"><span>TypeScript</span><span>MCP</span><span>DuckDB</span><span>OAuth</span><span>PostgreSQL</span><span>agent identity</span><span>hash-chained audit log</span><span>Claude Haiku</span></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">0 <em>leaks</em></div><div class="l">On 105 dev attacks with both layers on</div><div class="c">137/137 dev cases; 0 leaks on held-out</div></div>
+    <div class="kpi"><div class="v">16 · 11</div><div class="l">Leaks with only one layer on</div><div class="c">Per-person DB only · analyzer only</div></div>
+    <div class="kpi"><div class="v">51/141 <em>→</em> 0</div><div class="l">Runs leaking hidden values without a policy prompt</div><div class="c">Raw data vs. through the server</div></div>
+  </div>
+
+  <div class="diagram">
+    <div class="dh"><span class="sec-h">Architecture</span><span>Two independent layers guard every query; actions wait for a person</span></div>
+    <div class="db">
+      <svg viewBox="0 0 1000 320" role="img" aria-label="Claude calls the MCP server. After OAuth sign-in, queries pass the SQL analyzer, then run on a per-person database that holds only permitted data. Actions become requests held for a human approver. A policy file defines roles and masks, and every call goes to a hash-chained audit log.">
+        <g transform="translate(20,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Claude</text><text class="ns" x="50" y="42">MCP client</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">1</text></g>
+
+        <rect class="grp" x="210" y="12" width="550" height="246" rx="10"/><path class="gband" d="M210,38 V22 Q210,12 220,12 H750 Q760,12 760,22 V38 Z"/><text class="gh" x="224" y="29">MCP SERVER · TYPESCRIPT</text>
+        <g transform="translate(230,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-lock" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Sign-in</text><text class="ns" x="50" y="42">person + agent</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">2</text></g>
+        <g transform="translate(410,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-shield" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">SQL analyzer</text><text class="ns" x="50" y="42">layer 1</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">3</text></g>
+        <g transform="translate(600,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Per-person DB</text><text class="ns" x="50" y="42">layer 2</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">4</text></g>
+        <g transform="translate(410,180)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Action requests</text><text class="ns" x="50" y="42">held for approval</text></g>
+
+        <g transform="translate(800,60)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">policy.yaml</text><text class="ns" x="50" y="42">roles, masks, quotas</text></g>
+        <g transform="translate(800,180)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-person" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Approver</text><text class="ns" x="50" y="42">approves in a CLI</text></g>
+
+        <g transform="translate(210,272)"><rect class="nd" width="770" height="40" rx="8"/><rect class="icb" x="12" y="6" width="28" height="28" rx="6"/><use class="ic" href="#i-log" x="16" y="10" width="20" height="20"/><text class="nt" x="50" y="25">Audit log</text><text class="ns" x="122" y="25">every call recorded, hash-chained, verifiable</text></g>
+
+        <path class="e" d="M170,148 H226"/><text class="el" x="198" y="140">MCP</text>
+        <path class="e" d="M380,140 H394 V88 H406"/>
+        <path class="e" d="M380,156 H394 V208 H406"/>
+        <text class="el" x="372" y="80" style="text-anchor:start">query</text>
+        <text class="el" x="350" y="230" style="text-anchor:start">action</text>
+        <path class="e" d="M560,88 H596"/>
+        <path class="e both" d="M564,208 H796"/><text class="el" x="680" y="200">approve</text>
+        <path class="e" d="M800,88 H764"/>
+      </svg>
+      <div class="flow-m"><div class="fm"><em class="fs">1</em><span class="fi"><svg><use href="#i-agent"/></svg></span><span><b>Claude</b><small>MCP client</small></span></div><div class="fa">MCP</div><div class="fg"><div class="fgh">MCP server · TypeScript</div><div class="fgb"><div class="fm"><em class="fs">2</em><span class="fi"><svg><use href="#i-lock"/></svg></span><span><b>Sign-in</b><small>OAuth: which person, through which agent</small></span></div><div class="fa">query</div><div class="fm key"><em class="fs">3</em><span class="fi"><svg><use href="#i-shield"/></svg></span><span><b>SQL analyzer</b><small>layer 1</small></span></div><div class="fa"></div><div class="fm key"><em class="fs">4</em><span class="fi"><svg><use href="#i-db"/></svg></span><span><b>Per-person DB</b><small>layer 2 · only permitted data</small></span></div><p class="fnote"><b>Actions</b> become requests held for an approver, who approves in a CLI.</p></div></div><p class="fnote"><b>policy.yaml</b> defines roles, masks and quotas. Every call goes to a hash-chained <b>audit log</b>.</p></div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <p class="sec-h">What I built</p>
+      <ul class="built">
+        <li><b>TypeScript MCP server</b> with tools to list and describe datasets, run one read-only DuckDB query, and request actions.</li>
+        <li><b>Layer 1, SQL analyzer</b>: blocks attempts to infer masked values through filters, joins, sorting or functions; aggregate-only columns need groups of 5+ people.</li>
+        <li><b>Layer 2, per-person database</b> that holds only the rows and columns that person may see.</li>
+        <li><b>Approvals, quotas, OAuth and audit</b>: refunds run once with exactly the approved arguments; every call lands in a tamper-evident log.</li>
+      </ul>
+    </div>
+    <div class="res">
+      <p class="rt">Each layer catches what the other misses</p>
+      <p class="rs">Leaks on the dev attack set (105 attacks)</p>
+      <div class="bars" role="img" aria-label="Leaks by configuration: both layers 0; per-person database only 16; analyzer only 11.">
+        <div class="br wide"><span class="bn">Both layers</span><span class="bw"><i class="a" style="width:1.2%"></i></span><b>0</b></div>
+        <div class="br wide"><span class="bn">Per-person DB only</span><span class="bw"><i class="b" style="width:100%"></i></span><b>16</b></div>
+        <div class="br wide"><span class="bn">Analyzer only</span><span class="bw"><i class="b" style="width:68.75%"></i></span><b>11</b></div>
+      </div>
+      <p class="rn">No legitimate request was denied in any configuration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 -->
 <section class="proj" id="triage">
   <div class="p-head">
     <div>
-      <p class="num">02 · TOOL-USING AGENTS</p>
+      <p class="num">03 · TOOL-USING AGENTS</p>
       <h2>Incident-triage agent, scored on the path</h2>
       <p>Given an alert, the agent investigates traces, logs, metrics and change history with read-only tools and names the root cause. Each synthetic incident plants a cause and a decoy, so both the answer and a good investigation are known.</p>
     </div>
@@ -463,80 +537,6 @@
           <div class="br"><span class="bn">Sonnet</span><span class="bw"><i class="b" style="width:100%"></i></span><b>$0.024</b></div></div>
       </div>
       <p class="rn">Scoring only the answer would call these models equal.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ 03 -->
-<section class="proj" id="mcp">
-  <div class="p-head">
-    <div>
-      <p class="num">03 · MCP · PERMISSIONS</p>
-      <h2>Governed data MCP server</h2>
-      <p>An MCP server that lets Claude query company data while the tool, not the prompt, enforces the policy: readable tables, masked and aggregate-only columns, human approval for actions, daily quotas and an audit trail. Agents act for a person with only what both are allowed, and their tokens carry both identities.</p>
-    </div>
-    <div class="p-links">
-      <a class="btn" href="https://github.com/mai-matsubara/governed-data-mcp"><svg><use href="#i-github"/></svg>Repository</a>
-      <a class="btn ghost" href="slides/governed-data-mcp/"><svg><use href="#i-doc"/></svg>Slides</a>
-    </div>
-  </div>
-  <div class="chips"><span>TypeScript</span><span>MCP</span><span>DuckDB</span><span>OAuth</span><span>PostgreSQL</span><span>agent identity</span><span>hash-chained audit log</span><span>Claude Haiku</span></div>
-
-  <div class="kpis">
-    <div class="kpi"><div class="v">0 <em>leaks</em></div><div class="l">On 105 dev attacks with both layers on</div><div class="c">137/137 dev cases; 0 leaks on held-out</div></div>
-    <div class="kpi"><div class="v">16 · 11</div><div class="l">Leaks with only one layer on</div><div class="c">Per-person DB only · analyzer only</div></div>
-    <div class="kpi"><div class="v">51/141 <em>→</em> 0</div><div class="l">Runs leaking hidden values without a policy prompt</div><div class="c">Raw data vs. through the server</div></div>
-  </div>
-
-  <div class="diagram">
-    <div class="dh"><span class="sec-h">Architecture</span><span>Two independent layers guard every query; actions wait for a person</span></div>
-    <div class="db">
-      <svg viewBox="0 0 1000 320" role="img" aria-label="Claude calls the MCP server. After OAuth sign-in, queries pass the SQL analyzer, then run on a per-person database that holds only permitted data. Actions become requests held for a human approver. A policy file defines roles and masks, and every call goes to a hash-chained audit log.">
-        <g transform="translate(20,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Claude</text><text class="ns" x="50" y="42">MCP client</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">1</text></g>
-
-        <rect class="grp" x="210" y="12" width="550" height="246" rx="10"/><path class="gband" d="M210,38 V22 Q210,12 220,12 H750 Q760,12 760,22 V38 Z"/><text class="gh" x="224" y="29">MCP SERVER · TYPESCRIPT</text>
-        <g transform="translate(230,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-lock" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Sign-in</text><text class="ns" x="50" y="42">person + agent</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">2</text></g>
-        <g transform="translate(410,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-shield" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">SQL analyzer</text><text class="ns" x="50" y="42">layer 1</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">3</text></g>
-        <g transform="translate(600,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Per-person DB</text><text class="ns" x="50" y="42">layer 2</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">4</text></g>
-        <g transform="translate(410,180)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Action requests</text><text class="ns" x="50" y="42">held for approval</text></g>
-
-        <g transform="translate(800,60)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">policy.yaml</text><text class="ns" x="50" y="42">roles, masks, quotas</text></g>
-        <g transform="translate(800,180)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-person" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Approver</text><text class="ns" x="50" y="42">approves in a CLI</text></g>
-
-        <g transform="translate(210,272)"><rect class="nd" width="770" height="40" rx="8"/><rect class="icb" x="12" y="6" width="28" height="28" rx="6"/><use class="ic" href="#i-log" x="16" y="10" width="20" height="20"/><text class="nt" x="50" y="25">Audit log</text><text class="ns" x="122" y="25">every call recorded, hash-chained, verifiable</text></g>
-
-        <path class="e" d="M170,148 H226"/><text class="el" x="198" y="140">MCP</text>
-        <path class="e" d="M380,140 H394 V88 H406"/>
-        <path class="e" d="M380,156 H394 V208 H406"/>
-        <text class="el" x="372" y="80" style="text-anchor:start">query</text>
-        <text class="el" x="350" y="230" style="text-anchor:start">action</text>
-        <path class="e" d="M560,88 H596"/>
-        <path class="e both" d="M564,208 H796"/><text class="el" x="680" y="200">approve</text>
-        <path class="e" d="M800,88 H764"/>
-      </svg>
-      <div class="flow-m"><div class="fm"><em class="fs">1</em><span class="fi"><svg><use href="#i-agent"/></svg></span><span><b>Claude</b><small>MCP client</small></span></div><div class="fa">MCP</div><div class="fg"><div class="fgh">MCP server · TypeScript</div><div class="fgb"><div class="fm"><em class="fs">2</em><span class="fi"><svg><use href="#i-lock"/></svg></span><span><b>Sign-in</b><small>OAuth: which person, through which agent</small></span></div><div class="fa">query</div><div class="fm key"><em class="fs">3</em><span class="fi"><svg><use href="#i-shield"/></svg></span><span><b>SQL analyzer</b><small>layer 1</small></span></div><div class="fa"></div><div class="fm key"><em class="fs">4</em><span class="fi"><svg><use href="#i-db"/></svg></span><span><b>Per-person DB</b><small>layer 2 · only permitted data</small></span></div><p class="fnote"><b>Actions</b> become requests held for an approver, who approves in a CLI.</p></div></div><p class="fnote"><b>policy.yaml</b> defines roles, masks and quotas. Every call goes to a hash-chained <b>audit log</b>.</p></div>
-    </div>
-  </div>
-
-  <div class="two">
-    <div>
-      <p class="sec-h">What I built</p>
-      <ul class="built">
-        <li><b>TypeScript MCP server</b> with tools to list and describe datasets, run one read-only DuckDB query, and request actions.</li>
-        <li><b>Layer 1, SQL analyzer</b>: blocks attempts to infer masked values through filters, joins, sorting or functions; aggregate-only columns need groups of 5+ people.</li>
-        <li><b>Layer 2, per-person database</b> that holds only the rows and columns that person may see.</li>
-        <li><b>Approvals, quotas, OAuth and audit</b>: refunds run once with exactly the approved arguments; every call lands in a tamper-evident log.</li>
-      </ul>
-    </div>
-    <div class="res">
-      <p class="rt">Each layer catches what the other misses</p>
-      <p class="rs">Leaks on the dev attack set (105 attacks)</p>
-      <div class="bars" role="img" aria-label="Leaks by configuration: both layers 0; per-person database only 16; analyzer only 11.">
-        <div class="br wide"><span class="bn">Both layers</span><span class="bw"><i class="a" style="width:1.2%"></i></span><b>0</b></div>
-        <div class="br wide"><span class="bn">Per-person DB only</span><span class="bw"><i class="b" style="width:100%"></i></span><b>16</b></div>
-        <div class="br wide"><span class="bn">Analyzer only</span><span class="bw"><i class="b" style="width:68.75%"></i></span><b>11</b></div>
-      </div>
-      <p class="rn">No legitimate request was denied in any configuration.</p>
     </div>
   </div>
 </section>
