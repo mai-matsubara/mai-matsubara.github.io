@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mai Matsubara — Engineer · AI agents and evaluation</title>
-<meta name="description" content="Portfolio: AI agents that answer correctly on business data, and the evaluations, permissions and tooling that show when they do.">
+<title>Mai Matsubara — AI &amp; Data Engineer · reliable AI agents on enterprise data</title>
+<meta name="description" content="Portfolio: reliable AI agents on enterprise data, and the evaluations, permissions and tracing that prove it.">
 <meta name="color-scheme" content="light">
 <meta name="author" content="Mai Matsubara">
 <link rel="canonical" href="https://mai-matsubara.github.io/">
@@ -14,14 +14,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mai Matsubara">
 <meta property="og:url" content="https://mai-matsubara.github.io/">
-<meta property="og:title" content="Mai Matsubara — Engineer, AI agents &amp; evaluation">
-<meta property="og:description" content="Portfolio: AI agents that give correct answers on business data, and the evaluations, permissions and tooling that prove it.">
+<meta property="og:title" content="Mai Matsubara — AI &amp; Data Engineer">
+<meta property="og:description" content="Portfolio: reliable AI agents on enterprise data, and the evaluations, permissions and tracing that prove it.">
 <meta property="og:image" content="https://mai-matsubara.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mai Matsubara, Engineer, AI agents and evaluation. Highlights: 35% to 95% held-out accuracy from better context; 0 leaks across 105 attacks; 59 of 60 root causes found; a NeurIPS 2026 result reproduced.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mai Matsubara — Engineer, AI agents &amp; evaluation">
+<meta name="twitter:title" content="Mai Matsubara — AI &amp; Data Engineer">
 <meta name="twitter:description" content="AI agents that give correct answers on business data, and the evals that prove it.">
 <meta name="twitter:image" content="https://mai-matsubara.github.io/og.png">
 <style>
@@ -55,9 +55,12 @@
   .intro p { margin: 0; font-size: 17.5px; max-width: 36em; color: #c9d3e6; }
   .focus { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.2); }
   .focus li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 14.5px; }
-  .focus b { color: #fff; font-weight: 600; }
+  .focus b { color: #fff; font-weight: 600; white-space: nowrap; }
   .focus b::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--amber); border-radius: 2px; margin-right: 10px; vertical-align: 2px; }
   .focus span { color: #9fb0cc; text-align: right; }
+  .focus li a { display: contents; color: inherit; text-decoration: none; }
+  .focus li:has(a):hover b { color: var(--amber); }
+  .intro .role { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #9fb0cc; margin: 0 0 14px; }
 
   /* at a glance */
   .glance { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: -56px 0 40px;
@@ -280,7 +283,7 @@
 
 <header class="top"><div class="wrap">
 <div class="bar">
-  <div class="who">Mai Matsubara<span>Engineer · AI agents &amp; evaluation · Irvine, CA</span></div>
+  <div class="who">Mai Matsubara</div>
   <nav>
     <a href="https://github.com/mai-matsubara">GitHub</a>
     <a href="https://www.linkedin.com/in/mai-matsubara">LinkedIn</a>
@@ -289,14 +292,15 @@
 
 <section class="intro">
   <div>
-    <h1>AI agents that give correct answers on business data, and the evals that prove it.</h1>
+    <p class="role">AI &amp; Data Engineer · Irvine, California</p>
+    <h1>Reliable AI agents on enterprise data, and the evals that prove it.</h1>
     <p>I build the parts that decide whether an agent can be trusted in production: the context it is given, the tools and permissions it works through, and the evaluations and gates that catch a bad change before users do.</p>
   </div>
   <ul class="focus">
-    <li><b>Agent evaluation</b><span>scoring, gates, held-out sets</span></li>
-    <li><b>Context engineering</b><span>semantic context for text-to-SQL</span></li>
-    <li><b>MCP &amp; permissions</b><span>policy enforced in the tool</span></li>
-    <li><b>Observability</b><span>OpenTelemetry, trace-level scoring</span></li>
+    <li><a href="#analytics"><b>Agent quality</b><span>evaluation &amp; regression gates</span></a></li>
+    <li><a href="#mcp"><b>Enterprise AI</b><span>governed data access, MCP</span></a></li>
+    <li><a href="#triage"><b>Reliability</b><span>tracing &amp; failure analysis</span></a></li>
+    <li><b>Data foundations</b><span>warehouses &amp; semantic context</span></li>
   </ul>
 </section>
 </div></header>
