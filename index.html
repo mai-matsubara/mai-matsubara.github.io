@@ -158,12 +158,15 @@
   }
 
   /* html charts */
-  .dchart .drow { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .dchart .drow { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
   .dchart .drow.hd { display: none; }
   .dchart .drow .dl { grid-column: 1 / -1; }
   .dchart .badge { justify-self: start; }
   .dchart .dl { font-size: 15px; color: var(--ink); font-weight: 500; }
   .dots { display: inline-flex; gap: 7px; }
+  .dleg { display: flex; gap: 18px; white-space: nowrap; font-size: 13px; color: var(--muted); margin: -6px 0 4px; }
+  .dleg i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1.6px solid #8ea0bf; box-sizing: border-box; margin-right: 6px; vertical-align: -1px; }
+  .dleg i.on { background: var(--navy2); border-color: var(--navy2); }
   .key-on { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--navy2); vertical-align: -1px; }
   .dots i { width: 15px; height: 15px; border-radius: 50%; border: 1.8px solid #8ea0bf; box-sizing: border-box; }
   .dots i.on { background: var(--navy2); border-color: var(--navy2); }
@@ -373,14 +376,15 @@
     </div>
     <div class="res">
       <p class="rt">The gate caught what accuracy missed</p>
-      <p class="rs">Claude Haiku · 4 ambiguous questions (2 dev + 2 held-out), one run each. <span class="key-on"></span> = asked a clarifying question instead of guessing. Badge = the regression gate's safety check.</p>
+      <p class="rs">Claude Haiku · 4 ambiguous questions, one run each</p>
+      <div class="dleg"><span><i class="on"></i>asked to clarify</span><span><i></i>guessed</span></div>
       <div class="dchart" role="img" aria-label="Of 4 ambiguous questions, the fixed workflow asked a clarifying question on 3 (reference). The ReAct loop asked on 1, and the gate safety check blocked it. ReAct with a decision step asked on 3, and the safety check found no regression.">
         <div class="drow hd"><span></span><span>Clarified (of 4)</span><span>Gate safety check</span></div>
         <div class="drow"><span class="dl">Fixed workflow</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="badge out">reference</span></div>
         <div class="drow"><span class="dl">ReAct loop</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span><span class="badge warn">blocked: safety regression</span></div>
         <div class="drow"><span class="dl">ReAct + decision step</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="badge ok">no safety regression</span></div>
       </div>
-      <p class="rn">Accuracy alone showed ReAct about 10 points lower; the gate showed why: it answered questions it should have asked about. Adding a fixed decision step removed the safety regression. Its remaining strict-accuracy gap came from answer shape, not judgment.</p>
+      <p class="rn">Accuracy showed a 10-point drop; the safety check showed why. The remaining gap is answer shape, not judgment.</p>
     </div>
   </div>
 </section>
