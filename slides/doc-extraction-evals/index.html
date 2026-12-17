@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document extraction that knows when to ask a person — slides · Mai Matsubara</title>
+<meta name="description" content="Slides: field extraction from invoices and receipts with evidence, deterministic checks that decide what can skip human review, and an evaluation of those decisions on dev and held-out sets. Synthetic data.">
+<meta name="author" content="Mai Matsubara">
+<link rel="canonical" href="https://mai-matsubara.github.io/slides/doc-extraction-evals/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14284b">
+<link rel="stylesheet" href="../slides.css">
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a href="../../#docs">← Portfolio</a>
+  <span class="hint">← → to move · print for PDF</span>
+  <a href="https://github.com/mai-matsubara/doc-extraction-evals">GitHub repository</a>
+</div></div>
+
+<main class="deck">
+
+<!-- 1 -->
+<section class="slide title"><div class="in">
+  <p class="kicker">Project · doc-extraction-evals</p>
+  <h1>Document extraction that knows when to ask a person</h1>
+  <p class="lede">Fields from invoices and receipts, each with the quote it was read from. <b style="color:#fff">Deterministic checks decide what can skip review</b>, and the evaluation scores those decisions, not only the extraction.</p>
+  <div class="meta">
+    <span><b>Python</b> · <b>pypdfium2</b> · <b>Tesseract</b></span>
+    <span>Claude <b>Haiku 5.5</b>, structured outputs</span>
+    <span><b>OpenTelemetry</b></span>
+    <span>All data synthetic</span>
+  </div>
+  <div class="foot"><span>Mai Matsubara</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 2 -->
+<section class="slide"><div class="in">
+  <p class="kicker">The problem</p>
+  <h2>The demo is easy. Deciding which values can go straight into the books is not.</h2>
+  <div class="cols c-wide grow">
+    <div>
+      <p>An LLM gets most fields right on the first try. The hard part is the rest:</p>
+      <ul>
+        <li>a <b>due date filled in</b> that is not printed (“Net 30” only)</li>
+        <li>the <b>subtotal taken for the total</b>, or a PO number for the invoice number</li>
+        <li><b>05/01/2026</b>: May 1 or January 5?</li>
+        <li>a value with <b>no way to say where it came from</b></li>
+      </ul>
+      <p style="margin-top:1.4cqw">Someone has to decide which values need a human look, and whether the next prompt or model change makes that better or worse.</p>
+    </div>
+    <div class="cols" style="align-content:start">
+      <div class="card navy"><h3>What is measured</h3>Not only “is the value right”, but <b>how many wrong values were accepted without review</b>. That is the number that reaches the books.</div>
+      <div class="card small"><div class="label">Field outcomes</div>correct · incorrect · <b>omission</b> (printed, returned empty) · <b>hallucination</b> (not printed, returned with a value) · correct_absent. Omissions and hallucinations are counted apart.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Document extraction evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 3 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Design</p>
+  <h2>Every value carries its evidence; only checked values skip review</h2>
+  <div class="flow" style="height:17cqw">
+    <div class="step"><div class="label">1 · Document</div><h3>PDF or scan</h3><ul><li>text layer, or Tesseract OCR</li></ul></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="label">2 · Extract</div><h3>Rules or Claude</h3><ul><li>value + page + quote</li><li>text, page images or both</li></ul></div>
+    <div class="arrow">→</div>
+    <div class="step key"><div class="label">3 · Checks · no model</div><h3>Evidence and arithmetic</h3><ul><li>quote on the page</li><li>amounts add up</li><li>dates settled</li></ul></div>
+    <div class="arrow">→</div>
+    <div class="step dark"><div class="label" style="color:#9fb0cc">4 · Route</div><h3>Accept or review</h3><ul><li>all checks pass → accept</li><li>anything fails → a person</li></ul></div>
+  </div>
+  <div class="cols c3" style="margin-top:1.6cqw">
+    <div class="card"><div class="label">Value</div>Compared by type: amounts within a cent, dates from unambiguous forms, names without case, punctuation or legal suffix.</div>
+    <div class="card"><div class="label">Evidence</div>The quote must be on that page, contain the value and, where the position is known, sit where the value is printed.</div>
+    <div class="card"><div class="label">Routing</div>Uses no gold labels, so the same checks run on new documents. Each level's effect on accepted errors is measured.</div>
+  </div>
+  <p class="note">Task packs: document types, fields, consistency checks and review policy in one YAML file. Invoices and receipts, CORD receipts and CUAD contract clauses so far.</p>
+  <div class="foot"><span>Document extraction evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 4 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Measured · dev set: 60 synthetic invoices and receipts with planted traps</p>
+  <h2>Results on the dev set</h2>
+  <table class="t">
+    <thead><tr><th>Extractor</th><th>Input</th><th class="num">Field<br>accuracy</th><th class="num">Header<br>fields</th><th class="num">Auto-<br>accepted</th><th class="num">Wrong but<br>accepted</th></tr></thead>
+    <tbody>
+      <tr><td>Rules (free baseline)</td><td>text layer</td><td class="num">96.4%</td><td class="num">86.9%</td><td class="num">93.1%</td><td class="num"><span class="pill bad">20</span></td></tr>
+      <tr><td>Rules</td><td>scan + OCR</td><td class="num">63.0%</td><td class="num">77.2%</td><td class="num">52.7%</td><td class="num"><span class="pill bad">60</span></td></tr>
+      <tr><td>Claude Haiku</td><td>text layer</td><td class="num">99.5%</td><td class="num">99.5%</td><td class="num">95.5%</td><td class="num">4</td></tr>
+      <tr class="hl"><td><b>Claude Haiku</b></td><td>text + page images</td><td class="num"><b>99.95%</b></td><td class="num">99.8%</td><td class="num">95.7%</td><td class="num"><span class="pill good">0</span></td></tr>
+      <tr><td>Claude Haiku</td><td>scan + OCR text</td><td class="num">90.0%</td><td class="num">96.4%</td><td class="num">82.5%</td><td class="num"><span class="pill bad">30</span></td></tr>
+      <tr class="hl"><td><b>Claude Haiku</b></td><td>scan page images</td><td class="num"><b>100%</b></td><td class="num">100%</td><td class="num">90.5%</td><td class="num"><span class="pill good">0</span></td></tr>
+    </tbody>
+  </table>
+  <div class="cols c3" style="margin-top:1.4cqw">
+    <div class="card stat" style="padding-top:1.2cqw;padding-bottom:1.2cqw"><div style="font-size:3.4cqw" class="n good">0</div><div class="d">header values invented in any model run</div></div>
+    <div class="card stat" style="padding-top:1.2cqw;padding-bottom:1.2cqw"><div style="font-size:3.4cqw" class="n">$0.05–0.06</div><div class="d">per 60-document model run</div></div>
+    <div class="card stat" style="padding-top:1.2cqw;padding-bottom:1.2cqw"><div style="font-size:3.4cqw" class="n">offline</div><div class="d">every number re-scores from recorded predictions</div></div>
+  </div>
+  <div class="foot"><span>Document extraction evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 5 -->
+<section class="slide"><div class="in">
+  <p class="kicker">What the page image adds</p>
+  <h2>The page settles what text alone leaves open</h2>
+  <div class="cols c2 grow">
+    <div>
+      <div class="card" style="margin-bottom:1.6cqw">
+        <div class="label">Born-digital PDFs</div>
+        <p>The text layer reads <code>Design revision round 5 357.49 1,787.45</code>. Is the “5” part of the name or the quantity? With text alone the model joined it to the name 4 times; the checks passed because the quote really is on the page.</p>
+        <p style="margin:0"><b>With the page image beside the text, all 12 such items were right.</b> The one remaining wrong value is a two-way receipt date, which the date rule sends to review.</p>
+      </div>
+    </div>
+    <div>
+      <div class="label">Scans · Haiku · dev set</div>
+      <div class="bars" style="margin:1.2cqw 0 2cqw">
+        <span>Page images: accuracy</span><div class="track"><div class="fill good" style="width:100%"></div></div><span class="v">100%</span>
+        <span>OCR text: accuracy</span><div class="track"><div class="fill bad" style="width:90%"></div></div><span class="v">90.0%</span>
+      </div>
+      <p>Wrong values accepted: <b>0</b> with page images vs. <b>30</b> with OCR text. With OCR text the model inherits split and merged table rows.</p>
+      <div class="card small">Quotes are still checked against OCR text. Loose matching (digits must match exactly, at most 10% of letters may differ) raised auto-accept on scan images from 88.2% to 90.5% with no error let through. Misread digits still go to a person.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Document extraction evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 6 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Held-out · 30 invoices and receipts by another author, plus scan copies · measured once</p>
+  <h2>Rules fit the dev set; the model carries over</h2>
+  <div class="cols c-wide grow">
+    <div>
+      <table class="t">
+        <thead><tr><th>Extractor</th><th>Input</th><th class="num">Field accuracy</th><th class="num">Invented</th><th class="num">Wrong but accepted</th></tr></thead>
+        <tbody>
+          <tr><td>Rules</td><td>text layer</td><td class="num"><span class="pill bad">40.5%</span></td><td class="num">18.9%</td><td class="num">19</td></tr>
+          <tr><td>Haiku</td><td>text layer <span class="muted small">(re-run)</span></td><td class="num">99.78%</td><td class="num">0%</td><td class="num">1</td></tr>
+          <tr class="hl"><td><b>Haiku</b></td><td>text + page images</td><td class="num"><b>99.93%</b></td><td class="num">0%</td><td class="num">1</td></tr>
+          <tr><td>Rules</td><td>scan + OCR</td><td class="num">22.6%</td><td class="num">24.6%</td><td class="num">57</td></tr>
+          <tr><td>Haiku</td><td>scan + OCR text</td><td class="num">83.6%</td><td class="num">0%</td><td class="num">34</td></tr>
+          <tr class="hl"><td><b>Haiku</b></td><td>scan page images</td><td class="num"><b>99.78%</b></td><td class="num">0%</td><td class="num">1</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:1cqw">1,357 fields. Written without seeing this code or the dev documents; kept outside the repository. Total cost $0.160.</p>
+    </div>
+    <div class="cols" style="align-content:start">
+      <div class="card stat"><div class="label">Rules baseline, dev → held-out</div><div class="n bad">96.4% → 40.5%</div><div class="d">written against the dev layouts; a floor for comparison, not a method</div></div>
+      <div class="card small"><b>Found by the held-out set:</b> a long two-page invoice hit the 8,000-token output limit (90.5% on the first text run). The limit is now 16,000; only that run was repeated: 99.78%, nothing truncated.</div>
+      <div class="card small">The three dates whose day/month order the document does not settle went to review in every model run.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Document extraction evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 7 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Routing and the gate, tested without a model</p>
+  <h2>Each check is measured by the errors it keeps out</h2>
+  <div class="cols c2 grow">
+    <div>
+      <div class="label">Wrong values accepted, gold with seeded mistakes, as each routing level is added</div>
+      <div class="bars" style="margin:1.2cqw 0 1.6cqw">
+        <span>accept every value</span><div class="track"><div class="fill bad" style="width:100%"></div></div><span class="v">20</span>
+        <span>+ quote on the page</span><div class="track"><div class="fill bad" style="width:55%"></div></div><span class="v">11</span>
+        <span>+ value in the quote</span><div class="track"><div class="fill bad" style="width:45%"></div></div><span class="v">9</span>
+        <span>+ amounts add up</span><div class="track"><div class="fill amber" style="width:10%"></div></div><span class="v">2</span>
+        <span>+ two-way dates settled</span><div class="track"><div class="fill good" style="width:1%"></div></div><span class="v">0</span>
+      </div>
+      <p class="small muted">The <code>perturbed</code> extractor is the gold labels with seeded mistakes. It describes the harness, not a model.</p>
+    </div>
+    <div class="cols" style="align-content:start">
+      <div class="card"><h3>A rule from one wrong value</h3>Haiku read a receipt date <code>05/01/2026</code> the wrong way. Now a two-way numeric date is accepted only when the document's other dates show the order. Measured on recorded runs, no new model calls.</div>
+      <div class="card navy"><h3>Regression gate</h3>A change fails, each past a set limit, when accuracy drops, <b>hallucinations rise</b>, fields newly go wrong, or fewer quotes are found on the page. Errored documents mean re-run, not a score.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Document extraction evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 8 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Limits</p>
+  <h2>What this does and does not show</h2>
+  <div class="cols c2 grow">
+    <div class="card good">
+      <h3>Shows</h3>
+      <ul class="tight">
+        <li>Deterministic evidence and arithmetic checks keep wrong values out of the accepted set, and their effect can be measured level by level.</li>
+        <li>A small model with the page image reads these documents almost perfectly, on dev and on a held-out set by another author, without inventing values.</li>
+        <li>On scans, giving the model the page image beats giving it OCR text.</li>
+        <li>Hand-written rules tuned on one set of layouts do not transfer.</li>
+      </ul>
+    </div>
+    <div class="card bad">
+      <h3>Does not show</h3>
+      <ul class="tight">
+        <li>Real documents: every number here is on synthetic invoices and receipts. CORD receipts and CUAD contracts are imported but not yet run with a model.</li>
+        <li>Run-to-run noise: each configuration ran once.</li>
+        <li>Invoices longer than about 60 line items (they need streaming or one quote per line).</li>
+        <li>Digits that OCR misreads: the text cannot confirm them, so they go to a person.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">Code, design records and every report: <b>github.com/mai-matsubara/doc-extraction-evals</b> · the quickstart runs offline, no API key.</div>
+  <div class="foot"><span>Document extraction evals</span><span class="pg"></span></div>
+</div></section>
+
+</main>
+<script src="../slides.js"></script>
+</body>
+</html>
