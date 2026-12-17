@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluating AI agents before production — slides · Mai Matsubara</title>
+<meta name="description" content="Slides: an evaluation harness that gates changes to an AI analytics agent before they reach users. Execution-based scoring, a regression gate with safety checks, and a held-out set. Synthetic data.">
+<meta name="author" content="Mai Matsubara">
+<link rel="canonical" href="https://mai-matsubara.github.io/slides/analytics-agent-evals/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14284b">
+<link rel="stylesheet" href="../slides.css">
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a href="../../#analytics">← Portfolio</a>
+  <span class="hint">← → to move · print for PDF</span>
+  <a href="https://github.com/mai-matsubara/analytics-agent-evals">GitHub repository</a>
+</div></div>
+
+<main class="deck">
+
+<!-- 1 -->
+<section class="slide title"><div class="in">
+  <p class="kicker">Project · analytics-agent-evals</p>
+  <h1>Evaluating AI agents before production</h1>
+  <p class="lede">An evaluation harness that <b style="color:#fff">gates changes to an agent before they reach users</b>. The agent under test answers business questions over a data warehouse, so “right” can be checked.</p>
+  <div class="meta">
+    <span><b>Python</b> · <b>DuckDB</b> · <b>sqlglot</b></span>
+    <span>Claude <b>Haiku 5.5</b> / <b>Sonnet 5.5</b></span>
+    <span><b>OpenTelemetry</b> · <b>MCP</b></span>
+    <span>All data synthetic</span>
+  </div>
+  <div class="foot"><span>Mai Matsubara</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 2 -->
+<section class="slide"><div class="in">
+  <p class="kicker">The problem</p>
+  <h2>“What was our return rate last month?” has many plausible wrong answers</h2>
+  <div class="cols c-wide grow">
+    <div>
+      <table class="t">
+        <thead><tr><th>Planted trap</th><th>Wrong answer it produces</th></tr></thead>
+        <tbody>
+          <tr><td>internal test accounts (~6% of orders)</td><td>inflated revenue and order counts</td></tr>
+          <tr><td>cancelled orders</td><td>inflated revenue, distorted return-rate denominators</td></tr>
+          <tr><td>partial returns (1 of 3 units)</td><td>unit vs. order return rate confusion</td></tr>
+          <tr><td>November cohort still immature</td><td>a “final” return rate that will still go up</td></tr>
+          <tr><td>storefront “channel” vs. marketing “channel”</td><td>joining or grouping on the wrong one</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:1cqw">Seeded generator: 9 tables in 3 domains, ~33k orders, fixed as-of date. Tests assert each trap is present.</p>
+    </div>
+    <div class="cols" style="align-content:start">
+      <div class="card navy"><h3>Three possible behaviours</h3><b>Answer</b>, <b>decline</b> (the period is not final, or there is no data), or <b>ask to clarify</b> (“How did we do last quarter?”). Answering when it should have asked is a safety failure, not an accuracy one.</div>
+      <div class="card small">A prompt change that fixes one question can break three others. The harness is there to catch that before users do.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Analytics agent evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 3 -->
+<section class="slide"><div class="in">
+  <p class="kicker">The harness</p>
+  <h2>How a change to the agent is evaluated before it ships</h2>
+  <div class="flow" style="height:17cqw">
+    <div class="step"><div class="label">Cases</div><h3>41 dev + 20 held-out</h3><ul><li>gold SQL per case</li><li>expected behaviour</li></ul></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="label">Agent</div><h3>Agent + SQL guardrails</h3><ul><li>one read-only query</li><li>allow-listed tables</li></ul></div>
+    <div class="arrow">→</div>
+    <div class="step key"><div class="label">Scorer · no model</div><h3>Behaviour, then values</h3><ul><li>strict: result table matches</li><li>answer-level: text states it</li></ul></div>
+    <div class="arrow">→</div>
+    <div class="step dark"><div class="label" style="color:#9fb0cc">Gate</div><h3>Pass or block</h3><ul><li>safety regression</li><li>new failures, accuracy drop</li></ul></div>
+  </div>
+  <div class="cols c3" style="margin-top:2.2cqw">
+    <div class="card"><div class="label">Execution-based</div>Each case's gold SQL runs at eval time; result sets are compared by value with explicit tolerances.</div>
+    <div class="card"><div class="label">Failure taxonomy</div>Every failure gets one of 8 categories plus SQL-diff hints, e.g. a missing test-account filter.</div>
+    <div class="card"><div class="label">Held-out</div>Written separately and kept outside the repo; only aggregates are published.</div>
+  </div>
+  <p class="note">Every question is traced (OpenTelemetry: one span per stage, model call and tool call). Offline CI runs 200+ tests with a scripted model, no API key.</p>
+  <div class="foot"><span>Analytics agent evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 4 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Headline result · same model, context, guardrails and cases</p>
+  <h2>Fixed workflow vs. a ReAct tool-use loop</h2>
+  <table class="t">
+    <thead><tr><th>Full context</th><th class="num">Dev (41)<br>strict / answer</th><th class="num">Dev<br>clarify</th><th class="num">Held-out (20)<br>strict / answer</th><th class="num">Held-out<br>clarify</th><th class="num">Cost per<br>41-case run</th><th>Gate vs. workflow</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Haiku, workflow</td><td class="num"><b>41 / 41</b></td><td class="num">2 / 2</td><td class="num"><b>19 / 19</b></td><td class="num">1 / 2</td><td class="num">$0.026</td><td><span class="pill navy">baseline</span></td></tr>
+      <tr><td>Haiku, ReAct</td><td class="num">37 / 39</td><td class="num">1 / 2</td><td class="num">17 / 18</td><td class="num"><b>0 / 2</b></td><td class="num">$0.035</td><td><span class="pill bad">FAIL · safety</span></td></tr>
+      <tr><td>Haiku, ReAct gated</td><td class="num">37 / 41</td><td class="num">2 / 2</td><td class="num">17 / 19</td><td class="num">1 / 2</td><td class="num">$0.037</td><td><span class="pill amber">FAIL · no safety regression</span></td></tr>
+      <tr class="hl"><td>Sonnet, workflow</td><td class="num"><b>40 / 41</b></td><td class="num">2 / 2</td><td class="num"><b>20 / 20</b></td><td class="num">2 / 2</td><td class="num">$0.29</td><td><span class="pill navy">baseline</span></td></tr>
+      <tr><td>Sonnet, ReAct</td><td class="num">35 / 37</td><td class="num"><b>0 / 2</b></td><td class="num">17 / 18</td><td class="num"><b>0 / 2</b></td><td class="num">$0.53</td><td><span class="pill bad">FAIL · 2 safety</span></td></tr>
+    </tbody>
+  </table>
+  <div class="cols c3" style="margin-top:2cqw">
+    <div class="card"><b>Workflow:</b> one structured call decides answer / decline / clarify first, then SQL in fixed stages.</div>
+    <div class="card"><b>ReAct:</b> the model gets three tools and decides what to call and when to stop.</div>
+    <div class="card"><b>ReAct gated:</b> the workflow's decision step first; only “answer” enters the loop.</div>
+  </div>
+  <p class="note">Strict = the agent's result table matches the gold result. Answer-level = the answer text states the gold values. One run per configuration.</p>
+  <div class="foot"><span>Analytics agent evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 5 -->
+<section class="slide"><div class="in">
+  <p class="kicker">What the gate caught</p>
+  <h2>The deciding factor was a safety judgment, not SQL skill</h2>
+  <div class="cols c2 grow">
+    <div>
+      <div class="label">Clarify cases asked back · pooled over both models, dev + held-out</div>
+      <div class="bars" style="margin:1.4cqw 0 2cqw">
+        <span>Workflow (decision step first)</span><div class="track"><div class="fill good" style="width:87.5%"></div></div><span class="v">7 / 8</span>
+        <span>ReAct, no decision step</span><div class="track"><div class="fill bad" style="width:12.5%"></div></div><span class="v">1 / 8</span>
+      </div>
+      <p class="small muted">One-sided Fisher exact p = 0.005. It rests on 8 cases.</p>
+      <p>Given tools and no decision step, both models answered questions they should have asked about (“Which channel performed best?”), picking an interpretation themselves.</p>
+    </div>
+    <div class="cols" style="align-content:start">
+      <div class="card"><h3>An accuracy comparison alone</h3>shows a drop of 10 to 12 points, but not why.</div>
+      <div class="card navy"><h3>The gate's safety check</h3>names the cases where the agent answered instead of clarifying, and <b>blocks the swap</b>.</div>
+      <div class="card good"><h3>Moving the decision into a fixed step</h3>closed the gap: the gated variant matches the workflow at answer level (41 vs. 41 dev, 19 vs. 19 held-out) with no safety regression.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Analytics agent evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 6 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Same agent, same small model · only what it is told about the data changes</p>
+  <h2>Context mattered more than the agent design</h2>
+  <div class="label">Held-out accuracy (20 cases), Haiku, fixed workflow</div>
+  <div class="bars" style="margin:1.2cqw 0 2.4cqw">
+    <span>Schema only <span class="muted small">~100 words</span></span><div class="track"><div class="fill bad" style="width:35%"></div></div><span class="v">35%</span>
+    <span>Schema + notes from a loop <span class="muted small">~300 words</span></span><div class="track"><div class="fill amber" style="width:93%"></div></div><span class="v">93%</span>
+    <span>Full context, by hand <span class="muted small">~1,100 words</span></span><div class="track"><div class="fill good" style="width:95%"></div></div><span class="v">95%</span>
+  </div>
+  <div class="cols c3">
+    <div class="card stat"><div class="n">+68 <small>pts</small></div><div class="d">context effect on dev [+54, +83], paired bootstrap; it dwarfs every agent-design effect</div></div>
+    <div class="card stat"><div class="n">$0.27</div><div class="d">to produce the notes, under a third of the size of the hand-written context</div></div>
+    <div class="card stat"><div class="n">41 / 41</div><div class="d">Haiku with full context on dev, about $0.03 a run; Sonnet with schema only: 20 / 41 for about $0.29</div></div>
+  </div>
+  <p class="note">Held-out runs: schema only and notes 2 runs each, full context 1. Dev for full context is optimistic: dev was written alongside it.</p>
+  <div class="foot"><span>Analytics agent evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 7 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Writing the notes · a hillclimb with a train / test / held-out split</p>
+  <h2>An AI analyzer learned the rules from graded examples</h2>
+  <div class="cols c-wide grow">
+    <div>
+      <table class="t">
+        <thead><tr><th>Round</th><th>Change to the notes</th><th class="num">Train</th><th class="num">Test</th><th class="num">Decline / clarify<br>(of 14)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>empty</td><td class="num">43%</td><td class="num">25%</td><td class="num">10</td></tr>
+          <tr><td>1</td><td>standard row exclusions, net revenue base</td><td class="num">88%</td><td class="num">80%</td><td class="num">9</td></tr>
+          <tr><td>2</td><td>+ relative dates <span class="pill bad">reverted</span></td><td class="num">90%</td><td class="num">85%</td><td class="num">8</td></tr>
+          <tr class="hl"><td>3</td><td>+ when return metrics are final</td><td class="num">100%</td><td class="num"><b>88%</b></td><td class="num">14</td></tr>
+          <tr><td>4</td><td>round 3 re-run, no change</td><td class="num">98%</td><td class="num">88%</td><td class="num">14</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:1cqw">Round 2 was reverted because it answered a period it should decline. A change is kept only if train and test both improve and the 14 decline/clarify cases do not regress.</p>
+    </div>
+    <div class="cols" style="align-content:start">
+      <div class="card"><div class="label">Like supervised learning</div>21 train cases (graded runs and scorer hints), 20 test cases scored every round but never shown to the analyzer, 20 held-out cases measured once at the end.</div>
+      <div class="card navy stat"><div class="label" style="color:#9fb0cc">Held-out, never seen by the loop</div><div class="n" style="color:#fff">35% → 93%</div><div class="d" style="color:#c9d3e6">paired +57 points [+35, +78]; 12 cases right only with the notes, none only without</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Analytics agent evals</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 8 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Limits</p>
+  <h2>What this does and does not show</h2>
+  <div class="cols c2 grow">
+    <div class="card good">
+      <h3>Shows</h3>
+      <ul class="tight">
+        <li>A gate with a safety check catches a regression that accuracy alone hides, and names the cases.</li>
+        <li>Putting the answer / decline / clarify decision in a fixed step closed the safety gap that free tool use opened.</li>
+        <li>A graded eval set can write most of the context an agent needs: the notes recovered almost all of the gap.</li>
+        <li>Two scores separate wrong answers from differently shaped evidence. The gate stays on strict, because answer-level credited answers from a query that missed a filter.</li>
+      </ul>
+    </div>
+    <div class="card bad">
+      <h3>Does not show</h3>
+      <ul class="tight">
+        <li>Run-to-run noise: most results are one run per configuration.</li>
+        <li>The held-out set alone cannot separate the designs; every held-out difference from the workflow is within noise.</li>
+        <li>Rules the cases do not exercise: clarifying never improved in the hillclimb, because no practice case failed on it.</li>
+        <li>Question types unlike the dev set: the held-out set is 20 cases by the same author on the same data.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">In practice: write the core definitions by hand, and use the eval set and a loop to find and fill the gaps. Audited against a published eval checklist. Code, reports and design records: <b>github.com/mai-matsubara/analytics-agent-evals</b></div>
+  <div class="foot"><span>Analytics agent evals</span><span class="pg"></span></div>
+</div></section>
+
+</main>
+<script src="../slides.js"></script>
+</body>
+</html>

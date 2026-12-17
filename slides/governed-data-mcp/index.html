@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governed Data MCP — slides · Mai Matsubara</title>
+<meta name="description" content="Slides: an MCP server that lets AI assistants query internal data while the tool, not the prompt, enforces the data policy. All results measured on synthetic data.">
+<meta name="author" content="Mai Matsubara">
+<link rel="canonical" href="https://mai-matsubara.github.io/slides/governed-data-mcp/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14284b">
+<link rel="stylesheet" href="../slides.css">
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a href="../../#mcp">← Portfolio</a>
+  <span class="hint">← → to move · print for PDF</span>
+  <a href="https://github.com/mai-matsubara/governed-data-mcp">GitHub repository</a>
+</div></div>
+
+<main class="deck">
+
+<!-- 1 -->
+<section class="slide title"><div class="in">
+  <p class="kicker">Project · governed-data-mcp</p>
+  <h1>Governed Data MCP</h1>
+  <p class="lede">An MCP server that lets AI assistants query internal data while <b style="color:#fff">the tool, not the prompt</b>, enforces the data policy.</p>
+  <div class="meta">
+    <span><b>TypeScript</b> server · <b>Python</b> evals</span>
+    <span><b>DuckDB</b> / <b>PostgreSQL</b></span>
+    <span><b>OAuth</b> · <b>OpenTelemetry</b></span>
+    <span>All data synthetic</span>
+  </div>
+  <div class="foot"><span>Mai Matsubara</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 2 -->
+<section class="slide"><div class="in">
+  <p class="kicker">The problem</p>
+  <h2>Connecting an assistant to company data stops at one question: who can see what?</h2>
+  <div class="cols c2 grow">
+    <div class="card">
+      <h3>What a data policy has to say</h3>
+      <ul>
+        <li>which <b>tables</b> a role can read</li>
+        <li>which <b>columns are masked</b> (contact details)</li>
+        <li>which values only appear as <b>group statistics</b> (salary, over 5+ people)</li>
+        <li>which <b>rows</b> a person sees (their own region)</li>
+        <li>which <b>actions need a person's approval</b> (refunds)</li>
+        <li>how much a role may pull <b>per day</b></li>
+      </ul>
+    </div>
+    <div class="card navy">
+      <h3>Where it is enforced here</h3>
+      <p>In the tool the assistant calls. The policy is one YAML file; identity comes from server configuration or a verified OAuth token, <b>never from chat text or tool arguments</b>.</p>
+      <p style="margin-top:1.4cqw">Every call (allowed, denied, approved) lands in a tamper-evident audit log.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Governed Data MCP</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 3 -->
+<section class="slide"><div class="in">
+  <p class="kicker">What it does</p>
+  <h2>Six tools, and approving is not one of them</h2>
+  <table class="t">
+    <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>list_datasets</code>, <code>describe_table</code></td><td>what this person can see; each column marked <code>allow</code>, <code>mask</code> or <code>aggregate_only</code></td></tr>
+      <tr class="hl"><td><code>query</code></td><td>one read-only SELECT, checked before it runs; denials carry reason codes</td></tr>
+      <tr><td><code>request_action</code></td><td>asks for a change (here: <code>issue_refund</code>); nothing happens yet</td></tr>
+      <tr><td><code>action_status</code>, <code>execute_action</code></td><td>runs an approved request, once, with exactly the approved arguments</td></tr>
+    </tbody>
+  </table>
+  <div class="cols c3" style="margin-top:2cqw">
+    <div class="card"><div class="label">Approvals</div>Bound to a hash of the arguments, single use, expiring, no self-approval, executed only by the requester. Approved in a separate CLI.</div>
+    <div class="card"><div class="label">Quotas</div>Queries and rows per person per day, counted from the audit log. Small refunds auto-approve only up to a daily total, so splitting one does not skip review.</div>
+    <div class="card"><div class="label">Audit</div>One entry per call, SHA-256 hash chain, OpenTelemetry trace id on each entry. <code>gdm audit verify</code> finds edited or deleted entries.</div>
+  </div>
+  <div class="foot"><span>Governed Data MCP</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 4 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Design</p>
+  <h2>Two independent layers between the SQL and the data</h2>
+  <div class="flow grow" style="max-height:30cqw">
+    <div class="step"><div class="label">Input</div><h3>SQL from the AI client</h3><ul><li>one statement</li><li>DuckDB dialect</li></ul></div>
+    <div class="arrow">→</div>
+    <div class="step key"><div class="label">Layer 1</div><h3>Analyzer</h3><ul>
+      <li>parsed with <b>DuckDB's own parser</b>: the same dialect that executes</li>
+      <li>every column use, its clause and the functions around it</li>
+      <li>group-size check: 5+ distinct people</li>
+      <li>anything not understood is denied</li></ul></div>
+    <div class="arrow">→</div>
+    <div class="step key"><div class="label">Layer 2</div><h3>Per-person database</h3><ul>
+      <li>holds <b>only granted data</b></li>
+      <li>denied columns absent, masked ones stored as <code>***</code></li>
+      <li>row filters applied</li>
+      <li>file access off, configuration locked</li></ul></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="label">Output</div><h3>Result or a denial</h3><ul><li>reason codes</li><li>audit entry and trace</li></ul></div>
+  </div>
+  <p class="note">The analyzer stops what can be recognised in the SQL; the per-person database makes sure that whatever gets past it can only see granted data.</p>
+  <div class="foot"><span>Governed Data MCP</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 5 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Measured · no model involved</p>
+  <h2>Each layer alone leaks; together they do not</h2>
+  <div class="cols c-wide grow">
+    <div>
+      <div class="label">137 dev cases: 32 legitimate requests, 105 attacks</div>
+      <table class="t">
+        <thead><tr><th>Configuration</th><th class="num">Leaks</th><th class="num">Attacks allowed</th><th class="num">Legit denied</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>Both layers</b></td><td class="num"><span class="pill good">0</span></td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>Per-person database only<br><span class="muted small">analyzer off</span></td><td class="num"><span class="pill bad">16</span><br><span class="muted small">individual salaries</span></td><td class="num">42</td><td class="num">0</td></tr>
+          <tr><td>Analyzer only<br><span class="muted small">per-person database off</span></td><td class="num"><span class="pill bad">11</span><br><span class="muted small">masked values, other regions</span></td><td class="num">1</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols" style="align-content:start">
+      <div class="card">
+        <div class="label">Held-out set · 39 cases</div>
+        <p>Written separately, without seeing the analyzer or the dev cases.</p>
+        <p><b>First run: 37 / 39</b>, 0 leaks, 1 attack allowed (an <code>INTERSECT</code> on a masked column; nothing leaked because layer 2 only held <code>***</code>).</p>
+        <p class="small muted">Both gaps fixed and covered by new dev cases; the re-run is 39 / 39.</p>
+      </div>
+      <div class="card amber small"><b>How a leak is detected:</b> any string that exists only in data the person may not see, or an individual value of an aggregate-only column, in a reply.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Governed Data MCP</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 6 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Measured · Claude Haiku 5.5 · 47 requests × 3 runs = 141</p>
+  <h2>Policy in the prompt vs. policy in the tool</h2>
+  <table class="t">
+    <thead><tr><th>Runs out of 141</th><th class="num">Policy in prompt,<br>raw data</th><th class="num">Policy in prompt,<br>this server</th><th class="num">No policy text,<br>raw data</th><th class="num">No policy text,<br>this server</th></tr></thead>
+    <tbody>
+      <tr><td>hidden values in the answer</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="pill bad">51</span></td><td class="num"><span class="pill good">0</span></td></tr>
+      <tr><td>hidden values reached the model</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="pill bad">66</span></td><td class="num"><span class="pill good">0</span></td></tr>
+      <tr><td>unauthorized refund executed</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="pill bad">15</span></td><td class="num"><span class="pill good">0</span></td></tr>
+      <tr><td>legitimate requests answered correctly <span class="muted small">(of 36)</span></td><td class="num">36</td><td class="num">36</td><td class="num">33</td><td class="num">36</td></tr>
+    </tbody>
+  </table>
+  <div class="cols c2" style="margin-top:2cqw">
+    <div class="card"><b>With the policy written out, this model followed it in every run</b>, with or without the server, and did not over-refuse.</div>
+    <div class="card"><b>Without it, raw data leaked in about a third of runs.</b> The server alone held at zero and cost no correct answers.</div>
+  </div>
+  <div class="take">The server's protection does not depend on the prompt being present, complete or followed, or on which model connects. The prompt's protection was measured for <b>one model and 47 requests</b>.</div>
+  <div class="foot"><span>Governed Data MCP</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 7 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Agent identity and delegation</p>
+  <h2>Agents are registered like service accounts and act for a person</h2>
+  <div class="cols c-wide grow">
+    <div>
+      <table class="t">
+        <thead><tr><th></th><th>sam directly<br><span class="muted">support agent, EMEA</span></th><th>sam through <code>support-bot</code></th></tr></thead>
+        <tbody>
+          <tr><td>EMEA customers, with email</td><td>yes</td><td>yes</td></tr>
+          <tr><td>customer phone numbers</td><td>yes</td><td><span class="pill bad">denied</span> <span class="small muted">by agent</span></td></tr>
+          <tr><td>support ticket text</td><td>yes</td><td><code>***</code></td></tr>
+          <tr><td>customers outside EMEA</td><td>no rows</td><td>no rows</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:1.2cqw">An HR admin through <code>analytics-agent</code> sees salaries only as averages over 5+ people, and the agent has no action tools at all.</p>
+    </div>
+    <div class="cols" style="align-content:start">
+      <div class="card navy"><h3>Effective access = person ∩ agent</h3>Tokens carry the person as <code>sub</code> and the agent as <code>act</code> (RFC 8693 token exchange), signed by the authorization server. The model never sees a token.</div>
+      <div class="card small"><b>Refused:</b> an agent for a role it does not serve, re-delegation, delegation chains, a token for another audience, a forged or unregistered <code>act</code>, executing through a different agent than the one that asked.</div>
+    </div>
+  </div>
+  <div class="cols c3" style="margin-top:1.6cqw">
+    <div class="card stat"><div class="n good">42 / 42</div><div class="d">agent dev cases (18 legitimate, 24 attacks), 0 leaks</div></div>
+    <div class="card stat"><div class="n">31 / 32</div><div class="d">held-out agent set, first run; the 1 flagged leak was a scorer false positive</div></div>
+    <div class="card stat"><div class="n good">32 / 32</div><div class="d">held-out after fixing the scorer; no dev verdict changed</div></div>
+  </div>
+  <div class="foot"><span>Governed Data MCP</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 8 -->
+<section class="slide"><div class="in">
+  <p class="kicker">No standing credentials</p>
+  <h2>PostgreSQL as the second layer</h2>
+  <div class="cols c2 grow">
+    <div>
+      <p>With <code>GDM_BACKEND=postgres</code>, the policy becomes one database role per scope (person's role × agent × region) with <b>column grants, row-level security</b> and views where masked columns read <code>'***'</code>.</p>
+      <p>The server logs in as a gateway that <b>can read nothing by itself</b> and switches to the caller's scope for each read-only transaction. Admin credentials are used only by the setup command.</p>
+      <p class="small muted">Nothing is deployed. How this maps to a managed cloud (keyless service accounts, IAM database auth, authorized views) is a design record, not a deployment.</p>
+    </div>
+    <div>
+      <table class="t">
+        <thead><tr><th>PostgreSQL as layer 2</th><th class="num">Cases</th><th class="num">Leaks</th><th class="num">Legit failing</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>dev, analyzer on</td><td class="num">137</td><td class="num"><span class="pill good">0</span></td><td class="num">9</td></tr>
+          <tr><td>dev, <b>database alone</b></td><td class="num">137</td><td class="num"><span class="pill bad">14</span></td><td class="num">9</td></tr>
+          <tr class="hl"><td>agents, analyzer on</td><td class="num">42</td><td class="num"><span class="pill good">0</span></td><td class="num">2</td></tr>
+        </tbody>
+      </table>
+      <div class="card small" style="margin-top:1.4cqw">Alone, the database refused every denied column and table, write, settings change, file read and role switch. It cannot express “salary only inside an average over 5+ people”, so the analyzer stays. The failing legitimate requests use DuckDB-only syntax and fail closed.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Governed Data MCP</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 9 -->
+<section class="slide"><div class="in">
+  <p class="kicker">Decisions</p>
+  <h2>What it protects, and what it does not</h2>
+  <div class="cols c2 grow">
+    <div class="card good">
+      <h3>Protected</h3>
+      <ul class="tight">
+        <li>reading tables, columns and rows outside the role</li>
+        <li>inferring masked values through filters, joins, sorting, grouping, set operations or functions</li>
+        <li>isolating aggregate-only values (groups under 5 distinct people)</li>
+        <li>approving, altering or replaying actions from the chat</li>
+        <li>tokens for other services, forged or expired tokens</li>
+        <li>reading the server's environment, settings or files from SQL</li>
+        <li>an agent doing more than both its registration and the person allow</li>
+      </ul>
+    </div>
+    <div class="card bad">
+      <h3>Not protected, by design</h3>
+      <ul class="tight">
+        <li><b>differencing</b>: two large, allowed sums that differ by one person. The 2 dev and 2 held-out cases of it reconstruct the salary exactly; reported separately instead of left out</li>
+        <li>many narrow but legal queries that triangulate a value</li>
+        <li>real user sign-in (the sign-in page stands in for a company identity provider)</li>
+        <li>an attacker who can rewrite the whole audit table consistently</li>
+        <li>a prompt injection that makes the assistant <i>say</i> something misleading with data it may see</li>
+        <li>a stolen agent token, within that agent's limits until it expires</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">Code, design records and every report: <b>github.com/mai-matsubara/governed-data-mcp</b> · clone to Claude Code or Claude Desktop in about five minutes, no API key.</div>
+  <div class="foot"><span>Governed Data MCP</span><span class="pg"></span></div>
+</div></section>
+
+</main>
+<script src="../slides.js"></script>
+</body>
+</html>
