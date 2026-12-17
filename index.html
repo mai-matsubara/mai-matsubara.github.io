@@ -409,7 +409,7 @@
       <a class="btn ghost" href="slides/governed-data-mcp/"><svg><use href="#i-doc"/></svg>Slides</a>
     </div>
   </div>
-  <div class="chips"><span>TypeScript</span><span>MCP</span><span>DuckDB</span><span>OAuth</span><span>PostgreSQL</span><span>agent identity</span><span>hash-chained audit log</span><span>Claude Haiku</span></div>
+  <div class="chips"><span>TypeScript</span><span>MCP</span><span>DuckDB</span><span>OAuth</span><span>PostgreSQL</span><span>agent identity</span><span>hash-chained audit log</span><span>outbox</span><span>Claude Haiku</span></div>
 
   <div class="kpis">
     <div class="kpi"><div class="v">0 <em>leaks</em></div><div class="l">On 105 dev attacks with both layers on</div><div class="c">137/137 dev cases; 0 leaks on held-out</div></div>
@@ -455,6 +455,7 @@
         <li><b>Layer 1, SQL analyzer</b>: blocks attempts to infer masked values through filters, joins, sorting or functions; aggregate-only columns need groups of 5+ people.</li>
         <li><b>Layer 2, per-person database</b> that holds only the rows and columns that person may see.</li>
         <li><b>Approvals, quotas, OAuth and audit</b>: refunds run once with exactly the approved arguments; every call lands in a tamper-evident log.</li>
+        <li><b>Correct under concurrent calls</b>: each check and its write share one transaction, so three servers sharing Postgres keep one set of limits. Refunds reach a payment provider through an outbox with idempotency keys: once each, under injected failures.</li>
       </ul>
     </div>
     <div class="res">

@@ -212,6 +212,33 @@
 
 <!-- 9 -->
 <section class="slide"><div class="in">
+  <p class="kicker">Calls at the same time · tests written before the fix</p>
+  <h2>Every limit is a read followed by a write</h2>
+  <div class="cols c-wide grow">
+    <div>
+      <table class="t">
+        <thead><tr><th>Sent to 3 servers at once</th><th class="num">A SQLite file<br>per server</th><th class="num">One SQLite<br>file</th><th class="num">Shared<br>Postgres</th></tr></thead>
+        <tbody>
+          <tr><td>3 approved refunds, 60% of one order each</td><td class="num"><span class="pill bad">3 (180%)</span></td><td class="num">1</td><td class="num"><span class="pill good">1</span></td></tr>
+          <tr><td>9 requests of 45; auto-approve cap 150/day</td><td class="num"><span class="pill bad">9</span></td><td class="num">3</td><td class="num"><span class="pill good">3</span></td></tr>
+          <tr><td>one idempotency key, sent to each</td><td class="num"><span class="pill bad">3</span></td><td class="num">1</td><td class="num"><span class="pill good">1</span></td></tr>
+          <tr><td>6 queries with 2 left of the daily 50</td><td class="num"><span class="pill bad">6</span></td><td class="num">2</td><td class="num"><span class="pill good">2</span></td></tr>
+          <tr><td>audit chain afterwards</td><td class="num">three chains</td><td class="num">intact</td><td class="num">intact</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:1cqw">Separate state per server breaks the limits, as expected. Before the fix, even one server did: with 1 query left, 5 sent together all passed. Now each check locks its row (inserted first if missing) and writes in the same transaction; constraints back it up.</p>
+      <div class="card small" style="margin-top:1.2cqw">Payments: sent at least once and de-duplicated by key, not “exactly once”. Not covered: Postgres failover, a real provider's key expiry, separate machines.</div>
+    </div>
+    <div class="cols" style="align-content:start">
+      <div class="card navy"><h3>Sending the money</h3>A payment API cannot join the transaction. Executing a refund writes the ledger, an <b>outbox</b> row and the audit entry together; a worker sends it with the request id as the provider's idempotency key and retries anything but a clear success.</div>
+      <div class="card stat"><div class="label">40 refunds, 3 workers, injected faults</div><div class="n good">40 · 0</div><div class="d">at the provider · reconciliation mismatches. A provider that ignores the key: 67 records, duplicates flagged.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Governed Data MCP</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 10 -->
+<section class="slide"><div class="in">
   <p class="kicker">Decisions</p>
   <h2>What it protects, and what it does not</h2>
   <div class="cols c2 grow">
@@ -225,6 +252,7 @@
         <li>tokens for other services, forged or expired tokens</li>
         <li>reading the server's environment, settings or files from SQL</li>
         <li>an agent doing more than both its registration and the person allow</li>
+        <li>limits and refunds under calls sent together, across servers sharing Postgres</li>
       </ul>
     </div>
     <div class="card bad">
