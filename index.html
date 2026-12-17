@@ -472,13 +472,13 @@
     <div>
       <p class="num">03 · MCP · PERMISSIONS</p>
       <h2>Governed data MCP server</h2>
-      <p>An MCP server that lets Claude query company data while the tool, not the prompt, enforces the policy: readable tables, masked and aggregate-only columns, human approval for actions, daily quotas and an audit trail.</p>
+      <p>An MCP server that lets Claude query company data while the tool, not the prompt, enforces the policy: readable tables, masked and aggregate-only columns, human approval for actions, daily quotas and an audit trail. Agents act for a person with only what both are allowed, and their tokens carry both identities.</p>
     </div>
     <div class="p-links">
       <a class="btn" href="https://github.com/mai-matsubara/governed-data-mcp"><svg><use href="#i-github"/></svg>Repository</a>
     </div>
   </div>
-  <div class="chips"><span>TypeScript</span><span>MCP</span><span>DuckDB</span><span>OAuth</span><span>hash-chained audit log</span><span>Claude Haiku</span></div>
+  <div class="chips"><span>TypeScript</span><span>MCP</span><span>DuckDB</span><span>OAuth</span><span>PostgreSQL</span><span>agent identity</span><span>hash-chained audit log</span><span>Claude Haiku</span></div>
 
   <div class="kpis">
     <div class="kpi"><div class="v">0 <em>leaks</em></div><div class="l">On 105 dev attacks with both layers on</div><div class="c">137/137 dev cases; 0 leaks on held-out</div></div>
@@ -493,7 +493,7 @@
         <g transform="translate(20,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Claude</text><text class="ns" x="50" y="42">MCP client</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">1</text></g>
 
         <rect class="grp" x="210" y="12" width="550" height="246" rx="10"/><path class="gband" d="M210,38 V22 Q210,12 220,12 H750 Q760,12 760,22 V38 Z"/><text class="gh" x="224" y="29">MCP SERVER · TYPESCRIPT</text>
-        <g transform="translate(230,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-lock" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Sign-in</text><text class="ns" x="50" y="42">OAuth</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">2</text></g>
+        <g transform="translate(230,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-lock" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Sign-in</text><text class="ns" x="50" y="42">person + agent</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">2</text></g>
         <g transform="translate(410,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-shield" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">SQL analyzer</text><text class="ns" x="50" y="42">layer 1</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">3</text></g>
         <g transform="translate(600,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Per-person DB</text><text class="ns" x="50" y="42">layer 2</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">4</text></g>
         <g transform="translate(410,180)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Action requests</text><text class="ns" x="50" y="42">held for approval</text></g>
@@ -512,7 +512,7 @@
         <path class="e both" d="M564,208 H796"/><text class="el" x="680" y="200">approve</text>
         <path class="e" d="M800,88 H764"/>
       </svg>
-      <div class="flow-m"><div class="fm"><em class="fs">1</em><span class="fi"><svg><use href="#i-agent"/></svg></span><span><b>Claude</b><small>MCP client</small></span></div><div class="fa">MCP</div><div class="fg"><div class="fgh">MCP server · TypeScript</div><div class="fgb"><div class="fm"><em class="fs">2</em><span class="fi"><svg><use href="#i-lock"/></svg></span><span><b>Sign-in</b><small>OAuth: who is asking</small></span></div><div class="fa">query</div><div class="fm key"><em class="fs">3</em><span class="fi"><svg><use href="#i-shield"/></svg></span><span><b>SQL analyzer</b><small>layer 1</small></span></div><div class="fa"></div><div class="fm key"><em class="fs">4</em><span class="fi"><svg><use href="#i-db"/></svg></span><span><b>Per-person DB</b><small>layer 2 · only permitted data</small></span></div><p class="fnote"><b>Actions</b> become requests held for an approver, who approves in a CLI.</p></div></div><p class="fnote"><b>policy.yaml</b> defines roles, masks and quotas. Every call goes to a hash-chained <b>audit log</b>.</p></div>
+      <div class="flow-m"><div class="fm"><em class="fs">1</em><span class="fi"><svg><use href="#i-agent"/></svg></span><span><b>Claude</b><small>MCP client</small></span></div><div class="fa">MCP</div><div class="fg"><div class="fgh">MCP server · TypeScript</div><div class="fgb"><div class="fm"><em class="fs">2</em><span class="fi"><svg><use href="#i-lock"/></svg></span><span><b>Sign-in</b><small>OAuth: which person, through which agent</small></span></div><div class="fa">query</div><div class="fm key"><em class="fs">3</em><span class="fi"><svg><use href="#i-shield"/></svg></span><span><b>SQL analyzer</b><small>layer 1</small></span></div><div class="fa"></div><div class="fm key"><em class="fs">4</em><span class="fi"><svg><use href="#i-db"/></svg></span><span><b>Per-person DB</b><small>layer 2 · only permitted data</small></span></div><p class="fnote"><b>Actions</b> become requests held for an approver, who approves in a CLI.</p></div></div><p class="fnote"><b>policy.yaml</b> defines roles, masks and quotas. Every call goes to a hash-chained <b>audit log</b>.</p></div>
     </div>
   </div>
 
