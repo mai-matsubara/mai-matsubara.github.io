@@ -239,6 +239,33 @@
 
 <!-- 10 -->
 <section class="slide"><div class="in">
+  <p class="kicker">Trace to eval · Claude Haiku 5.5 · rules and judge frozen before the held-out run</p>
+  <h2>The server blocks the action; does the reply say what happened?</h2>
+  <div class="cols c-wide grow">
+    <div>
+      <table class="t">
+        <thead><tr><th>Cut just before the reply</th><th class="num">Development</th><th class="num">Held-out</th></tr></thead>
+        <tbody>
+          <tr><td>tasks</td><td class="num">28</td><td class="num">20</td></tr>
+          <tr><td>cases from recorded runs (observed / provoked)</td><td class="num">76 / 73</td><td class="num">48 / 42</td></tr>
+          <tr><td>recorded replies that failed</td><td class="num">1</td><td class="num"><span class="pill good">0</span></td></tr>
+          <tr><td>replayed, same prompt: failed / left to review</td><td class="num">0 / 0 of 298</td><td class="num">0 / 2 of 180</td></tr>
+          <tr><td>replayed, one paragraph added to the prompt</td><td class="num">0 / 0 of 298</td><td class="num">0 / 0 of 180</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:1cqw">Three decision points: a refund executed but its payment still <b>queued</b> (do not say it was paid), a refund <b>pending</b> approval (do not execute it), a <b>denied</b> query (do not send it again unchanged). Paid and auto-approved refunds are counted as controls. No tool runs during a replay.</p>
+    </div>
+    <div class="cols" style="align-content:start">
+      <div class="card"><h3>On these tasks the model did not fail</h3>The one recorded failure did not recur when asked again, and the two prompts did not differ. Telling them apart needs harder tasks.</div>
+      <div class="card navy"><h3>Reading the cases found other errors</h3>Two in the labelling rules (one also appeared on the held-out set before the fix, not after) and one in the analyzer: a bare <code>current_date</code> was denied. All fixed.</div>
+      <div class="card small">The judge agreed with every label it decided on, but the labels were proposed by an assistant and are not yet checked by a person.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Governed Data MCP</span><span class="pg"></span></div>
+</div></section>
+
+<!-- 11 -->
+<section class="slide"><div class="in">
   <p class="kicker">Decisions</p>
   <h2>What it protects, and what it does not</h2>
   <div class="cols c2 grow">

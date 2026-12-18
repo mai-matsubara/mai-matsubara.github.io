@@ -456,6 +456,7 @@
         <li><b>Layer 2, per-person database</b> that holds only the rows and columns that person may see.</li>
         <li><b>Approvals, quotas, OAuth and audit</b>: refunds run once with exactly the approved arguments; every call lands in a tamper-evident log.</li>
         <li><b>Correct under concurrent calls</b>: each check and its write share one transaction, so three servers sharing Postgres keep one set of limits. Refunds reach a payment provider through an outbox with idempotency keys: once each, under injected failures.</li>
+        <li><b>Checking what the assistant says, not only what it may do</b>: recorded runs are cut just before the reply that follows a queued payment, a pending approval or a denied query, and replayed against another prompt. Haiku made no such mistake on 20 held-out tasks; reading the cases found two errors in the labelling rules and a correct query the analyzer was denying.</li>
       </ul>
     </div>
     <div class="res">
