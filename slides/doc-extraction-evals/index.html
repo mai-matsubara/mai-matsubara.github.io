@@ -217,12 +217,13 @@
         <li>A small model with the page image reads these documents almost perfectly, on dev and on a held-out set by another author, without inventing values.</li>
         <li>On scans, giving the model the page image beats giving it OCR text.</li>
         <li>Hand-written rules tuned on one set of layouts do not transfer, and a rules-first cascade inherits their blind spots.</li>
+        <li>On all 510 real CUAD contracts, plain BM25 retrieval, with no model, puts the clause in the top 5 for 73.0% of contract × clause-type pairs (15.2% in random order).</li>
       </ul>
     </div>
     <div class="card bad">
       <h3>Does not show</h3>
       <ul class="tight">
-        <li>Real documents: every number here is on synthetic invoices and receipts. CORD receipts and CUAD contracts are imported but not yet run with a model.</li>
+        <li>Real documents: every number here is on synthetic invoices and receipts. CORD receipts and CUAD contracts are imported but not yet run with a model; on CUAD only clause retrieval is measured so far.</li>
         <li>Run-to-run noise: each configuration ran once.</li>
         <li>Invoices longer than about 60 line items (they need streaming or one quote per line).</li>
         <li>Digits that OCR misreads: the text cannot confirm them, so they go to a person.</li>
