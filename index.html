@@ -111,6 +111,12 @@
   .diagram .db { padding: 22px 18px; overflow-x: auto;
     background: linear-gradient(#edf1f7 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, #edf1f7 1px, transparent 1px) 0 0 / 24px 24px, #fff; }
   .diagram .db > svg { min-width: 760px; }
+  .replay { margin-top: 22px; }
+  .replay video { display: block; width: 100%; height: auto; background: #f9f9f9; }
+  .rcap { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 14px 18px; border-top: 1px solid var(--line2); }
+  .rcap p { margin: 0; font-size: 14.5px; }
+  .rcap .btn { flex-shrink: 0; }
+  @media (max-width: 720px) { .rcap { flex-direction: column; align-items: flex-start; gap: 12px; } }
 
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 32px; }
   .two .sec-h { margin-bottom: 14px; }
@@ -447,6 +453,15 @@
     </div>
   </div>
 
+  <div class="diagram replay">
+    <div class="dh"><span class="sec-h">Many agents at once</span><span>100 simulated clients, with and without a cap on concurrent queries</span></div>
+    <video controls muted playsinline preload="metadata" poster="fleet/poster.jpg" width="1280" height="720" aria-label="Replay of two measured runs with 100 simulated clients. Without a limit, 66 queries reach the database at once and 380 calls finish in the run. With the cap, at most 10 run at once and 1,533 calls finish."><source src="fleet/replay.mp4" type="video/mp4"></video>
+    <div class="rcap">
+      <p><b>380 → 1,533 calls</b> in an 8-second burst, and database time p95 from 2.1 s to 70 ms, with at most 10 queries at once instead of 66. One run each on a laptop; the clients are simulated, not LLM agents. Giving some calls priority did not make them faster, which the replay page also reports.</p>
+      <a class="btn ghost" href="fleet/?play=1"><svg><use href="#i-check"/></svg>Open the replay</a>
+    </div>
+  </div>
+
   <div class="two">
     <div>
       <p class="sec-h">What I built</p>
@@ -456,6 +471,7 @@
         <li><b>Layer 2, per-person database</b> that holds only the rows and columns that person may see.</li>
         <li><b>Approvals, quotas, OAuth and audit</b>: refunds run once with exactly the approved arguments; every call lands in a tamper-evident log.</li>
         <li><b>Correct under concurrent calls</b>: each check and its write share one transaction, so three servers sharing Postgres keep one set of limits. Refunds reach a payment provider through an outbox with idempotency keys: once each, under injected failures.</li>
+        <li><b>Fleet-wide limits</b>: a cap on concurrent queries, in total and per team, shared by every server. Calls wait up to 2 s, then get a retryable "busy"; a crashed server's slots are reclaimed.</li>
         <li><b>Checking what the assistant says, not only what it may do</b>: recorded runs are cut just before the reply that follows a queued payment, a pending approval or a denied query, and replayed against another prompt. Haiku made no such mistake on 20 held-out tasks; reading the cases found two errors in the labelling rules and a correct query the analyzer was denying.</li>
       </ul>
     </div>
