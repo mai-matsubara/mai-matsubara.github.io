@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mai Matsubara — AI &amp; Data Engineer · reliable AI agents on enterprise data</title>
-<meta name="description" content="Portfolio: reliable AI agents on enterprise data, and the evaluations, permissions and tracing that prove it.">
+<title>Mai Matsubara — Data Science &amp; AI Engineering</title>
+<meta name="description" content="I build AI systems for business data and measure when they’re worth using. Controlled experiments on where AI agents fail, what they cost, and which changes are safe to ship.">
 <meta name="color-scheme" content="light">
 <meta name="author" content="Mai Matsubara">
 <link rel="canonical" href="https://mai-matsubara.github.io/">
@@ -14,15 +14,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mai Matsubara">
 <meta property="og:url" content="https://mai-matsubara.github.io/">
-<meta property="og:title" content="Mai Matsubara — AI &amp; Data Engineer">
-<meta property="og:description" content="Portfolio: reliable AI agents on enterprise data, and the evaluations, permissions and tracing that prove it.">
+<meta property="og:title" content="Mai Matsubara — Data Science &amp; AI Engineering">
+<meta property="og:description" content="I build AI systems for business data and measure when they’re worth using. Controlled experiments on where AI agents fail, what they cost, and which changes are safe to ship.">
 <meta property="og:image" content="https://mai-matsubara.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mai Matsubara, Engineer, AI agents and evaluation. Highlights: 35% to 95% held-out accuracy from better context; 0 leaks across 105 attacks; 59 of 60 root causes found; a NeurIPS 2026 result reproduced.">
+<meta property="og:image:alt" content="Mai Matsubara, Data Science &amp; AI Engineering. Highlights: 35% to 95% held-out accuracy from better context; two models tied at 59 of 60 runs, one at 7.5 times the cost; 0 leaks across 105 simulated attacks; a NeurIPS 2026 result reproduced.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mai Matsubara — AI &amp; Data Engineer">
-<meta name="twitter:description" content="AI agents that give correct answers on business data, and the evals that prove it.">
+<meta name="twitter:title" content="Mai Matsubara — Data Science &amp; AI Engineering">
+<meta name="twitter:description" content="I build AI systems for business data and measure when they’re worth using.">
 <meta name="twitter:image" content="https://mai-matsubara.github.io/og.png">
 <style>
   :root {
@@ -58,7 +58,7 @@
   .focus b { color: #fff; font-weight: 600; white-space: nowrap; }
   .focus b::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--amber); border-radius: 2px; margin-right: 10px; vertical-align: 2px; }
   .focus span { color: #9fb0cc; text-align: right; }
-  .focus li a { display: contents; color: inherit; text-decoration: none; }
+  .focus li a { display: flex; justify-content: space-between; gap: 16px; width: 100%; color: inherit; text-decoration: none; }
   .focus li:has(a):hover b { color: var(--amber); }
   .intro .role { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #9fb0cc; margin: 0 0 14px; }
 
@@ -231,6 +231,7 @@
     .intro { padding-top: 36px; }
     .intro h1 { font-size: 31px; }
     .intro p { font-size: 16px; }
+    .intro .role { font-size: 11.5px; letter-spacing: .03em; }
     .focus span { display: none; }
     .glance td, .glance th { padding-left: 14px; padding-right: 14px; }
     .glance td.n { width: 40px; padding-right: 0; }
@@ -298,15 +299,15 @@
 
 <section class="intro">
   <div>
-    <p class="role">AI &amp; Data Engineer · Irvine, California</p>
-    <h1>Reliable AI agents on enterprise data, and the evals that prove it.</h1>
-    <p>I build the parts that decide whether an agent can be trusted in production: the context it is given, the tools and permissions it works through, and the evaluations and gates that catch a bad change before users do.</p>
+    <p class="role">Data Science &amp; AI Engineering · Irvine, CA</p>
+    <h1>I build AI systems for business data and measure when they’re worth using.</h1>
+    <p>I run controlled experiments to see where AI agents fail, what they cost, and which changes are safe to ship.</p>
   </div>
   <ul class="focus">
-    <li><a href="#analytics"><b>Agent quality</b><span>evaluation &amp; regression gates</span></a></li>
-    <li><a href="#mcp"><b>Enterprise AI</b><span>governed data access, MCP</span></a></li>
-    <li><a href="#triage"><b>Reliability</b><span>tracing &amp; failure analysis</span></a></li>
-    <li><b>Data foundations</b><span>warehouses &amp; semantic context</span></li>
+    <li><a href="#analytics"><b>AI Evaluation</b><span>failure analysis &amp; release decisions</span></a></li>
+    <li><a href="#triage"><b>Experimentation</b><span>held-out tests &amp; uncertainty</span></a></li>
+    <li><a href="#mcp"><b>Data Engineering</b><span>semantic context &amp; access control</span></a></li>
+    <li><a href="#docs"><b>Cost &amp; Decisions</b><span>review routing &amp; cost trade-offs</span></a></li>
   </ul>
 </section>
 </div></header>
@@ -316,18 +317,18 @@
 <section class="glance" aria-label="Projects at a glance">
   <h2>Projects at a glance</h2>
   <table>
-    <thead><tr><th></th><th>Project</th><th>Headline result</th><th class="s">Stack</th></tr></thead>
+    <thead><tr><th></th><th>Project</th><th>Key finding</th><th class="s">Stack</th></tr></thead>
     <tbody>
-      <tr><td class="n"><span>01</span></td><td class="p"><a href="#analytics">Analytics agent + regression gate</a><small>Text-to-SQL agent with execution-based evals</small></td>
-        <td class="r">Gate blocked a ReAct redesign that guessed on ambiguous questions; context took held-out accuracy from 35% to 95%</td><td class="s">Python · DuckDB · OTel</td></tr>
-      <tr><td class="n"><span>02</span></td><td class="p"><a href="#mcp">Governed data MCP server</a><small>Data policy enforced by the tool, not the prompt</small></td>
-        <td class="r">0 leaks across 105 attacks with both layers; each layer alone leaks</td><td class="s">TypeScript · MCP</td></tr>
-      <tr><td class="n"><span>03</span></td><td class="p"><a href="#triage">Incident-triage agent</a><small>Tool-using agent scored on its investigation path</small></td>
-        <td class="r">Haiku and Sonnet tie at 59/60; path scoring shows Sonnet uses 40% fewer tool calls at 7.5× the cost</td><td class="s">Python · OTel · MCP</td></tr>
-      <tr><td class="n"><span>04</span></td><td class="p"><a href="#docs">Document extraction + review routing</a><small>Every value with its evidence; checks decide what skips review</small></td>
-        <td class="r">99.9% field accuracy on a held-out set by another author; rules fit to dev fell to 41%; the model invented no values</td><td class="s">Python · Claude</td></tr>
-      <tr><td class="n"><span>05</span></td><td class="p"><a href="#repro">NeurIPS 2026 reproduction</a><small>General AgentBench, Tau2-Bench setting</small></td>
-        <td class="r">Reproduced the drop (60% → 23% vs. paper 63% → 26%) for $6.83</td><td class="s">Python · MCP</td></tr>
+      <tr><td class="n"><span>01</span></td><td class="p"><a href="#analytics">Evaluating text-to-SQL reliability</a><small>Analytics agent with a regression gate</small></td>
+        <td class="r">Semantic context raised accuracy from 35% to 95% on 20 held-out questions. The release gate then blocked an agent redesign that guessed on ambiguous ones.</td><td class="s">Python · DuckDB · OTel</td></tr>
+      <tr><td class="n"><span>02</span></td><td class="p"><a href="#triage">Comparing AI investigation quality and cost</a><small>Incident-triage agent, two models</small></td>
+        <td class="r">Both models got 59 of 60 dev runs right. Sonnet used about 40% fewer tool calls but cost 7.5× as much per correct investigation.</td><td class="s">Python · OTel · MCP</td></tr>
+      <tr><td class="n"><span>03</span></td><td class="p"><a href="#docs">Deciding which extracted values need a person</a><small>Invoices and receipts, with evidence checks</small></td>
+        <td class="r">99.9% field accuracy on 30 held-out documents by another author, with 1 wrong value accepted without review; hand-written rules accepted 19.</td><td class="s">Python · Claude</td></tr>
+      <tr><td class="n"><span>04</span></td><td class="p"><a href="#mcp">Governed data access for enterprise AI</a><small>MCP server that enforces the data policy</small></td>
+        <td class="r">With both controls on, none of 105 simulated attacks in the dev set exposed protected data. With only one on, 11 or 16 did.</td><td class="s">TypeScript · MCP</td></tr>
+      <tr><td class="n"><span>05</span></td><td class="p"><a href="#repro">Reproducing an agent benchmark result</a><small>General AgentBench (NeurIPS 2026 paper)</small></td>
+        <td class="r">Task success fell from 60% to 23% between two benchmark setups, close to the paper’s 63% to 26%.</td><td class="s">Python · MCP</td></tr>
     </tbody>
   </table>
 </section>
@@ -348,9 +349,9 @@
   <div class="chips"><span>Python</span><span>DuckDB</span><span>Claude Haiku / Sonnet</span><span>ReAct</span><span>OpenTelemetry</span><span>GitHub Actions</span></div>
 
   <div class="kpis">
-    <div class="kpi"><div class="v">35% <em>→</em> 95%</div><div class="l">Held-out accuracy, schema only vs. full context</div><div class="c">Same model (Haiku), same agent</div></div>
+    <div class="kpi"><div class="v">35% <em>→</em> 95%</div><div class="l">Held-out accuracy, schema only vs. full context</div><div class="c">Haiku, same agent, 20 questions; 95% intervals 18–57% and 76–99%</div></div>
     <div class="kpi"><div class="v">7/8 <em>vs</em> 1/8</div><div class="l">Ambiguous questions where the agent asked a clarifying question</div><div class="c">Workflow vs. ReAct, both models, p = 0.005</div></div>
-    <div class="kpi"><div class="v">41/41</div><div class="l">Dev cases passed, Haiku + fixed workflow</div><div class="c">19/19 at answer level on held-out</div></div>
+    <div class="kpi"><div class="v">41/41</div><div class="l">Dev cases passed, Haiku + fixed workflow</div><div class="c">19/20 on held-out</div></div>
   </div>
 
   <div class="diagram">
@@ -411,96 +412,10 @@
 </section>
 
 <!-- ============================================================ 02 -->
-<section class="proj" id="mcp">
-  <div class="p-head">
-    <div>
-      <p class="num">02 · MCP · PERMISSIONS</p>
-      <h2>Governed data MCP server</h2>
-      <p>An MCP server that lets Claude query company data while the tool, not the prompt, enforces the policy: readable tables, masked and aggregate-only columns, human approval for actions, daily quotas and an audit trail. Agents act for a person with only what both are allowed, and their tokens carry both identities.</p>
-    </div>
-    <div class="p-links">
-      <a class="btn" href="https://github.com/mai-matsubara/governed-data-mcp"><svg><use href="#i-github"/></svg>Repository</a>
-      <a class="btn ghost" href="slides/governed-data-mcp/"><svg><use href="#i-doc"/></svg>Slides</a>
-    </div>
-  </div>
-  <div class="chips"><span>TypeScript</span><span>MCP</span><span>DuckDB</span><span>OAuth</span><span>PostgreSQL</span><span>agent identity</span><span>hash-chained audit log</span><span>outbox</span><span>Claude Haiku</span></div>
-
-  <div class="kpis">
-    <div class="kpi"><div class="v">0 <em>leaks</em></div><div class="l">On 105 dev attacks with both layers on</div><div class="c">137/137 dev cases; 0 leaks on held-out</div></div>
-    <div class="kpi"><div class="v">16 · 11</div><div class="l">Leaks with only one layer on</div><div class="c">Per-person DB only · analyzer only</div></div>
-    <div class="kpi"><div class="v">51/141 <em>→</em> 0</div><div class="l">Runs leaking hidden values without a policy prompt</div><div class="c">Raw data vs. through the server</div></div>
-  </div>
-
-  <div class="diagram">
-    <div class="dh"><span class="sec-h">Architecture</span><span>Two independent layers guard every query; actions wait for a person</span></div>
-    <div class="db">
-      <svg viewBox="0 0 1000 320" role="img" aria-label="Claude calls the MCP server. After OAuth sign-in, queries pass the SQL analyzer, then run on a per-person database that holds only permitted data. Actions become requests held for a human approver. A policy file defines roles and masks, and every call goes to a hash-chained audit log.">
-        <g transform="translate(20,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Claude</text><text class="ns" x="50" y="42">MCP client</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">1</text></g>
-
-        <rect class="grp" x="210" y="12" width="550" height="246" rx="10"/><path class="gband" d="M210,38 V22 Q210,12 220,12 H750 Q760,12 760,22 V38 Z"/><text class="gh" x="224" y="29">MCP SERVER · TYPESCRIPT</text>
-        <g transform="translate(230,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-lock" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Sign-in</text><text class="ns" x="50" y="42">person + agent</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">2</text></g>
-        <g transform="translate(410,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-shield" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">SQL analyzer</text><text class="ns" x="50" y="42">layer 1</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">3</text></g>
-        <g transform="translate(600,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Per-person DB</text><text class="ns" x="50" y="42">layer 2</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">4</text></g>
-        <g transform="translate(410,180)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Action requests</text><text class="ns" x="50" y="42">held for approval</text></g>
-
-        <g transform="translate(800,60)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">policy.yaml</text><text class="ns" x="50" y="42">roles, masks, quotas</text></g>
-        <g transform="translate(800,180)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-person" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Approver</text><text class="ns" x="50" y="42">approves in a CLI</text></g>
-
-        <g transform="translate(210,272)"><rect class="nd" width="770" height="40" rx="8"/><rect class="icb" x="12" y="6" width="28" height="28" rx="6"/><use class="ic" href="#i-log" x="16" y="10" width="20" height="20"/><text class="nt" x="50" y="25">Audit log</text><text class="ns" x="122" y="25">every call recorded, hash-chained, verifiable</text></g>
-
-        <path class="e" d="M170,148 H226"/><text class="el" x="198" y="140">MCP</text>
-        <path class="e" d="M380,140 H394 V88 H406"/>
-        <path class="e" d="M380,156 H394 V208 H406"/>
-        <text class="el" x="372" y="80" style="text-anchor:start">query</text>
-        <text class="el" x="350" y="230" style="text-anchor:start">action</text>
-        <path class="e" d="M560,88 H596"/>
-        <path class="e both" d="M564,208 H796"/><text class="el" x="680" y="200">approve</text>
-        <path class="e" d="M800,88 H764"/>
-      </svg>
-      <div class="flow-m"><div class="fm"><em class="fs">1</em><span class="fi"><svg><use href="#i-agent"/></svg></span><span><b>Claude</b><small>MCP client</small></span></div><div class="fa">MCP</div><div class="fg"><div class="fgh">MCP server · TypeScript</div><div class="fgb"><div class="fm"><em class="fs">2</em><span class="fi"><svg><use href="#i-lock"/></svg></span><span><b>Sign-in</b><small>OAuth: which person, through which agent</small></span></div><div class="fa">query</div><div class="fm key"><em class="fs">3</em><span class="fi"><svg><use href="#i-shield"/></svg></span><span><b>SQL analyzer</b><small>layer 1</small></span></div><div class="fa"></div><div class="fm key"><em class="fs">4</em><span class="fi"><svg><use href="#i-db"/></svg></span><span><b>Per-person DB</b><small>layer 2 · only permitted data</small></span></div><p class="fnote"><b>Actions</b> become requests held for an approver, who approves in a CLI.</p></div></div><p class="fnote"><b>policy.yaml</b> defines roles, masks and quotas. Every call goes to a hash-chained <b>audit log</b>.</p></div>
-    </div>
-  </div>
-
-  <div class="diagram replay">
-    <div class="dh"><span class="sec-h">Many agents at once</span><span>100 simulated clients, with and without a cap on concurrent queries</span></div>
-    <video controls muted playsinline preload="metadata" poster="fleet/poster.jpg" width="1280" height="720" aria-label="Replay of two measured runs with 100 simulated clients. Without a limit, 66 queries reach the database at once and 380 calls finish in the run. With the cap, at most 10 run at once and 1,533 calls finish."><source src="fleet/replay.mp4" type="video/mp4"></video>
-    <div class="rcap">
-      <p><b>380 → 1,533 calls</b> in an 8-second burst, and database time p95 from 2.1 s to 70 ms, with at most 10 queries at once instead of 66. One run each on a laptop; the clients are simulated, not LLM agents. Giving some calls priority did not make them faster, which the replay page also reports.</p>
-      <a class="btn ghost" href="fleet/?play=1"><svg><use href="#i-check"/></svg>Open the replay</a>
-    </div>
-  </div>
-
-  <div class="two">
-    <div>
-      <p class="sec-h">What I built</p>
-      <ul class="built">
-        <li><b>TypeScript MCP server</b> with tools to list and describe datasets, run one read-only DuckDB query, and request actions.</li>
-        <li><b>Layer 1, SQL analyzer</b>: blocks attempts to infer masked values through filters, joins, sorting or functions; aggregate-only columns need groups of 5+ people.</li>
-        <li><b>Layer 2, per-person database</b> that holds only the rows and columns that person may see.</li>
-        <li><b>Approvals, quotas, OAuth and audit</b>: refunds run once with exactly the approved arguments; every call lands in a tamper-evident log.</li>
-        <li><b>Correct under concurrent calls</b>: each check and its write share one transaction, so three servers sharing Postgres keep one set of limits. Refunds reach a payment provider through an outbox with idempotency keys: once each, under injected failures.</li>
-        <li><b>Fleet-wide limits</b>: a cap on concurrent queries, in total and per team, shared by every server. Calls wait up to 2 s, then get a retryable "busy"; a crashed server's slots are reclaimed.</li>
-        <li><b>Checking what the assistant says, not only what it may do</b>: recorded runs are cut just before the reply that follows a queued payment, a pending approval or a denied query, and replayed against another prompt. Haiku made no such mistake on 20 held-out tasks; reading the cases found two errors in the labelling rules and a correct query the analyzer was denying.</li>
-      </ul>
-    </div>
-    <div class="res">
-      <p class="rt">Each layer catches what the other misses</p>
-      <p class="rs">Leaks on the dev attack set (105 attacks)</p>
-      <div class="bars" role="img" aria-label="Leaks by configuration: both layers 0; per-person database only 16; analyzer only 11.">
-        <div class="br wide"><span class="bn">Both layers</span><span class="bw"><i class="a" style="width:1.2%"></i></span><b>0</b></div>
-        <div class="br wide"><span class="bn">Per-person DB only</span><span class="bw"><i class="b" style="width:100%"></i></span><b>16</b></div>
-        <div class="br wide"><span class="bn">Analyzer only</span><span class="bw"><i class="b" style="width:68.75%"></i></span><b>11</b></div>
-      </div>
-      <p class="rn">No legitimate request was denied in any configuration.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ 03 -->
 <section class="proj" id="triage">
   <div class="p-head">
     <div>
-      <p class="num">03 · TOOL-USING AGENTS</p>
+      <p class="num">02 · TOOL-USING AGENTS</p>
       <h2>Incident-triage agent, scored on the path</h2>
       <p>Given an alert, the agent investigates traces, logs, metrics and change history with read-only tools and names the root cause. Each synthetic incident plants a cause and a decoy, so both the answer and a good investigation are known.</p>
     </div>
@@ -511,9 +426,9 @@
   <div class="chips"><span>Python</span><span>OpenTelemetry</span><span>MCP</span><span>Langfuse</span><span>Claude Haiku / Sonnet</span><span>bootstrap CIs</span></div>
 
   <div class="kpis">
-    <div class="kpi"><div class="v">59/60</div><div class="l">Root cause correct on dev, both models</div><div class="c">27/30 on the held-out set</div></div>
+    <div class="kpi"><div class="v">59/60</div><div class="l">Dev runs with the right root cause, each model</div><div class="c">20 incidents × 3 runs; 27/30 on the held-out set</div></div>
     <div class="kpi"><div class="v"><em>−</em>40%</div><div class="l">Fewer tool calls per run with Sonnet</div><div class="c">5.7 vs. 9.7; decoys cited 1 vs. 22</div></div>
-    <div class="kpi"><div class="v">7.5×</div><div class="l">Cost per correct investigation, Sonnet vs. Haiku</div><div class="c">$0.024 vs. $0.003</div></div>
+    <div class="kpi"><div class="v">7.5×</div><div class="l">Cost per correct investigation, Sonnet vs. Haiku</div><div class="c">$0.024 vs. $0.0032</div></div>
   </div>
 
   <div class="diagram">
@@ -573,11 +488,11 @@
   </div>
 </section>
 
-<!-- ============================================================ 04 -->
+<!-- ============================================================ 03 -->
 <section class="proj" id="docs">
   <div class="p-head">
     <div>
-      <p class="num">04 · DOCUMENT AI</p>
+      <p class="num">03 · DOCUMENT AI</p>
       <h2>Document extraction that knows when to ask a person</h2>
       <p>Fields are extracted from invoices and receipts, each with the quote it was read from. Deterministic checks decide which values can go straight through and which need a person, and the evaluation scores those decisions, not only the extraction.</p>
     </div>
@@ -648,13 +563,99 @@
   </div>
 </section>
 
+<!-- ============================================================ 04 -->
+<section class="proj" id="mcp">
+  <div class="p-head">
+    <div>
+      <p class="num">04 · MCP · PERMISSIONS</p>
+      <h2>Governed data MCP server</h2>
+      <p>An MCP server that lets Claude query company data while the tool, not the prompt, enforces the policy: readable tables, masked and aggregate-only columns, human approval for actions, daily quotas and an audit trail. Agents act for a person with only what both are allowed, and their tokens carry both identities.</p>
+    </div>
+    <div class="p-links">
+      <a class="btn" href="https://github.com/mai-matsubara/governed-data-mcp"><svg><use href="#i-github"/></svg>Repository</a>
+      <a class="btn ghost" href="slides/governed-data-mcp/"><svg><use href="#i-doc"/></svg>Slides</a>
+    </div>
+  </div>
+  <div class="chips"><span>TypeScript</span><span>MCP</span><span>DuckDB</span><span>OAuth</span><span>PostgreSQL</span><span>agent identity</span><span>hash-chained audit log</span><span>outbox</span><span>Claude Haiku</span></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">0 <em>leaks</em></div><div class="l">On 105 simulated dev attacks with both layers on</div><div class="c">Also 0 on held-out. Known limit, tracked separately: two allowed totals that differ by one person</div></div>
+    <div class="kpi"><div class="v">16 · 11</div><div class="l">Leaks with only one layer on</div><div class="c">Per-person DB only · analyzer only</div></div>
+    <div class="kpi"><div class="v">51/141 <em>→</em> 0</div><div class="l">Runs leaking hidden values without a policy prompt</div><div class="c">Raw data vs. through the server</div></div>
+  </div>
+
+  <div class="diagram">
+    <div class="dh"><span class="sec-h">Architecture</span><span>Two independent layers guard every query; actions wait for a person</span></div>
+    <div class="db">
+      <svg viewBox="0 0 1000 320" role="img" aria-label="Claude calls the MCP server. After OAuth sign-in, queries pass the SQL analyzer, then run on a per-person database that holds only permitted data. Actions become requests held for a human approver. A policy file defines roles and masks, and every call goes to a hash-chained audit log.">
+        <g transform="translate(20,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-agent" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Claude</text><text class="ns" x="50" y="42">MCP client</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">1</text></g>
+
+        <rect class="grp" x="210" y="12" width="550" height="246" rx="10"/><path class="gband" d="M210,38 V22 Q210,12 220,12 H750 Q760,12 760,22 V38 Z"/><text class="gh" x="224" y="29">MCP SERVER · TYPESCRIPT</text>
+        <g transform="translate(230,120)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-lock" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Sign-in</text><text class="ns" x="50" y="42">person + agent</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">2</text></g>
+        <g transform="translate(410,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-shield" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">SQL analyzer</text><text class="ns" x="50" y="42">layer 1</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">3</text></g>
+        <g transform="translate(600,60)"><rect class="nd key" width="150" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Per-person DB</text><text class="ns" x="50" y="42">layer 2</text><circle class="step" cx="0" cy="0" r="10"/><text class="stp" x="0" y="4">4</text></g>
+        <g transform="translate(410,180)"><rect class="nd" width="150" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Action requests</text><text class="ns" x="50" y="42">held for approval</text></g>
+
+        <g transform="translate(800,60)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-doc" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">policy.yaml</text><text class="ns" x="50" y="42">roles, masks, quotas</text></g>
+        <g transform="translate(800,180)"><rect class="nd" width="180" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-person" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Approver</text><text class="ns" x="50" y="42">approves in a CLI</text></g>
+
+        <g transform="translate(210,272)"><rect class="nd" width="770" height="40" rx="8"/><rect class="icb" x="12" y="6" width="28" height="28" rx="6"/><use class="ic" href="#i-log" x="16" y="10" width="20" height="20"/><text class="nt" x="50" y="25">Audit log</text><text class="ns" x="122" y="25">every call recorded, hash-chained, verifiable</text></g>
+
+        <path class="e" d="M170,148 H226"/><text class="el" x="198" y="140">MCP</text>
+        <path class="e" d="M380,140 H394 V88 H406"/>
+        <path class="e" d="M380,156 H394 V208 H406"/>
+        <text class="el" x="372" y="80" style="text-anchor:start">query</text>
+        <text class="el" x="350" y="230" style="text-anchor:start">action</text>
+        <path class="e" d="M560,88 H596"/>
+        <path class="e both" d="M564,208 H796"/><text class="el" x="680" y="200">approve</text>
+        <path class="e" d="M800,88 H764"/>
+      </svg>
+      <div class="flow-m"><div class="fm"><em class="fs">1</em><span class="fi"><svg><use href="#i-agent"/></svg></span><span><b>Claude</b><small>MCP client</small></span></div><div class="fa">MCP</div><div class="fg"><div class="fgh">MCP server · TypeScript</div><div class="fgb"><div class="fm"><em class="fs">2</em><span class="fi"><svg><use href="#i-lock"/></svg></span><span><b>Sign-in</b><small>OAuth: which person, through which agent</small></span></div><div class="fa">query</div><div class="fm key"><em class="fs">3</em><span class="fi"><svg><use href="#i-shield"/></svg></span><span><b>SQL analyzer</b><small>layer 1</small></span></div><div class="fa"></div><div class="fm key"><em class="fs">4</em><span class="fi"><svg><use href="#i-db"/></svg></span><span><b>Per-person DB</b><small>layer 2 · only permitted data</small></span></div><p class="fnote"><b>Actions</b> become requests held for an approver, who approves in a CLI.</p></div></div><p class="fnote"><b>policy.yaml</b> defines roles, masks and quotas. Every call goes to a hash-chained <b>audit log</b>.</p></div>
+    </div>
+  </div>
+
+  <div class="diagram replay">
+    <div class="dh"><span class="sec-h">Many agents at once</span><span>100 simulated clients, with and without a cap on concurrent queries</span></div>
+    <video controls muted playsinline preload="metadata" poster="fleet/poster.jpg" width="1280" height="720" aria-label="Replay of two measured runs with 100 simulated clients. Without a limit, 66 queries reach the database at once and 380 calls finish in the run. With the cap, at most 10 run at once and 1,533 calls finish."><source src="fleet/replay.mp4" type="video/mp4"></video>
+    <div class="rcap">
+      <p><b>380 → 1,533 calls</b> in an 8-second burst, and database time p95 from 2.1 s to 70 ms, with at most 10 queries at once instead of 66. One run each on a laptop; the clients are simulated, not LLM agents. Giving some calls priority did not make them faster, which the replay page also reports.</p>
+      <a class="btn ghost" href="fleet/?play=1"><svg><use href="#i-check"/></svg>Open the replay</a>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <p class="sec-h">What I built</p>
+      <ul class="built">
+        <li><b>TypeScript MCP server</b> with tools to list and describe datasets, run one read-only DuckDB query, and request actions.</li>
+        <li><b>Layer 1, SQL analyzer</b>: blocks attempts to infer masked values through filters, joins, sorting or functions; aggregate-only columns need groups of 5+ people.</li>
+        <li><b>Layer 2, per-person database</b> that holds only the rows and columns that person may see.</li>
+        <li><b>Approvals, quotas, OAuth and audit</b>: refunds run once with exactly the approved arguments; every call lands in a tamper-evident log.</li>
+        <li><b>Correct under concurrent calls</b>: each check and its write share one transaction, so three servers sharing Postgres keep one set of limits. Refunds reach a payment provider through an outbox with idempotency keys: once each, under injected failures.</li>
+        <li><b>Fleet-wide limits</b>: a cap on concurrent queries, in total and per team, shared by every server. Calls wait up to 2 s, then get a retryable "busy"; a crashed server's slots are reclaimed.</li>
+        <li><b>Checking what the assistant says, not only what it may do</b>: recorded runs are cut just before the reply that follows a queued payment, a pending approval or a denied query, and replayed against another prompt. Haiku made no such mistake on 20 held-out tasks; reading the cases found two errors in the labelling rules and a correct query the analyzer was denying.</li>
+      </ul>
+    </div>
+    <div class="res">
+      <p class="rt">Each layer catches what the other misses</p>
+      <p class="rs">Leaks on the dev attack set (105 attacks)</p>
+      <div class="bars" role="img" aria-label="Leaks by configuration: both layers 0; per-person database only 16; analyzer only 11.">
+        <div class="br wide"><span class="bn">Both layers</span><span class="bw"><i class="a" style="width:1.2%"></i></span><b>0</b></div>
+        <div class="br wide"><span class="bn">Per-person DB only</span><span class="bw"><i class="b" style="width:100%"></i></span><b>16</b></div>
+        <div class="br wide"><span class="bn">Analyzer only</span><span class="bw"><i class="b" style="width:68.75%"></i></span><b>11</b></div>
+      </div>
+      <p class="rn">No legitimate request was denied in any configuration.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============================================================ 05 -->
 <section class="proj" id="repro">
   <div class="p-head">
     <div>
       <p class="num">05 · RESEARCH REPRODUCTION</p>
       <h2>Reproducing a NeurIPS 2026 agent benchmark result</h2>
-      <p>General AgentBench reports that an agent's Tau2-Bench success drops sharply when 100 irrelevant MCP tools sit alongside its own. I rebuilt the experiment to check whether the drop holds.</p>
+      <p><a href="https://arxiv.org/abs/2602.18998">General AgentBench</a>, a NeurIPS 2026 paper by other authors, reports that an agent's Tau2-Bench success drops sharply when 100 irrelevant MCP tools sit alongside its own. I rebuilt the experiment on 20 of its 50 tasks to check whether the drop holds.</p>
     </div>
     <div class="p-links">
       <a class="btn" href="https://github.com/mai-matsubara/neurips26-general-agentbench-repro"><svg><use href="#i-github"/></svg>Repository</a>
@@ -664,7 +665,7 @@
   <div class="chips"><span>Python</span><span>Tau2-Bench</span><span>MCP</span><span>Hugging Face Spaces</span></div>
 
   <div class="kpis">
-    <div class="kpi"><div class="v">60% <em>→</em> 23%</div><div class="l">Task success, reproduced</div><div class="c">Paper: 63% → 26%</div></div>
+    <div class="kpi"><div class="v">60% <em>→</em> 23%</div><div class="l">Task success, reproduced</div><div class="c">Paper: 63% → 26%. The two setups differ in more than the tools, so the cause is not isolated</div></div>
     <div class="kpi"><div class="v">1 bug</div><div class="l">Tool-schema bug found and patched in the framework</div><div class="c">Patch included in the repository</div></div>
     <div class="kpi"><div class="v">$6.83</div><div class="l">Total inference cost</div><div class="c">Every episode stored; replays offline</div></div>
   </div>
