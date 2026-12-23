@@ -129,6 +129,12 @@
   .res .rs { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
   .res .rn { font-size: 12.5px; color: var(--muted); margin: 14px 0 0; }
 
+  .brief { margin: 28px 0 0; border-top: 1px solid var(--line2); }
+  .brief div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .brief dt { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--navy2); padding-top: 4px; }
+  .brief dd { margin: 0; font-size: 15.5px; line-height: 1.55; max-width: 48em; }
+  .brief dd b { color: var(--ink); font-weight: 600; }
+
   /* svg */
   svg { display: block; width: 100%; height: auto; }
   svg text { font-family: var(--sans); }
@@ -252,6 +258,8 @@
     .diagram .db > svg { display: none; }
     .flow-m { display: block; }
     .two { gap: 24px; }
+    .brief div { grid-template-columns: 1fr; gap: 2px; }
+    .brief dd { font-size: 15px; }
     .res { padding: 18px 16px 14px; }
     .bars .br.wide { grid-template-columns: 118px 1fr 30px; }
     .bars .br.wide .bn { font-size: 14px; }
@@ -348,6 +356,14 @@
   </div>
   <div class="chips"><span>Python</span><span>DuckDB</span><span>Claude Haiku / Sonnet</span><span>ReAct</span><span>OpenTelemetry</span><span>GitHub Actions</span></div>
 
+  <dl class="brief">
+    <div><dt>Question</dt><dd>Should the agent switch from a fixed workflow to a ReAct tool loop?</dd></div>
+    <div><dt>Method</dt><dd>Change only the control flow. Same models, context, questions and scorer, on 41 dev and 20 held-out questions.</dd></div>
+    <div><dt>Finding</dt><dd>On ambiguous questions the loop asked back 1 time in 8; the workflow did 7 times in 8. On held-out accuracy the two were too close to call (17 vs. 19 of 20 with Haiku).</dd></div>
+    <div><dt>Decision</dt><dd><b>Not shipped; the workflow stays the default.</b> A follow-up variant decides whether to answer or ask back before any tool use. That restored the clarifying questions with Haiku, but not strict accuracy on dev (37 vs. 41 of 41).</dd></div>
+    <div><dt>Limitations</dt><dd>One run per setup, 8 ambiguous cases in total, synthetic data.</dd></div>
+  </dl>
+
   <div class="kpis">
     <div class="kpi"><div class="v">35% <em>→</em> 95%</div><div class="l">Held-out accuracy, schema only vs. full context</div><div class="c">Haiku, same agent, 20 questions; 95% intervals 18–57% and 76–99%</div></div>
     <div class="kpi"><div class="v">7/8 <em>vs</em> 1/8</div><div class="l">Ambiguous questions where the agent asked a clarifying question</div><div class="c">Workflow vs. ReAct, both models, p = 0.005</div></div>
@@ -425,9 +441,17 @@
   </div>
   <div class="chips"><span>Python</span><span>OpenTelemetry</span><span>MCP</span><span>Langfuse</span><span>Claude Haiku / Sonnet</span><span>bootstrap CIs</span></div>
 
+  <dl class="brief">
+    <div><dt>Question</dt><dd>When is the more expensive model worth using?</dd></div>
+    <div><dt>Method</dt><dd>Haiku and Sonnet each investigate the same 20 incidents 3 times. Intervals resample whole incidents, because repeat runs of one incident are not independent.</dd></div>
+    <div><dt>Finding</dt><dd>Accuracy did not separate them. Haiku listed more unrelated changes in its answers (23 vs. 1), but blamed one only once; in the other 22 it said the change was not the cause or was unconfirmed.</dd></div>
+    <div><dt>Recommendation</dt><dd><b>Start with Haiku.</b> Sonnet adds about $0.021 a run, so it pays for itself only if reading one extra listed change costs more than $0.056 (95% interval $0.037–0.111). That is about 3 seconds at an assumed $60 an hour, so Sonnet is worth a trial where a person reads every answer.</dd></div>
+    <div><dt>Limitations</dt><dd>Synthetic incidents; reading time was not measured, and sending only some incidents to Sonnet was not tested.</dd></div>
+  </dl>
+
   <div class="kpis">
     <div class="kpi"><div class="v">59/60</div><div class="l">Dev runs with the right root cause, each model</div><div class="c">20 incidents × 3 runs; 27/30 on the held-out set</div></div>
-    <div class="kpi"><div class="v"><em>−</em>40%</div><div class="l">Fewer tool calls per run with Sonnet</div><div class="c">5.7 vs. 9.7; decoys cited 1 vs. 22</div></div>
+    <div class="kpi"><div class="v"><em>−</em>40%</div><div class="l">Fewer tool calls per run with Sonnet</div><div class="c">5.7 vs. 9.7 per run</div></div>
     <div class="kpi"><div class="v">7.5×</div><div class="l">Cost per correct investigation, Sonnet vs. Haiku</div><div class="c">$0.024 vs. $0.0032</div></div>
   </div>
 
@@ -471,14 +495,14 @@
     <div class="res">
       <p class="rt">Same accuracy, different investigations</p>
       <p class="rs">Dev set, 60 runs per model · bars scaled within each measure</p>
-      <div class="bars" role="img" aria-label="Haiku versus Sonnet: tool calls per run 9.7 versus 5.7; decoys cited 22 versus 1; cost per correct investigation 0.003 versus 0.024 dollars.">
+      <div class="bars" role="img" aria-label="Haiku versus Sonnet: tool calls per run 9.7 versus 5.7; unrelated changes listed 23 versus 1; cost per correct investigation 0.003 versus 0.024 dollars.">
         <div class="legend"><span>Haiku</span><span class="b">Sonnet</span></div>
         <div class="grp2"><div class="gt">Tool calls per run</div>
           <div class="br"><span class="bn">Haiku</span><span class="bw"><i class="a" style="width:100%"></i></span><b>9.7</b></div>
           <div class="br"><span class="bn">Sonnet</span><span class="bw"><i class="b" style="width:59%"></i></span><b>5.7</b></div></div>
-        <div class="grp2"><div class="gt">Decoy changes cited</div>
-          <div class="br"><span class="bn">Haiku</span><span class="bw"><i class="a" style="width:100%"></i></span><b>22</b></div>
-          <div class="br"><span class="bn">Sonnet</span><span class="bw"><i class="b" style="width:4.5%"></i></span><b>1</b></div></div>
+        <div class="grp2"><div class="gt">Unrelated changes listed in answers</div>
+          <div class="br"><span class="bn">Haiku</span><span class="bw"><i class="a" style="width:100%"></i></span><b>23</b></div>
+          <div class="br"><span class="bn">Sonnet</span><span class="bw"><i class="b" style="width:4.3%"></i></span><b>1</b></div></div>
         <div class="grp2"><div class="gt">Cost per correct investigation</div>
           <div class="br"><span class="bn">Haiku</span><span class="bw"><i class="a" style="width:12.5%"></i></span><b>$0.003</b></div>
           <div class="br"><span class="bn">Sonnet</span><span class="bw"><i class="b" style="width:100%"></i></span><b>$0.024</b></div></div>
