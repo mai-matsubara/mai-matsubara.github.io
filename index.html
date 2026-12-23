@@ -337,6 +337,8 @@
         <td class="r">On 30 unseen digital documents, a rules-first pipeline cut model fees by 19% but let 7 wrong values through without review, against 1 when every document went to the model.</td><td class="s">Python · Claude</td></tr>
       <tr><td class="n"><span>05</span></td><td class="p"><a href="#repro">Reproducing an agent benchmark result</a><small>General AgentBench (NeurIPS 2026 paper)</small></td>
         <td class="r">Task success fell from 60% to 23% between two benchmark setups, close to the paper’s 63% to 26%.</td><td class="s">Python · MCP</td></tr>
+      <tr><td class="n"><span>06</span></td><td class="p"><a href="#ratings">Predicting ratings without future data</a><small>Goodreads rating model, tested on a later year</small></td>
+        <td class="r">On 85,319 ratings from 2017, gradient boosting cut squared error by 4.8% against a tuned baseline. Matrix factorization did not beat it.</td><td class="s">Python · LightGBM</td></tr>
     </tbody>
   </table>
 </section>
@@ -747,6 +749,71 @@
         <text x="110" y="226" text-anchor="middle" style="font-size:14px;fill:var(--muted)">Task tools only</text>
         <text x="300" y="226" text-anchor="middle" style="font-size:14px;fill:var(--muted)">+ 100 irrelevant tools</text>
       </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 -->
+<section class="proj" id="ratings">
+  <div class="p-head">
+    <div>
+      <p class="num">06 · PREDICTIVE MODELING</p>
+      <h2>Predicting book ratings without looking at the future</h2>
+      <p>How many stars will a reader give a comic they have not reviewed yet? Each prediction uses only what was known before that moment, on 529,532 public Goodreads ratings.</p>
+    </div>
+    <div class="p-links">
+      <a class="btn" href="https://github.com/mai-matsubara/goodreads-rating-prediction"><svg><use href="#i-github"/></svg>Repository</a>
+    </div>
+  </div>
+  <div class="chips"><span>Python</span><span>LightGBM</span><span>scikit-learn</span><span>pandas</span><span>temporal validation</span><span>bootstrap CIs</span></div>
+
+  <dl class="brief">
+    <div><dt>Question</dt><dd>Do more complex models beat a simple one when they cannot see the future?</dd></div>
+    <div><dt>Method</dt><dd>Train on ratings before July 2016, choose models on the next six months, then test on 85,319 ratings from 2017.</dd></div>
+    <div><dt>Finding</dt><dd>Gradient boosting (GBDT) with book metadata cut squared error by 4.8% against a tuned baseline. Matrix factorization did not beat that baseline.</dd></div>
+    <div><dt>Decision</dt><dd><b>Use the GBDT, without features from past review text.</b> Their validation gain was too small to tell from zero, and the rule to drop them in that case was set before the run.</dd></div>
+    <div><dt>Limitations</dt><dd>One genre and offline error only, so it does not show that recommendations would improve. Book metadata comes from a 2017 snapshot.</dd></div>
+  </dl>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v"><em>−</em>4.8%</div><div class="l">Squared error on 2017 ratings, GBDT vs. tuned baseline</div><div class="c">0.771 vs. 0.810; 95% interval of the gain [0.033, 0.045]</div></div>
+    <div class="kpi"><div class="v">0.716</div><div class="l">Error when a future average leaks in</div><div class="c">Looks better but is not valid; kept only as an audit</div></div>
+    <div class="kpi"><div class="v">7% <em>vs</em> 2%</div><div class="l">Error reduction for new books vs. new readers</div><div class="c">Without a history, there is little to learn about a reader</div></div>
+  </div>
+
+  <div class="diagram">
+    <div class="dh"><span class="sec-h">Evaluation design</span><span>Features always come from before the period being predicted</span></div>
+    <div class="db">
+      <svg viewBox="0 0 1000 170" role="img" aria-label="Ratings before July 2016 train the models, July to December 2016 is used to choose between them, and 2017 is the final test.">
+        <g transform="translate(20,56)"><rect class="nd" width="190" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-db" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Train</text><text class="ns" x="50" y="42">before July 2016</text></g>
+        <g transform="translate(275,56)"><rect class="nd" width="190" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-list" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Validate</text><text class="ns" x="50" y="42">July–Dec 2016</text></g>
+        <g transform="translate(530,56)"><rect class="nd" width="190" height="56" rx="8"/><rect class="icb" x="12" y="14" width="28" height="28" rx="6"/><use class="ic" href="#i-gate" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Choose</text><text class="ns" x="50" y="42">on validation only</text></g>
+        <g transform="translate(785,56)"><rect class="nd key" width="190" height="56" rx="8"/><rect class="icb key" x="12" y="14" width="28" height="28" rx="6"/><use class="ic key" href="#i-check" x="16" y="18" width="20" height="20"/><text class="nt" x="50" y="25">Test</text><text class="ns" x="50" y="42">2017 ratings</text></g>
+        <path class="e" d="M210,84 H271"/><path class="e" d="M465,84 H526"/><path class="e" d="M720,84 H781"/>
+      </svg>
+      <div class="flow-m"><div class="fm"><span class="fi"><svg><use href="#i-db"/></svg></span><span><b>Train</b><small>before July 2016</small></span></div><div class="fa">then</div><div class="fm"><span class="fi"><svg><use href="#i-list"/></svg></span><span><b>Validate</b><small>July–Dec 2016</small></span></div><div class="fa">choose on validation only</div><div class="fm key"><span class="fi"><svg><use href="#i-check"/></svg></span><span><b>Test</b><small>2017 ratings</small></span></div></div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <p class="sec-h">What I built</p>
+      <ul class="built">
+        <li><b>Leak-free features</b>: reader and book history, similar readers and books, and author track records, computed only from earlier ratings.</li>
+        <li><b>A leakage audit</b> that measures how much a 2017 average would flatter the model. The code refuses that column otherwise.</li>
+        <li><b>Baselines that are hard to beat</b>, including a control showing that matrix factorization added nothing here.</li>
+        <li><b>Intervals that resample readers</b>, because ratings from one reader are related.</li>
+      </ul>
+    </div>
+    <div class="res">
+      <p class="rt">New books gain the most, new readers the least</p>
+      <p class="rs">Squared error on 2017 ratings, lower is better</p>
+      <div class="legend"><span>Tuned baseline</span><span class="b">GBDT</span></div>
+      <div class="bars">
+        <div class="grp2"><div class="gt">New book</div><div class="br"><span class="bn">Baseline</span><div class="bw"><i class="a" style="width:85.9%"></i></div><b>0.859</b></div><div class="br"><span class="bn">GBDT</span><div class="bw"><i class="b" style="width:79.9%"></i></div><b>0.799</b></div></div>
+        <div class="grp2"><div class="gt">New reader</div><div class="br"><span class="bn">Baseline</span><div class="bw"><i class="a" style="width:93.9%"></i></div><b>0.939</b></div><div class="br"><span class="bn">GBDT</span><div class="bw"><i class="b" style="width:92.3%"></i></div><b>0.923</b></div></div>
+        <div class="grp2"><div class="gt">5+ earlier ratings on both sides</div><div class="br"><span class="bn">Baseline</span><div class="bw"><i class="a" style="width:70.6%"></i></div><b>0.706</b></div><div class="br"><span class="bn">GBDT</span><div class="bw"><i class="b" style="width:67.4%"></i></div><b>0.674</b></div></div>
+      </div>
     </div>
   </div>
 </section>
