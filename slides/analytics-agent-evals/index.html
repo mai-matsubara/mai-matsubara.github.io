@@ -111,12 +111,12 @@
   <h2>The deciding factor was a safety judgment, not SQL skill</h2>
   <div class="cols c2 grow">
     <div>
-      <div class="label">Clarify cases asked back · pooled over both models, dev + held-out</div>
+      <div class="label">Runs that asked back · 4 ambiguous questions × 2 models, dev + held-out</div>
       <div class="bars" style="margin:1.4cqw 0 2cqw">
         <span>Workflow (decision step first)</span><div class="track"><div class="fill good" style="width:87.5%"></div></div><span class="v">7 / 8</span>
         <span>ReAct, no decision step</span><div class="track"><div class="fill bad" style="width:12.5%"></div></div><span class="v">1 / 8</span>
       </div>
-      <p class="small muted">One-sided Fisher exact p = 0.005. It rests on 8 cases.</p>
+      <p class="small muted">Dev: 4 of 4 vs. 1 of 4. Held-out: 3 of 4 vs. 0 of 4. Descriptive counts from four distinct questions.</p>
       <p>Given tools and no decision step, both models answered questions they should have asked about (“Which channel performed best?”), picking an interpretation themselves.</p>
     </div>
     <div class="cols" style="align-content:start">

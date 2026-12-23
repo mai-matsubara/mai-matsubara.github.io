@@ -334,7 +334,7 @@
       <tr><td class="n"><span>03</span></td><td class="p"><a href="#triage">Comparing AI investigation quality and cost</a><small>Incident-triage agent, two models</small></td>
         <td class="r">Both models got 59 of 60 dev runs right. Sonnet used about 40% fewer tool calls but cost 7.5× as much per correct investigation.</td><td class="s">Python · OTel · MCP</td></tr>
       <tr><td class="n"><span>04</span></td><td class="p"><a href="#docs">Deciding which extracted values need a person</a><small>Invoices and receipts, with evidence checks</small></td>
-        <td class="r">99.9% field accuracy on 30 held-out documents by another author, with 1 wrong value accepted without review; hand-written rules accepted 19.</td><td class="s">Python · Claude</td></tr>
+        <td class="r">On 30 unseen digital documents, a rules-first pipeline cut model fees by 19% but let 7 wrong values through without review, against 1 when every document went to the model.</td><td class="s">Python · Claude</td></tr>
       <tr><td class="n"><span>05</span></td><td class="p"><a href="#repro">Reproducing an agent benchmark result</a><small>General AgentBench (NeurIPS 2026 paper)</small></td>
         <td class="r">Task success fell from 60% to 23% between two benchmark setups, close to the paper’s 63% to 26%.</td><td class="s">Python · MCP</td></tr>
     </tbody>
@@ -359,14 +359,14 @@
   <dl class="brief">
     <div><dt>Question</dt><dd>Should the agent switch from a fixed workflow to a ReAct tool loop?</dd></div>
     <div><dt>Method</dt><dd>Change only the control flow. Same models, context, questions and scorer, on 41 dev and 20 held-out questions.</dd></div>
-    <div><dt>Finding</dt><dd>On ambiguous questions the loop asked back 1 time in 8; the workflow did 7 times in 8. On held-out accuracy the two were too close to call (17 vs. 19 of 20 with Haiku).</dd></div>
-    <div><dt>Decision</dt><dd><b>Not shipped; the workflow stays the default.</b> A follow-up variant decides whether to answer or ask back before any tool use. That restored the clarifying questions with Haiku, but not strict accuracy on dev (37 vs. 41 of 41).</dd></div>
-    <div><dt>Limitations</dt><dd>One run per setup, 8 ambiguous cases in total, synthetic data.</dd></div>
+    <div><dt>Finding</dt><dd>On the two ambiguous dev questions, the workflow asked back in 4 of 4 runs and ReAct in 1 of 4. On the two held-out ones, it was 3 of 4 and 0 of 4. Held-out accuracy was too close to call (19 vs. 17 of 20 with Haiku).</dd></div>
+    <div><dt>Decision</dt><dd><b>Not shipped; the workflow stays the default.</b> ReAct answered dev questions it should have asked about, which fails the release gate. A follow-up variant that decides first whether to ask back fixed that on both dev questions with Haiku, but strict accuracy stayed lower (37 vs. 41 of 41).</dd></div>
+    <div><dt>Limitations</dt><dd>Only four distinct ambiguous questions, the same ones for both models, and one run per setup. The counts describe this test set. Synthetic data.</dd></div>
   </dl>
 
   <div class="kpis">
     <div class="kpi"><div class="v">35% <em>→</em> 95%</div><div class="l">Held-out accuracy, schema only vs. full context</div><div class="c">Haiku, same agent, 20 questions; 95% intervals 18–57% and 76–99%</div></div>
-    <div class="kpi"><div class="v">7/8 <em>vs</em> 1/8</div><div class="l">Ambiguous questions where the agent asked a clarifying question</div><div class="c">Workflow vs. ReAct, both models, p = 0.005</div></div>
+    <div class="kpi"><div class="v">7/8 <em>vs</em> 1/8</div><div class="l">Runs that asked back on an ambiguous question, workflow vs. ReAct</div><div class="c">4 questions × 2 models, one run each</div></div>
     <div class="kpi"><div class="v">41/41</div><div class="l">Dev cases passed, Haiku + fixed workflow</div><div class="c">19/20 on held-out</div></div>
   </div>
 
@@ -414,7 +414,7 @@
     </div>
     <div class="res">
       <p class="rt">The gate caught what accuracy missed</p>
-      <p class="rs">Claude Haiku · 4 ambiguous questions, one run each</p>
+      <p class="rs">Haiku only · 4 ambiguous questions, one run each</p>
       <div class="dleg"><span><i class="on"></i>asked to clarify</span><span><i></i>guessed</span></div>
       <div class="dchart" role="img" aria-label="Of 4 ambiguous questions, the fixed workflow asked a clarifying question on 3 (reference). The ReAct loop asked on 1, and the gate safety check blocked it. ReAct with a decision step asked on 3, and the safety check found no regression.">
         <div class="drow hd"><span></span><span>Clarified (of 4)</span><span>Gate safety check</span></div>
@@ -531,7 +531,7 @@
     <div><dt>Question</dt><dd>When is the more expensive model worth using?</dd></div>
     <div><dt>Method</dt><dd>Haiku and Sonnet each investigate the same 20 incidents 3 times. Intervals resample whole incidents, because repeat runs of one incident are not independent.</dd></div>
     <div><dt>Finding</dt><dd>Accuracy did not separate them. Haiku listed more unrelated changes in its answers (23 vs. 1), but blamed one only once; in the other 22 it said the change was not the cause or was unconfirmed.</dd></div>
-    <div><dt>Recommendation</dt><dd><b>Start with Haiku.</b> Sonnet adds about $0.021 a run, so it pays for itself only if reading one extra listed change costs more than $0.056 (95% interval $0.037–0.111). That is about 3 seconds at an assumed $60 an hour, so Sonnet is worth a trial where a person reads every answer.</dd></div>
+    <div><dt>Recommendation</dt><dd><b>Start with Haiku. If a person reviews every answer, test Sonnet.</b> At an assumed $60 an hour, Sonnet breaks even if each extra unrelated change takes about 3 seconds to review ($0.056 per change, 95% interval $0.037–0.111).</dd></div>
     <div><dt>Limitations</dt><dd>Synthetic incidents; reading time was not measured, and sending only some incidents to Sonnet was not tested.</dd></div>
   </dl>
 
@@ -649,7 +649,7 @@
         <li><b>Evidence checks and routing</b>: the quote must be on the page and contain the value, amounts must add up, and ambiguous dates go to a person.</li>
         <li><b>Claude extractor</b> with structured outputs, text and page-image inputs, a cost estimate before every run and a spending limit.</li>
         <li><b>Typed scoring</b> that separates omissions from invented values, a regression gate with its own hallucination limit, and a held-out set written by another author.</li>
-        <li><b>A rules-first cascade</b> that sends only the documents the checks doubt to Claude: half the cost at the same accuracy on dev, but on the held-out set it let 7 wrong values through instead of 1, so page images for every document stay the default.</li>
+        <li><b>A rules-first cascade</b> that sends only the documents the checks doubt to Claude: on digital PDFs it cost 46% as much at the same accuracy on dev. On the held-out set it cost 81% as much and let 7 wrong values through instead of 1, so sending every document to the model stays the default.</li>
         <li><b>Clause retrieval on CUAD contracts</b>, measured on its own before a model explains a clause: BM25 over page-bound chunks puts the clause in the top 5 for 73.0% of contract × clause-type pairs on all 510 contracts (15.2% in random order), no model and no API key.</li>
       </ul>
     </div>
